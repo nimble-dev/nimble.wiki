@@ -1,6 +1,6 @@
 ## Statistical algorithm ideas
 
-This page is a placeholder.  We have a lot of ideas to fill in here.
+This page is a placeholder.  We have a lot of ideas to fill in here.  Please tell us your ideas too.
 
 ### MCMC samplers
 
