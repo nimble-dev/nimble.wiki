@@ -5,4 +5,4 @@ features in NIMBLE.
 
 Topics:
 * [[Core feature ideas|Core feature ideas]]
-* Statistical algorithms
+* [[Statistical algorithm ideas|Statistical algorithm ideas]]
