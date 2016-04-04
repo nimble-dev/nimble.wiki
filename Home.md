@@ -4,5 +4,5 @@ This wiki serves as a place to read and discuss ideas for future
 features in NIMBLE.
 
 Topics:
-* [Core feature ideas]
+* [[Core feature ideas|Core feature ideas]]
 * Statistical algorithms
