@@ -19,7 +19,7 @@ This would reduce the memory use and model-building time and support the next id
 
 ### Faster compilation, especially of MCMCs
 
-There are  multipe reasons that MCMCs for large models can take a long time to compile, which really means the actual compilation and also the R and C++ object instantiation and population of member data.
+There are  multiple reasons that MCMCs for large models can take a long time to compile, which really means the actual compilation and also the R and C++ object instantiation and population of member data.
 
 ### More linear algebra features, including support for sparse matrices
 
@@ -50,3 +50,6 @@ For simple uses of the NIMBLE compiler without a BUGS model, the copy operation 
 * More core numeric operations such as diff, cumsum, rowSums, colSums, etc.
 * Refreshed support for numericLists (lists of same-type numeric objects, such as lists of matrices)
 * Access to type-guaranteed cases of other R objects, such as lists or data frames.
+* Recording system times
+
+### More general processing flow for MCMCsuite and compareMCMCs, include a class to hold MCMC samples and timing info together.
