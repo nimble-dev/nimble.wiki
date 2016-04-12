@@ -9,4 +9,4 @@ Topics:
 
 Developer manuals and tutorials
 
-* [[Building a new distribution into NIMBLE's code|Building a new distribution into NIMBLE's code]] (this is different from a user-defined distribution, which is made in an individual R session using NIMBLE.
+* [[Defining a new distribution in NIMBLE's internal code|Defining a new distribution in NIMBLE]] (this is different from a user-defined distribution, which is made in an individual R session using NIMBLE.
