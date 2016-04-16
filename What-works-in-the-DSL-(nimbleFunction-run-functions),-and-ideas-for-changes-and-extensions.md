@@ -1,0 +1,38 @@
+Here is a list of what works in the NIMBLE language, also known as NIMBLE's domain-specific language, also known as nimbleFunction run code:
+
+See below for a list of ideas of what we'd like to have work in the future.
+
+### What works now (incomplete):
+
+* calculate/simulate/getLogProb/calculateDiff in two syntaxes:
+** model$calculate(nodes)
+** calculate(model, nodes)
+
+* values(model, nodes), on LHS or RHS
+
+* copy(...) (aka nimCopy)
+
+* declare(X, double(2)) or declare(X, double(2, size1, size2)) or declare(X, double(2, c(size1, size2)))
+** there are some limits on what can go in the size arguments
+** use of c() may be confusing because it is not generally supported in other parts of the DSL
+
+* setSize(X, size1, size2) or setSize(X, c(size1 size2))
+
+* dim(X)[1]
+** this is awkwardly limited right now because dim(X) can't be used in general as an integer vector
+
+* model variable and node access
+
+### Ideas for what we'd want to work in the future
+
+* General vector/array creation and manipulation functions:
+** c(), cbind(), rbind(), rep()
+
+* Some simple calculations that are missing
+** diff(), rev(), cumsum(), rowsum(), colsum()
+
+* Better declaration and resizing
+** x <- numeric(size), x <- integer(size), x <- array(dims)
+** or x  <- nimVector(), x <- nimArray().
+
+ 
