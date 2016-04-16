@@ -6,8 +6,8 @@ See below for a list of ideas of what we'd like to have work in the future.
 
 * calculate/simulate/getLogProb/calculateDiff in two syntaxes:
 
-** model$calculate(nodes)
-** calculate(model, nodes)
+    * model$calculate(nodes)
+    * calculate(model, nodes)
 
 * values(model, nodes), on LHS or RHS
 
