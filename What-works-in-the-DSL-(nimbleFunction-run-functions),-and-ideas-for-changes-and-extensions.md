@@ -35,4 +35,16 @@ See below for a list of ideas of what we'd like to have work in the future.
 ** x <- numeric(size), x <- integer(size), x <- array(dims)
 ** or x  <- nimVector(), x <- nimArray().
 
+* Use of nodes[i], such as model$calculate(nodes[i])
+
+* Use of R-like boolean vectors, such as x > 5
+
+* Indexing via integer or boolean vectors, such as x[x > 5]
+
+* Refreshed support for numericLists (lists of same-type numeric objects, such as lists of matrices)
+
+* Access to type-guaranteed cases of other R objects, such as lists or data frames.
+
+* Recording system times
+** E.g., currentTime <- system.time().
  
