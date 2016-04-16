@@ -6,6 +6,7 @@ features in NIMBLE.
 Topics:
 * [[Core feature ideas|Core feature ideas]]
 * [[Statistical algorithm ideas|Statistical algorithm ideas]]
+* [[nimbleFunction programming ideas (DSL) | What works in the DSL (nimbleFunction run functions), and ideas for changes and extensions]]
 
 Developer manuals and tutorials
 
