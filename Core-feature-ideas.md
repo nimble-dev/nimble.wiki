@@ -41,15 +41,4 @@ There are some aspects of generated C++ that could be improved to achieve faster
 
 For simple uses of the NIMBLE compiler without a BUGS model, the copy operation can represent a substantial run-time cost and could be skipped by using R's allocated memory.
 
-### Some core features of the NIMBLE DSL (domain-specific language):
-
-* Use of nodes[i], such as model$calculate(nodes[i])
-* Use of R-like boolean vectors, such as x > 5
-* Indexing via integer or boolean vectors, such as x[x > 5]
-* Basic composition of objects using c(), rep(), cbind(), rbind(), etc.
-* More core numeric operations such as diff, cumsum, rowSums, colSums, etc.
-* Refreshed support for numericLists (lists of same-type numeric objects, such as lists of matrices)
-* Access to type-guaranteed cases of other R objects, such as lists or data frames.
-* Recording system times
-
 ### More general processing flow for MCMCsuite and compareMCMCs, include a class to hold MCMC samples and timing info together.
