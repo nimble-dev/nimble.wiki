@@ -1,0 +1,3 @@
+Ideas related to our internal implementation, not necessarily user-facing.
+
+* Rather than issuing a message before a run-time indexing violation in C++, which may be followed by a crash if there is indeed an error, we may be ready to bail out cleanly instead.  The reason it was initially implemented simply as a message rather than a controlled bail-out was that we weren't sure if the error-trapping itself could be buggy.  For a long time now it has appeared to be correct, so it would make sense to grab control if we detect a run-time indexing violation.
