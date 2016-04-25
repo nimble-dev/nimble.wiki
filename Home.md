@@ -7,6 +7,8 @@ Topics:
 * [[Core feature ideas|Core feature ideas]]
 * [[Statistical algorithm ideas|Statistical algorithm ideas]]
 * [[nimbleFunction programming ideas (DSL) | What works in the DSL (nimbleFunction run functions), and ideas for changes and extensions]]
+* [[Internal implementation ideas | Internal implementation ideas]]
+
 
 Developer manuals and tutorials
 
