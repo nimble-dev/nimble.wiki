@@ -6,6 +6,11 @@ These range from small details to large revamps.  Please feel free to send us fe
 
 ### Ability to save and reload compiled nimbleFunctions and models.
 
+### Progress bars 
+
+* Model and algorithm building and compilation
+* MCMC runs
+
 ### Some nicer high-level interfaces for things like:
 
 * One function to build, compile and run a default MCMC.
