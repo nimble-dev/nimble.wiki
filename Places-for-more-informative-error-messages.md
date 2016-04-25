@@ -1,0 +1,1 @@
+* Incorrect object passed to compileNimble.
