@@ -28,6 +28,9 @@ See below for a list of ideas of what we'd like to have work in the future.
 * General vector/array creation and manipulation functions:
     * c(), cbind(), rbind(), rep()
 
+* More complete handling of assignments with dimension mixes, particularly assignment from a scalar into an array range
+    * M[ 1:10, 1:10 ] <- scalar
+
 * Some simple calculations that are missing
 
 ** diff(), rev(), cumsum(), rowsum(), colsum()
