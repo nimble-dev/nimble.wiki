@@ -8,7 +8,7 @@ Topics:
 * [[Statistical algorithm ideas|Statistical algorithm ideas]]
 * [[nimbleFunction programming ideas (DSL) | What works in the DSL (nimbleFunction run functions), and ideas for changes and extensions]]
 * [[Internal implementation ideas | Internal implementation ideas]]
-
+* [[Places for more informative error messages | Places for more informative error messages]]
 
 Developer manuals and tutorials
 
