@@ -2,48 +2,51 @@
 
 These range from small details to large revamps.  Please feel free to send us feedback on these ideas or suggestions for new ideas.
 
-### Ability to call external C or Fortran code from a nimbleFunction.
+#### Ability to call external C or Fortran code from a nimbleFunction.
 
-### Ability to save and reload compiled nimbleFunctions and models.
+#### Ability to save and reload compiled nimbleFunctions and models.
 
-### Progress bars 
+#### Progress bars 
 
 * Model and algorithm building and compilation
 * MCMC runs
 
-### Some nicer high-level interfaces for things like:
+#### Some nicer high-level interfaces for things like:
 
 * One function to build, compile and run a default MCMC.
 * Extraction of MCMC samples.
+* Ability to includes nimbleFunction methods for R execution only, such as for extracting samples.
+* Easier ability to access member data of compiled nimbleFunctions.
+* Easier ability to see what member data and methods are in a nimbleFunction.
 
-### A new implementation of the nimbleFunctions for nodes defined in BUGS code
+#### A new implementation of the nimbleFunctions for nodes defined in BUGS code
 
 This would reduce the memory use and model-building time and support the next idea:
 
-### Support for dynamic indexing, such as stochastic indexing
+#### Support for dynamic indexing, such as stochastic indexing
 
-### Faster compilation, especially of MCMCs
+#### Faster compilation, especially of MCMCs
 
 There are  multiple reasons that MCMCs for large models can take a long time to compile, which really means the actual compilation and also the R and C++ object instantiation and population of member data.
 
-### More linear algebra features, including support for sparse matrices
+#### More linear algebra features, including support for sparse matrices
 
 These would be implemented by taking advantage of what [Eigen](http://eigen.tuxfamily.org/) can do.
 
-### Use of optimization algorithms (like R's optim) within nimbleFunctions
+#### Use of optimization algorithms (like R's optim) within nimbleFunctions
 
-### Automatic differentiation
+#### Automatic differentiation
 
 We'd probably do this by generating code for [CppAD](http://www.coin-or.org/CppAD/).
 
-### Parallelization
+#### Parallelization
 
 We'd probably do this by generating code and compiler directives for one or more distributed computing protocols.
 
-### Faster compiled execution.
+#### Faster compiled execution.
 
 There are some aspects of generated C++ that could be improved to achieve faster compiled execution.  One likely culprit for slow performance is nimCopy for lots of model or modelValues elements.
 
 For simple uses of the NIMBLE compiler without a BUGS model, the copy operation can represent a substantial run-time cost and could be skipped by using R's allocated memory.
 
-### More general processing flow for MCMCsuite and compareMCMCs, include a class to hold MCMC samples and timing info together.
+#### More general processing flow for MCMCsuite and compareMCMCs, include a class to hold MCMC samples and timing info together.
