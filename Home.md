@@ -9,7 +9,7 @@ Topics:
 * [[nimbleFunction programming ideas (DSL) | What works in the DSL (nimbleFunction run functions), and ideas for changes and extensions]]
 * [[Internal implementation ideas | Internal implementation ideas]]
 * [[Places for more informative error messages | Places for more informative error messages]]
-* [[API improvements / Functionality for improved user experience | API improvements / Functionality for improved user experience]] 
+ 
 
 Developer manuals and tutorials
 
