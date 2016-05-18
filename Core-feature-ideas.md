@@ -17,7 +17,7 @@ These range from small details to large revamps.  Please feel free to send us fe
 * Extraction of MCMC samples.
 * Ability to includes nimbleFunction methods for R execution only, such as for extracting samples.
 * Easier ability to access member data of compiled nimbleFunctions.
-* Easier ability to see what member data and methods are in a nimbleFunction.
+* Easier ability to see what member data and methods are in a nimbleFunction (e.g., getMethods(Cmcmc) or getNimbleMethods(Cmcmc))
 
 #### A new implementation of the nimbleFunctions for nodes defined in BUGS code
 
