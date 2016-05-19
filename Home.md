@@ -14,3 +14,5 @@ Topics:
 Developer manuals and tutorials
 
 * We've just started putting bits of content into a [[NIMBLE Developer Guide|NIMBLE Developer Guide]].
+
+[[Random tips and tricks | Random tips and tricks]]
