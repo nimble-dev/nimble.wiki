@@ -51,4 +51,6 @@ See below for a list of ideas of what we'd like to have work in the future.
 
 * Recording system times
     * E.g., currentTime <- system.time().
+
+* Should we support things like is.na(), is.finite()... ? I had a PalEON user trying to use is.na() without realizing it wasn't allowed. Not sure how NA/Inf and the like are being handled on the C side of things so not sure what would be involved (CP).
  
