@@ -1,0 +1,1 @@
+* JRSSB 76:319 (2014) has SMC, Bayes, and versions of EM applied to text data analysis; includes some big data sets/hard computational problems. Might make an interesting case study to try out NIMBLE on the problems in the paper.
