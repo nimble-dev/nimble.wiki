@@ -36,6 +36,7 @@ This page is a placeholder.  We have a lot of ideas to fill in here.  Please tel
 ### Maximum likelihood
 
 * Data cloning: Lele et al. (2010) JASA 105:1617-1625
+* Simulated annealing
 
 ### MCEM
 * stopping criterion: Cong Xu/Baines JCGS 2015 issue #3
