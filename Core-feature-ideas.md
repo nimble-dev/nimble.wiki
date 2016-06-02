@@ -50,3 +50,6 @@ There are some aspects of generated C++ that could be improved to achieve faster
 For simple uses of the NIMBLE compiler without a BUGS model, the copy operation can represent a substantial run-time cost and could be skipped by using R's allocated memory.
 
 #### More general processing flow for MCMCsuite and compareMCMCs, include a class to hold MCMC samples and timing info together.
+
+#### A debugging mode for C++ crashes.
+These are almost all due to nimbleFunction programmer errors writing beyond the size of an object, but still it would be nice to provide a way to track down the problem.
