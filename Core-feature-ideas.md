@@ -9,7 +9,7 @@ These range from small details to large revamps.  Please feel free to send us fe
 #### Progress bars 
 
 * Model and algorithm building and compilation
-* MCMC runs
+* MCMC runs (done)
 
 #### Some nicer high-level interfaces for things like:
 
