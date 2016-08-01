@@ -57,7 +57,7 @@ These are almost all due to nimbleFunction programmer errors writing beyond the 
 #### Allow both x ~ ... and x <- ... in BUGS model code.
 This would permit combinations of model nodes to be specified as following a particular distribution.  For example, perhaps we wish to say the sum of two model components follows a normal distribution.  One of these components is observed data, and the other is a latent model variable.  Yes, this simple example is otherwise tractable because of the normal distributions, but hopefully it makes the point:  
 code <- nimbleCode({  
-   x ~ dnorm(b0 + b1*c1 + b2*c2, sd = sigma_x)
-   y <- x + observedData
-   y ~ dnorm(mu, sd = sigma_y)
-})
+   x ~ dnorm(b0 + b1*c1 + b2*c2, sd = sigma_x)  
+   y <- x + observedData  
+   y ~ dnorm(mu, sd = sigma_y)  
+})  
