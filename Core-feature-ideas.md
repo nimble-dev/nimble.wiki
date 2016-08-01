@@ -64,6 +64,6 @@ code <- nimbleCode({
 
 #### Options for round() / nimRound()
 A new parameter option for round() in the DSL:
-- "IEC standard 60559" (rounds n.5 to the nearest *even* integer),
+- "IEC standard 60559" (rounds n.5 to the nearest *even* integer, consistent with R),
 - "round 0.5 up", or
 - "round 0.5 down"
