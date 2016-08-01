@@ -61,3 +61,6 @@ code <- nimbleCode({
    y <- x + observedData  
    y ~ dnorm(mu, sd = sigma_y)  
 })  
+
+#### Options for round() / nimRound()
+A new option for round: "IEC standard 60559" (rounds n.5 to the nearest *even* integer), "round 0.5 up", or "round 0.5 down".
