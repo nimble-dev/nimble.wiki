@@ -17,6 +17,7 @@ This page is a placeholder.  We have a lot of ideas to fill in here.  Please tel
 * Langevin MCMC (need gradients); discussed with Ben Shaby as part of SSI grant proposal
 * MCMC with parameter expansion: Gelman et al 2008 JCGS 17:95, Gelman 2004 JASA 99:537, Liu and Wu 1999 JASA 94 1264
 * multiplicative beta proposal - see JCGS 2014 23:129 for an example use
+* improve block sampling when start from bad starting value - CP to talk to DT
 * Lots more
 
 ### Normalizing constants
