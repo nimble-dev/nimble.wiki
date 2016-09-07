@@ -14,6 +14,9 @@ These range from small details to large revamps.  Please feel free to send us fe
 #### Some nicer high-level interfaces for things like:
 
 * One function to build, compile and run a default MCMC.
+
+#### deprecate declare()
+issue a warning when we disallow this or in advance
 * Extraction of MCMC samples.
 * Ability to includes nimbleFunction methods for R execution only, such as for extracting samples.
 * Easier ability to access member data of compiled nimbleFunctions.
