@@ -4,9 +4,13 @@ See below for a list of ideas of what we'd like to have work in the future.
 
 ### What works now (incomplete):
 
+* math, including vectorized arithmetic and linear algebra and scalar use of distribution functions
+
 * calculate/simulate/getLogProb/calculateDiff in two syntaxes:
     * model$calculate(nodes)
     * calculate(model, nodes)
+
+* Use of nodes[i], such as model$calculate(nodes[i])
 
 * values(model, nodes), on LHS or RHS
 
@@ -22,6 +26,8 @@ See below for a list of ideas of what we'd like to have work in the future.
     * this is awkwardly limited right now because dim(X) can't be used in general as an integer vector
 
 * model variable and node access
+
+* Recording system times
 
 ### Ideas for what we'd want to work in the future
 
@@ -39,8 +45,6 @@ See below for a list of ideas of what we'd like to have work in the future.
     * x <- numeric(size), x <- integer(size), x <- array(dims)
     * or x  <- nimVector(), x <- nimArray().
 
-* Use of nodes[i], such as model$calculate(nodes[i])
-
 * Use of R-like boolean vectors, such as x > 5
 
 * Indexing via integer or boolean vectors, such as x[x > 5]
@@ -48,9 +52,6 @@ See below for a list of ideas of what we'd like to have work in the future.
 * Refreshed support for numericLists (lists of same-type numeric objects, such as lists of matrices)
 
 * Access to type-guaranteed cases of other R objects, such as lists or data frames.
-
-* Recording system times
-    * E.g., currentTime <- system.time().
 
 * Should we support things like is.na(), is.finite()... ? I had a PalEON user trying to use is.na() without realizing it wasn't allowed. Not sure how NA/Inf and the like are being handled on the C side of things so not sure what would be involved (CP).
  
