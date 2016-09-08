@@ -6,10 +6,7 @@ These range from small details to large revamps.  Please feel free to send us fe
 
 #### Ability to save and reload compiled nimbleFunctions and models.
 
-#### Progress bars 
-
-* Model and algorithm building and compilation
-* MCMC runs (done)
+#### Progress bar for model and algorithm building and compilation (we created a progress bar for MCMC progress).
 
 #### Some nicer high-level interfaces for things like:
 
@@ -22,15 +19,13 @@ issue a warning when we disallow this or in advance
 * Easier ability to access member data of compiled nimbleFunctions.
 * Easier ability to see what member data and methods are in a nimbleFunction (e.g., getMethods(Cmcmc) or getNimbleMethods(Cmcmc))
 
-#### A new implementation of the nimbleFunctions for nodes defined in BUGS code
-
-This would reduce the memory use and model-building time and support the next idea:
-
 #### Support for dynamic indexing, such as stochastic indexing
 
 #### Faster compilation, especially of MCMCs
 
 There are  multiple reasons that MCMCs for large models can take a long time to compile, which really means the actual compilation and also the R and C++ object instantiation and population of member data.
+
+We've made a lot of progress on efficiency of R processing steps, but there is still more room to improve it.
 
 #### More linear algebra features, including support for sparse matrices
 
