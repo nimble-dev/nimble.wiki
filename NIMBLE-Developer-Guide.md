@@ -11,6 +11,6 @@ Here we are going to start filling in information about how NIMBLE works interna
 #### General topics
 
 * Processing of BUGS code
-* [[The NIMBLE compiler|NIMBLE-compiler]]
-
+* [[First bit of introduction of the NIMBLE compiler|NIMBLE-compiler]]
+* [[Summary of processing flow of compiling a nimbleFunction|NIMBLE-function-compilation-flow]]
 
