@@ -1,4 +1,4 @@
-This notes provides design ideas for adding some data structures to the DSL.
+This note provides design ideas for adding some data structures to the DSL.
 
 ### Needs
 
