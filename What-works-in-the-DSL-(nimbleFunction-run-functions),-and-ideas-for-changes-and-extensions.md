@@ -59,8 +59,8 @@ See below for a list of ideas of what we'd like to have work in the future.
 
 * Modify how we specify nf argument types/dims and returnValue types/dims so more consistent with new use of numeric(), matrix(), integer(), array() and so more clear that the information is parsed and not evaluated as function calls. E.g., below is a confusing mix:
 
-
- >   rDynamicOccupancy <- nimbleFunction(
+```
+    rDynamicOccupancy <- nimbleFunction(
       run = function(n = integer(),
         nrep = integer(),
         psi1 = double(),
@@ -77,6 +77,7 @@ See below for a list of ideas of what we'd like to have work in the future.
         return(ans)
       }
       )
+```
 
 
  
