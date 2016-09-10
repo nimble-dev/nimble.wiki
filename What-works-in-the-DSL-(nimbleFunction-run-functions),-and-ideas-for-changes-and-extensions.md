@@ -60,6 +60,7 @@ See below for a list of ideas of what we'd like to have work in the future.
 * Modify how we specify nf argument types/dims and returnValue types/dims so more consistent with new use of numeric(), matrix(), integer(), array() and so more clear that the information is parsed and not evaluated as function calls. E.g., below is a confusing mix:
 
     `a <- 5`
+
     `b <- 6`
 
     ```rDynamicOccupancy <- nimbleFunction(
