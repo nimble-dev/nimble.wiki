@@ -18,7 +18,7 @@ Tentatively I am calling idea 1 a "nimbleList" and idea 2 a "nimbleSameList", al
 
 Here is a start on design of the nimbleList idea.  Many aspects of the nimbleSameList idea would be the same.
 
- * A definition would be like `myListType <- nimbleList(a = double(2), b = double(1))`.  As for modelValues, this could be done in R's global environment or in setup code of a nimbleFunction.
+ * A definition would be like `myListType <- nimbleList(a = double(2), b = double(1))`.  (perhaps we should revisit, and revamp, our decisions for type delcarations, in returnTypes, runtime argument types, and modelValues specifications, before tackling this? -DT). As for modelValues, this could be done in R's global environment or in setup code of a nimbleFunction.
  * Creating an object would be like `myList <- myListType$new()` or `myList <- myListType$new(a = myExistingMatrix)`
  * Unlike nimbleFunctions, nimbleLists could be dynamically created in run code and handled as arguments or return values from nimbleFunctions.
  * Access to elements would be R-list-like, `myList$a` or `myList[['a']]`, although the latter is a bit unnecessary since the element name could not be dynamic.  i.e. `myList[[ elementName ]]` would not be allowed.
