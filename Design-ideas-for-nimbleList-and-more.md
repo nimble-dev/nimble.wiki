@@ -12,6 +12,8 @@ There are two distinct needs:
 
 Tentatively I am calling idea 1 a "nimbleList" and idea 2 a "nimbleSameList", although that name is terrible.  "nimbleVector" sounds too much like a numeric vector.  "nimbleStruct" could make sense for either one, as could "nimbleList".  The first idea seems more generally R-list-like, so I leaned towards nimbleList for that.  Any ideas for the second one?
 
+1. "nimbleStruct", and 2. "nimbleList" seems to make sense to me.  -DT
+
 ### Semantics
 
 Here is a start on design of the nimbleList idea.  Many aspects of the nimbleSameList idea would be the same.
