@@ -5,7 +5,7 @@
 * Multiple declarations of the same node name in BUGS code
 
 * Use of a 1x1 matrix in a scalar math operation. This fails with an inscrutable compilation error in compileNimble:
-
+```
     dmnorm_mdr <- nimbleFunction(
       run = function( x = double(1), mn = double(1), Q = double(2), 
                   Qevecs = double(2), Qevals = double(1),
@@ -22,3 +22,4 @@
       else{ return(exp( -0.5*(N-1)*log(2*3.141593) + logDet + logExp)) }
      }
     )
+```
