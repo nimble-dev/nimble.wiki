@@ -1,0 +1,1 @@
+* reflective sampler dynamically checks bounds at every call even if bounds are static; could possibly check on whether it's static in setup
