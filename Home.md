@@ -10,6 +10,7 @@ Topics:
 * [[Internal implementation ideas | Internal implementation ideas]]
 * [[Places for more informative error messages | Places for more informative error messages]]
 * [[Examples/case studies | Examples/case studies]]
+* [[Minor improvements | Minor improvements in UI or efficiency]]
  
 
 Developer manuals and tutorials
