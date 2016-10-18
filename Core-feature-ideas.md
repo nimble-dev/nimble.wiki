@@ -1,5 +1,7 @@
 ## Here is a list of features we'd like to include in future versions of NIMBLE.
 
+For more detailed ideas specifically on nimbleFunction programming and compilation, see [[here|]]
+
 These range from small details to large revamps.  Please feel free to send us feedback on these ideas or suggestions for new ideas.
 
 #### Ability to call external C or Fortran code from a nimbleFunction.
@@ -11,13 +13,12 @@ These range from small details to large revamps.  Please feel free to send us fe
 #### Some nicer high-level interfaces for things like:
 
 * One function to build, compile and run a default MCMC.
-
-#### deprecate declare()
-issue a warning when we disallow this or in advance
 * Extraction of MCMC samples.
-* Ability to includes nimbleFunction methods for R execution only, such as for extracting samples.
+* Ability to include nimbleFunction methods for R execution only, such as for extracting samples.
 * Easier ability to access member data of compiled nimbleFunctions.
 * Easier ability to see what member data and methods are in a nimbleFunction (e.g., getMethods(Cmcmc) or getNimbleMethods(Cmcmc))
+
+#### More core R functions. 
 
 #### Support for dynamic indexing, such as stochastic indexing
 
