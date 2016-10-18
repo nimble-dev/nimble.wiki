@@ -1,6 +1,6 @@
 ## Here is a list of features we'd like to include in future versions of NIMBLE.
 
-For more detailed ideas specifically on nimbleFunction programming and compilation, see [[here|]]
+For more detailed ideas specifically on nimbleFunction programming and compilation, see [[here|What works in the DSL (nimbleFunction run functions), and ideas for changes and extensions]]
 
 These range from small details to large revamps.  Please feel free to send us feedback on these ideas or suggestions for new ideas.
 
