@@ -71,7 +71,7 @@ Pros:
 
 Cons:
 * Would still look like a default value entry but it isn't.
-* Syntax would still have to differ somewhat from object creation, since sizes are really necessary upon creation but not at declaration.
+* Syntax may still have to differ somewhat from object creation, since sizes are really necessary upon creation but not at declaration.  Maybe this isn't an issue if there are default sizes.
 
 #### Option 5: Option 4 with extension of nimbleFunctions to use limited default arguments
 
