@@ -1,0 +1,84 @@
+We have had an ongoing and evolving discussion about how to declare and create objects.  These issues get pretty sandy.
+
+### Places in code where this is relevant:
+* run-code argument type declarations, currently of the form ```x = double(2)``` for a matrix, etc.
+* returnType statement, which uses same format as argument type declarations.
+* numeric object creation via ```x <- numeric(2, value = 1)```, where now the "2" is for length, not number of dimensions.
+* in the near future: declaration of nimbleList elements, e.g. ```myListDef <- nimbleList(A = double(2), B = integer())``` or some other system TBD.
+
+### Issues / concerns / problems with the current system:
+* Syntax used in type declarations, "integer", "double", and "logical" don't have quite the same meaning as the same-named functions in R.
+* Different systems for declaration and creation, like "double(2)" for a declaration but "matrix(9, nrow = 3)" for creation.
+* Argument semantics that look like R default values but in nimbleFunction run-code are really type declarations.
+
+## Possible solutions
+
+#### Option 1: A function-like syntax for type declaration
+
+This would look like
+* ```nimbleFunction( run = function(x = nimType(numeric(2))) {...})```
+
+or something like that, with the syntax within the ```nimType()``` statement TBD.
+
+Pros: 
+* It makes type declaration more explicit and hence unmistakably distinct from object creation.
+
+Cons:
+* It seems cumbersome.
+* We'd need a discussion similar to the present one about what goes inside ```nimType()```.
+* It's still inconsistent with default-argument syntax in R.
+
+#### Option 2: Character strings.
+
+This would look like
+* ```nimbleFunction( run = function(x = 'numeric[,]') {...})```
+
+or something like that.
+
+Pros:
+* It would avoid ambiguity with R's double(), etc.
+
+Cons:
+* We'd still have to discuss formatting details.
+* It uses a string instead of code (could be argued as a "pro")
+* It's still inconsistent with default-argument syntax in R.
+
+#### Option 3: Something more C-like for declarations
+
+This would look like
+* ```nimbleFunction( run = function(numeric(x, ...)) {...})```
+* (Note that ```function( numeric x ) {}``` would not survive R's parser.
+
+or something like that.
+
+Pros:
+* It highlights that this is a type declaration and reduces ambiguity with default arguments.
+
+Cons:
+* It's non-R-like in that the declared variable appears as an argument (could be argued as a pro).
+* The details would have to be discussed (dimensions, initial scalar value, etc.)
+
+#### Option 4: As closely as possible, adopt the very R-like type creation system for declarations.
+
+This would look like:
+* ```nimbleFunction( run = function(x = matrix()) {...})```
+
+or something like that.
+
+Pros:
+* Syntax would be similar for creation and declaration (could be argued as a con, since these are distinct purposes).
+* More R-like and compact than some of the other options
+
+Cons:
+* Would still look like a default value entry but it isn't.
+* Syntax would still have to differ somewhat from object creation, since sizes are really necessary upon creation but not at declaration.
+
+#### Option 5: Option 4 with extension of nimbleFunctions to use limited default arguments
+
+This would look like option 4.
+
+The idea here is that we could arrange for a proscribed set of default argument styles to be valid.  E.g. if ```x``` is omitted we can initialize it with an uninitialized size 1 matrix.
+
+It could still be confusing that x must always be the same type as its default value, but that is consistent with the rest of the nimble DSL: one can't re-use the same variable for a different type.
+
+With some thought it might work to evaluate more meaningful default arguments, e.g. ```run = function(x = matrix(), y = chol(x)) {...}```.  I think what the compiler would have to do is add a line in a calling function to evaluate the default argument if it was omitted from the call (which is known at compile time).  We'd have to sort the order of default argument evaluation and do type and size processing on them.  But at the moment it seems feasible.
