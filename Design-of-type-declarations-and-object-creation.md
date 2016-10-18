@@ -82,3 +82,28 @@ The idea here is that we could arrange for a limited set of default argument sty
 It could still be confusing that x must always be the same type as its default value, but that is consistent with the rest of the nimble DSL: one can't re-use the same variable for a different type.
 
 With some thought it might work to evaluate more meaningful default arguments, e.g. ```run = function(x = matrix(), y = chol(x)) {...}```.  I think what the compiler would have to do is add a line in a calling function to evaluate the default argument if it is needed (i.e. if it was omitted from the call, which is known at compile time).  We'd have to sort the order of default argument evaluation and do type and size processing on them, e.g., determine that y is going to be a matrix based on chol(x) and the type of x. But at the moment it seems feasible since we have such as system that would just have to be used in a slightly new context.
+
+
+### Example code posted previously about the issues of this page (just preserving this).
+Modify how we specify nf argument types/dims and returnValue types/dims so more consistent with new use of numeric(), matrix(), integer(), array() and so more clear that the information is parsed and not evaluated as function calls. E.g., below is a confusing mix:
+
+```
+    rDynamicOccupancy <- nimbleFunction(
+      run = function(n = integer(),
+        nrep = integer(),
+        psi1 = double(),
+        phi = double(1),
+        gamma = double(1),
+        p = double(1),
+        log = integer(0, default = 0)) {
+        nyear <- length(p)
+        ans <- matrix()   # a user naturally had written this:  ans <- double(2)
+          # also note that old DSL would have had:  declare(ans, double(2))
+        setSize(ans, nrep, nyear)
+        ## could populate ans here, but I'm just doing this as a placeholder
+        returnType(double(2))
+        return(ans)
+      }
+      )
+```
+
