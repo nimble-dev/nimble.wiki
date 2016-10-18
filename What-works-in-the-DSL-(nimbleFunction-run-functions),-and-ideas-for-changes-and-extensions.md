@@ -62,29 +62,7 @@ A new parameter option for round() in the DSL:
 #### more math functions
 - in particular, besselK from Rmath would be useful for spatial Matern covariance
 
-### More consistent type declaration and object creation system.  See separate page on this topic.
-
-* Modify how we specify nf argument types/dims and returnValue types/dims so more consistent with new use of numeric(), matrix(), integer(), array() and so more clear that the information is parsed and not evaluated as function calls. E.g., below is a confusing mix:
-
-```
-    rDynamicOccupancy <- nimbleFunction(
-      run = function(n = integer(),
-        nrep = integer(),
-        psi1 = double(),
-        phi = double(1),
-        gamma = double(1),
-        p = double(1),
-        log = integer(0, default = 0)) {
-        nyear <- length(p)
-        ans <- matrix()   # a user naturally had written this:  ans <- double(2)
-          # also note that old DSL would have had:  declare(ans, double(2))
-        setSize(ans, nrep, nyear)
-        ## could populate ans here, but I'm just doing this as a placeholder
-        returnType(double(2))
-        return(ans)
-      }
-      )
-```
+### More consistent type declaration and object creation system.  See [[separate page|Design-of-type-declarations-and-object-creation]] on this topic.
 
 
  
