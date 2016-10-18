@@ -3,7 +3,7 @@ We have had an ongoing and evolving discussion about how to declare and create o
 ### Places in code where this is relevant:
 * run-code argument type declarations, currently of the form ```x = double(2)``` for a matrix, etc.
 * returnType statement, which uses same format as argument type declarations.
-* numeric object creation via ```x <- numeric(2, value = 1)```, where now the "2" is for length, not number of dimensions.
+* numeric object creation via ```x <- numeric(2, value = 1)```, along with ```matrix```, ```array``` and ```integer```, where that "2" is for length, not number of dimensions.
 * in the near future: declaration of nimbleList elements, e.g. ```myListDef <- nimbleList(A = double(2), B = integer())``` or some other system TBD.
 
 ### Issues / concerns / problems with the current system:
