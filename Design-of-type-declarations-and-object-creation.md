@@ -58,7 +58,7 @@ Cons:
 * It's non-R-like in that the declared variable appears as an argument (could be argued as a pro).
 * The details would have to be discussed (dimensions, initial scalar value, etc.)
 
-#### Option 4: As closely as possible, adopt the very R-like type creation system for declarations.
+#### Option 4: As closely as possible, adopt the the R-like type creation system for declarations.
 
 This would look like:
 * ```nimbleFunction( run = function(x = matrix()) {...})```
