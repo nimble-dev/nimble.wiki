@@ -75,9 +75,9 @@ Cons:
 
 #### Option 5: Option 4 with extension of nimbleFunctions to use limited default arguments
 
-This would look like option 4.
+Syntax would look like option 4.
 
-The idea here is that we could arrange for a proscribed set of default argument styles to be valid.  E.g. if ```x``` is omitted we can initialize it with an uninitialized size 1 matrix.
+The idea here is that we could arrange for a limited set of default argument styles to be valid.  E.g. if ```x``` is omitted we can initialize it with an uninitialized size 1 matrix.
 
 It could still be confusing that x must always be the same type as its default value, but that is consistent with the rest of the nimble DSL: one can't re-use the same variable for a different type.
 
