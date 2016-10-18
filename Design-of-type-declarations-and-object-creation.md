@@ -7,7 +7,7 @@ We have had an ongoing and evolving discussion about how to declare and create o
 * in the near future: declaration of nimbleList elements, e.g. ```myListDef <- nimbleList(A = double(2), B = integer())``` or some other system TBD.
 
 ### Issues / concerns / problems with the current system:
-* Syntax used in type declarations, "integer", "double", and "logical" don't have quite the same meaning as the same-named functions in R.
+* Syntax used in type declarations, "integer", "double", and "logical" aren't used in the same way as the same-named functions in R.
 * Different systems for declaration and creation, like "double(2)" for a declaration but "matrix(9, nrow = 3)" for creation.
 * Argument semantics that look like R default values but in nimbleFunction run-code are really type declarations.
 
