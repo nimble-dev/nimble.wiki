@@ -21,11 +21,11 @@ Here is a start on design of the nimbleList idea.  Many aspects of the nimbleSam
  * A definition would be like `myListType <- nimbleList(a = double(2), b = double(1))`.  As for modelValues, this could be done in R's global environment or in setup code of a nimbleFunction.
  * Perhaps we should revisit, and revamp, our syntax for type declarations, in function returnType(), runtime argument types, and modelValues specifications, before tackling this? -DT
  * Creating an object would be like `myList <- myListType$new()` or `myList <- myListType$new(a = myExistingMatrix)`
- * Unlike nimbleFunctions, nimbleLists could be dynamically created in run code and handled as arguments or return values from nimbleFunctions.
     * **Question:**  A question has come up about what syntax and semantics we want.  In the current stage of development, "myListType" is similar to what is returned from nimbleFunction: it is a function that when called will generate an instance of a nimbleList.  However that means that myListType$new() does not work when executed in R, so it represents an inconsistency.  Some options:
         * We could make `myListType <- nimbleList(...)` return something that behaves similarly to a reference class definition, so that  either `myListType()` or `myListType$new()` return a new object. To behave this way, it would have to a be a class definition in R, so we'd have to arrange to tuck some nimbleList information into it. 
         * We could make only `myListType$new()` work and change what nimbleList returns to make that the case during R execution.
         * We could make only `myListType()` work, which would mean leaving nimbleList as is in R but changing a compilation step in the DSL.
+ * Unlike nimbleFunctions, nimbleLists could be dynamically created in run code and handled as arguments or return values from nimbleFunctions.
  * Only *instances* of nimbleLists (and nimbleStructs) could be dynamically created, and passed around, right?  The definition, `myListType <- nimbleList(...)` would still have to exist in setup, right? -DT
  * Access to elements would be R-list-like, `myList$a` or `myList[['a']]`, although the latter is a bit unnecessary since the element name could not be dynamic.  i.e. `myList[[ elementName ]]` would not be allowed.
  * In C++ all passing would be by reference.  Copying would be explicit, e.g. `myList2 <- myListType$new(myList)` and/or `myList2 <- myList$copy()`.
