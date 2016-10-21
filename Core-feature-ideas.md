@@ -48,6 +48,14 @@ There are some aspects of generated C++ that could be improved to achieve faster
 
 For simple uses of the NIMBLE compiler without a BUGS model, the copy operation can represent a substantial run-time cost and could be skipped by using R's allocated memory.
 
+#### Allow improper distributions, including handling conjugacy as appropriate in such cases
+
+Examples: 
+```
+dnorm(0, Inf)
+dunif(0, Inf)
+dinvgamma(-0.5, 0)  # for variances -- same as U(0,Inf) for std deviation
+```
 #### More general processing flow for MCMCsuite and compareMCMCs, include a class to hold MCMC samples and timing info together.
 
 #### A debugging mode for C++ crashes.
