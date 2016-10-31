@@ -77,10 +77,10 @@ Cons:
 
 Upon discussion, we talked about having keywords constructed by joining [numeric|integer|logical] to [Vector|Matrix|Array], e.g. numericArray or integerVector, etc.
 
-These could be implemented in the DSL as well (e.g. X <- numericArray(...), to maintain similarity between type declaration and object creation.
+These could be implemented in the DSL as well (e.g. X <- numericArray(...)), to maintain similarity between type declaration and object creation.
 
 These could either:
-* *replace* the type argument the existing system, i.e. once numericArray(...) is available, then array(..., type = "numeric") would be deprecated.
+* *replace* the type argument in the existing system, i.e. once numericArray(...) is available, then array(..., type = "numeric") would be deprecated.
 * OR *supplement* the existing system, i.e. either numericArray(...) or array(..., "numeric") would work.
 
 Thoughts?
@@ -90,9 +90,9 @@ Thoughts?
 Upon discussion, we want to think more about an appropriate way to declare *scalars* in this option.  The underlying problem is that R has no native scalar type, so there is nothing naturally R-like to imitate if nimble is going to have a native scalar type.
 
 Some ideas:
-* include scalar(..., type = "numeric") and/or numericScalar()
-* modify numeric(), integer() and logical() to allow creation of scalars in some way, but what?
-* allow type inference from default values, e.g. x = 0 means numeric, x = true means logical, x = 0L means integer.  It was pointed out in discussion that this idea then re-mixes defaults with type declarations, creating potential confusion.  However if we get through option 5 below at some stage, then defaults would make more sense as a way to declare types.
+* include scalar(..., type = "numeric") and/or numericScalar().  Pros: It's consistent.  Cons: Scalars are the simplest type, so typing "numericScalar()" seems heavy.
+* modify numeric(), integer() and logical() to allow creation of scalars in some way, but what?  Pros: It's consistent to use those functions/declarations.  Cons: It's not consistent with imitating R.
+* allow type inference from default values, e.g. x = 0 means numeric, x = true means logical, x = 0L means integer.  It was pointed out in discussion that this idea re-mixes defaults with type declarations, creating potential confusion.  However if we get through option 5 below at some stage, then defaults would make more sense as a way to declare types.  Pros: It's simple.  If we ever do support defaults, it would make the most sense. Cons: Most people aren't familiar with "0L" etc. but it would be dangerous to assume that "0" means integer.  Until we support defaults, it's awkward to be the only type inferred by example rather than declaration.
 
 Thoughts?
 
