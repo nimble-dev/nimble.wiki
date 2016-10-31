@@ -75,7 +75,7 @@ Cons:
 
 ##### Some syntax extensions
 
-Upon discussion, we talked about having keywords like [numeric|integer|logical][Vector|Matrix|Array], e.g. numericArray or integerVector, etc.
+Upon discussion, we talked about having keywords constructed by joining [numeric|integer|logical] to [Vector|Matrix|Array], e.g. numericArray or integerVector, etc.
 
 These could be implemented in the DSL as well (e.g. X <- numericArray(...), to maintain similarity between type declaration and object creation.
 
