@@ -73,6 +73,29 @@ Cons:
 * Would still look like a default value entry but it isn't.
 * Syntax may still have to differ somewhat from object creation, since sizes are really necessary upon creation but not at declaration.  Maybe this isn't an issue if there are default sizes.
 
+##### Some syntax extensions
+
+Upon discussion, we talked about having keywords like [numeric|integer|logical][Vector|Matrix|Array], e.g. numericArray or integerVector, etc.
+
+These could be implemented in the DSL as well (e.g. X <- numericArray(...), to maintain similarity between type declaration and object creation.
+
+These could either:
+* *replace* the type argument the existing system, i.e. once numericArray(...) is available, then array(..., type = "numeric") would be deprecated.
+* OR *supplement* the existing system, i.e. either numericArray(...) or array(..., "numeric") would work.
+
+Thoughts?
+
+##### The issue of scalars
+
+Upon discussion, we want to think more about an appropriate way to declare *scalars* in this option.  The underlying problem is that R has no native scalar type, so there is nothing naturally R-like to imitate if nimble is going to have a native scalar type.
+
+Some ideas:
+* include scalar(..., type = "numeric") and/or numericScalar()
+* modify numeric(), integer() and logical() to allow creation of scalars in some way, but what?
+* allow type inference from default values, e.g. x = 0 means numeric, x = true means logical, x = 0L means integer.  It was pointed out in discussion that this idea then re-mixes defaults with type declarations, creating potential confusion.  However if we get through option 5 below at some stage, then defaults would make more sense as a way to declare types.
+
+Thoughts?
+
 #### Option 5: Option 4 with extension of nimbleFunctions to use limited default arguments
 
 Syntax would look like option 4.
