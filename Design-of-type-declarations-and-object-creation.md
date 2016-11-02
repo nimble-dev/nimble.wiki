@@ -96,6 +96,11 @@ Some ideas:
 
 Thoughts?
 
+* (DT) I'm not too set on this, but my initial feeling is to have scalar() take a single "type" argument, with default value "numeric".  So scalar() is for a numeric scalar (perhaps the most common?), and scalar("integer") and scalar("logical") for integer and logical scalars.  Then imitate numeric(), matrix() and array() syntax from the DSL, for higher-dimension objects.
+* (DT) Then, when we get to handling default values, if we decide it's not too confusing, also allowing (x = 3) to denote a numeric scalar with default value 3, and similarly x=3L, or x=TRUE, for other scalar types with default values.  But also supporting scalar(default=3), scalar("integer", default=3L), and scalar("logical", default=TRUE).
+* (DT) But like I said, I'm not set on this.  It seems the best to me right now, but I could be convinced otherwise if there's a really compelling suggestion.
+* numericScalar(), integerScalar(), logicalScalar(), and numericVector(), integerVector(), logicalVector(), and numericArray(), integerArray(), logicalArray(), could be another alternative.  It's nicely self-consistent, but very long-winded!  Also, does not generalize well for higher dimensions, so the array() version would end up having to take a `dim` argument, anyway.
+
 #### Option 5: Option 4 with extension of nimbleFunctions to use limited default arguments
 
 Syntax would look like option 4.
