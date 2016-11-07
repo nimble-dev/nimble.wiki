@@ -61,6 +61,8 @@ Based on design discussion here, we are considering the following changes:
 * Declare an argument x to be a double (numeric) scalar by: ```x = scalar("double")``` or ```x = scalar()``` (default type = "double") or "x = scalarDouble()" or "x = 3" (default value 3).
 * Allow creation of objects using functions of the form "integerMatrix", specifically combinations of ```[integer | numeric | logical]``` with ```[Scalar | Vector | Matrix | Array]```
 
+The goals here is to make type declaration and object creation as similar as possible, to make them familiar but not confusing relative to R programming, and to allow explicit declaration of scalars.  Would this be an improvement?  If not what do you suggest?
+
 ### 3. Coming soon: Compilation support for more core R functions.
 
 We are building support for a greater range of basic R syntax and functions, including:
