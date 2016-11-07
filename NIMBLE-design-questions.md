@@ -53,7 +53,7 @@ doSillyVectorStuff <- nimbleFunction(x = double(2)) {
 
 The type declaration ```double(2)``` looks like an R function call and a default value, but it is neither.  And it is different from ```matrix()```, which we would use in the function body to create a matrix. Similarly, the ```numeric(10)``` in the function creates a vector of length 10, but the same thing as a type declaration would appear as ```double(1, 10)```.
 
-Currently type declarations use ```integer(nDim)```, ```double(nDim)```, or ```logical(nDim)``` but object creation is done by nimble versions of ```integer()```, ```numeric()```, ```matrix()``` and ```array()```.  The latter are similar to R functions of the same name, but for NIMBLE they can take a (static) type argument such as "integer" or "numeric" (instead of "double").
+Currently type declarations use ```integer(nDim)```, ```double(nDim)```, or ```logical(nDim)``` (where nDim is the number of dimensions) but object creation is done by nimble versions of ```integer()```, ```numeric()```, ```matrix()``` and ```array()```.  The latter are similar to R functions of the same name, but for NIMBLE they can take a (static) type argument such as "integer" or "numeric" (instead of "double").
 
 Based on design discussion here, we are considering the following changes:
 * Declare an argument x to be a vector of length 2 by: ```x = numeric(2)``` or ```x = numericVector(2)```
