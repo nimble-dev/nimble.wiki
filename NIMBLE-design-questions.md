@@ -25,7 +25,17 @@ setAndCalc_for_my_model <- setAndCalc(m, c('a','b'))
 setAndCalc_for_my_model$run(c(0.1, 0.2))
 ```
 
-Under the hood, this is a class-like system, where ```setAndCalc``` is the class definition and ```setAndCalc_for_my_model``` is an object of the class.  This is the result of some evolution as NIMBLE grew.  Would it be better now to replace ```setAndCalc_for_my_model <- setAndCalc(m, c('a','b'))``` with the more class-like ```setAndCalc_for_my_model <- setAndCalc$new(m, c('a','b'))```?  This may seem like a small change, but we are wondering if it would be more, or less, natural for users.
+Under the hood, this is a class-like system, where ```setAndCalc``` is the class definition and ```setAndCalc_for_my_model``` is an object of the class.  This is the result of some evolution as NIMBLE grew.  
+
+Would it be better now to replace 
+
+```{r}
+setAndCalc_for_my_model <- setAndCalc(m, c('a','b'))
+```
+ with the more class-like
+```{r}setAndCalc_for_my_model <- setAndCalc$new(m, c('a','b'))```?
+
+This may seem like a small change, but we are wondering if it would be more, or less, natural for users.
 
 ### 2. Type declarations
 
