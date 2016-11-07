@@ -104,6 +104,11 @@ Thoughts?
 * (CP) I had been hoping that the type decs and the object creation could be similar syntax but I'm not seeing a natural way to do that, unless in type declarations we have numeric/integer/logical default to scalars and in object creation we have it default to vectors (of course this could be confusing), and then we use [integer|numeric|logical][Vector|Matrix|Array] as the full names in both cases. Of course in object creation they then take size and initial value arguments, unlike in type declaration.
 * (CP) For backward compatibility, we could have numeric() = double() and have numeric(0),numeric(1),... and integer(0), integer(1), ... and logical(0), logical(1), ... behave as they do now. So numeric/integer/logical have dimension as their first arg, with default of 0. 
 
+Here is my (PD) attempt at merging and choosing among ideas:
+* Support *both* [integer|numeric|logical][Scalar|Vector|Matrix|Array]() and scalar(), numeric(), matrix(), array() for *both* type declaration and object creation.  I agree the former are clearer because the type is not really dynamic and so is better indicated in the keyword, not an argument. But the latter are convenient because they more closely mimic familiar R functions.  I agree there is an explicit need to declare scalars.  The only difference is the latter four "functions" can take a type argument that defaults to "numeric"
+* Also support scalar type declaration via providing a default, such as x = 3 or x = 3L or x = TRUE.  Since this is feasible to do now, I don't think we should wait until we provide support for non-scalar defaults.
+
+
 #### Option 5: Option 4 with extension of nimbleFunctions to use limited default arguments
 
 Syntax would look like option 4.
