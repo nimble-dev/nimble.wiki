@@ -35,8 +35,7 @@ setAndCalc_for_my_model <- setAndCalc(m, c('a','b'))
  with the more class-like
 ```{r}
 setAndCalc_for_my_model <- setAndCalc$new(m, c('a','b'))
-``` ?
-
+``` 
 This may seem like a small change, but we are wondering if it would be more, or less, natural for users.
 
 ### 2. Type declarations
