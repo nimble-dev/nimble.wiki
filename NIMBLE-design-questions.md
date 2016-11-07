@@ -2,7 +2,7 @@ This page contains some NIMBLE design questions under consideration.  The NIMBLE
 
 ### 1. Writing and using nimbleFunctions
 
-Current the nimbleFunction system, when including setup code, works as follows:
+Currently the nimbleFunction system, when including setup code, works as follows:
 
 ```{r}
 setAndCalc <- nimbleFunction(
