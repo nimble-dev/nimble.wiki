@@ -1,4 +1,4 @@
-This page contains some NIMBLE design questions under consideration.  The NIMBLE development team is seeking input from users on these questions.  You can provide input [here](https://docs.google.com/forms/d/e/1FAIpQLSeqfgK7LKJrWRkrk-U42UpeZDYMDaEvaTNnwO0FtYG9DQUvhw/viewform):
+This page contains some NIMBLE design questions under consideration.  The NIMBLE development team is seeking input from users on these questions.  You can provide input anonymously (or not) [here](https://docs.google.com/forms/d/e/1FAIpQLSeqfgK7LKJrWRkrk-U42UpeZDYMDaEvaTNnwO0FtYG9DQUvhw/viewform):
 
 ### 1. Writing and using nimbleFunctions
 
