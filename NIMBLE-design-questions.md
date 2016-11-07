@@ -31,7 +31,7 @@ Under the hood, this is a class-like system, where ```setAndCalc``` is the class
 
 Early versions of NIMBLE led into some inconsistency and what some might see as awkwardness for type declarations for run-code.  For example, we have
 
-```
+```{r}
 doSillyVectorStuff <- nimbleFunction(x = double(2)) {
   y <- numeric(10)
   y[2:3] <- x[4:5,]
