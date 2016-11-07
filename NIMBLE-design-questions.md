@@ -55,7 +55,7 @@ The type declaration ```double(2)``` looks like an R function call and a default
 
 Currently type declarations use ```integer(nDim)```, ```double(nDim)```, or ```logical(nDim)``` (where nDim is the number of dimensions) but object creation is done by nimble versions of ```integer()```, ```numeric()```, ```matrix()``` and ```array()```.  The latter are similar to R functions of the same name, but for NIMBLE they can take a (static) type argument such as "integer" or "numeric" (instead of "double").
 
-Based on design discussion here, we are considering the following changes:
+Based on design discussion [here](Design of type declarations and object creation), we are considering the following changes:
 * Declare an argument x to be a vector of length 2 by: ```x = numeric(2)``` or ```x = numericVector(2)```
 * Declare an argument x to be a matrix of integers by: ```x = matrix("integer")``` or ```x = integerMatrix()```.
 * Declare an argument x to be a double (numeric) scalar by: ```x = scalar("double")``` or ```x = scalar()``` (default type = "double") or "x = scalarDouble()" or "x = 3" (default value 3).
