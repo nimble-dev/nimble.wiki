@@ -108,6 +108,14 @@ Here is my (PD) attempt at merging and choosing among ideas:
 * Support *both* ```[integer|numeric|logical][Scalar|Vector|Matrix|Array]()``` and scalar(), numeric(), matrix(), array() for *both* type declaration and object creation.  I agree the former are clearer because the type is not really dynamic and so is better indicated in the keyword, not an argument. But the latter are convenient because they more closely mimic familiar R functions.  I agree there is an explicit need to declare scalars.  The only difference is the latter four "functions" can take a type argument that defaults to "numeric"
 * Also support scalar type declaration via providing a default, such as x = 3 or x = 3L or x = TRUE.  Since this is feasible to do now, I don't think we should wait until we provide support for non-scalar defaults.
 
+More CP comments:
+* PD synthesis sounds reasonable to me. I'd like to have us have some discussion of defaults and argument ordering for these various functions/declarations. 
+* Of scalar(), numeric(), matrix() and array(), one of those (numeric) is not like the others. Would we also allow integer() and logical()? If so, we actually have three approaches: 
+     * [integer|numeric|logical][Scalar|Vector|Matrix|Array]()
+     * scalar(), matrix(), array()
+     * numeric(), logical(), integer()
+* How about we allow the default to be what is currently "double(0)", so that someone could simply do:  run = function(x, y) and have x and y be scalar doubles.
+* Will we have backward compatibility and allow integer(dim), logical(dim), double(dim) type declarations at least for a version or two? 
 
 #### Option 5: Option 4 with extension of nimbleFunctions to use limited default arguments
 
