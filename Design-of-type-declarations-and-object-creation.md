@@ -111,7 +111,7 @@ Here is my (PD) attempt at merging and choosing among ideas:
 More CP comments:
 * PD synthesis sounds reasonable to me. I'd like to have us have some discussion of defaults and argument ordering for these various functions/declarations. 
 * Of scalar(), numeric(), matrix() and array(), one of those (numeric) is not like the others. Would we also allow integer() and logical()? If so, we actually have three approaches: 
-     * [integer|numeric|logical][Scalar|Vector|Matrix|Array]()
+     * ```[integer|numeric|logical][Scalar|Vector|Matrix|Array]()```
      * scalar(), matrix(), array()
      * numeric(), logical(), integer()
 * How about we allow the default to be what is currently "double(0)", so that someone could simply do:  run = function(x, y) and have x and y be scalar doubles.
