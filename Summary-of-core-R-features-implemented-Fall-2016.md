@@ -10,7 +10,7 @@ rep()
     - scalar times, scalar each, scalar length.out
     - vector times
 
-seq()
+seq() and ':'
 * This works with the following exception: 
     - if arguments from, by and length.out are given, rep() does not work.  This will be fixed.
 
