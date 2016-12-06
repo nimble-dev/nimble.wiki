@@ -18,6 +18,10 @@ which()
 * This works.
 - arr.ind argument does not work (nor does useNames)
 
+creation of logical vectors
+* This works.
+* Some obvious features like "!" (not) and && and || need to be built
+
 initialization of matrix() with a non-scalar
 * This works.  array() can still be initialized only with a scalar.
 
