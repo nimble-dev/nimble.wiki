@@ -2,8 +2,8 @@ This page is a summary of implementation of some core R features into NIMBLE, al
 
 c()
 * This works, including:
-- flattening of objects with dimension > 2
-- promotion of types with double > integer > logical in priorty.  e.g. c(TRUE, 1.2) returns a double vector (1, 1.2)
+    - flattening of objects with dimension > 2
+    - promotion of types with double > integer > logical in priorty.  e.g. c(TRUE, 1.2) returns a double vector (1, 1.2)
 
 rep()
 * This works, including
