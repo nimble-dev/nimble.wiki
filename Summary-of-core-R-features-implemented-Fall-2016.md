@@ -23,6 +23,7 @@ initialization of matrix() with a non-scalar
 
 creating non-scalar logical objects
 * This works.  At the moment:
+- logical() is flagged by checkDSL as a possible problem - FIXME
 - the "not" operator ("!") does not work.
 - we need to look into & vs && and | vs ||.
 These will be fixed.
