@@ -13,6 +13,7 @@ rep()
 seq() and ':'
 * This works with the following exception: 
     - if arguments from, by and length.out are given, rep() does not work.  This will be fixed.
+* Negative integer sequences (2:1) need to be implemented.
 
 which()
 * This works.
