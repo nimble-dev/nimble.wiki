@@ -52,6 +52,7 @@ vectorized distribution functions
 - rt_nonstandard needs attention
 
 Not yet implemented (short list of immediate priorities):
+- single indexing when dimensionality  > 2.  e.g. mymatrix[2]
 - Return of a vector from dim(X).  Right now only dim(X)[i] works, i.e. immediately pulling out a needed scalar.
 - Type casting in vectorized arithmetic.  Right now Y <- A + B, if A is an integer vector and B is a double vector will not work.
 - rbind, cbind, append
