@@ -20,3 +20,18 @@ library(nimble)
 ```
 nimble:::clearCompiled(Rmodel)
 ```
+
+- Access / assign to a variable in a nested compiled nimbleFunction (without using the option `nimbleOptions(buildInterfacesForCompiledNestedNimbleFunctions = TRUE)`):
+```
+valueInCompiledNimbleFunction(outerNF$nestedNF, 'x')
+valueInCompiledNimbleFunction(outerNF$nestedNF, 'x', newValue)
+```
+
+- Get ancestors (parents) of a model node:
+```
+md <- model$getModelDef()
+parentIDs <- md$maps$edgesFrom[ md$maps$edgesTo == md$nodeName2GraphIDs(node) ]
+parentNodes <- md$maps$graphID_2_nodeName[ parentIDs ]
+```
+
+
