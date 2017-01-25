@@ -5,6 +5,7 @@ Here is how to try it:
 Install NIMBLE from the AD branch.
 
 You need to install CppAD on your own.  It's not in our repo yet.  To do so:
+
 1. Download CppAD from https://www.coin-or.org/CppAD/Doc/install.htm
 2. Unpack using "tar -xvzf [downloaded file name]"
 3. Go into the unpacked directory and "mkdir build". 
