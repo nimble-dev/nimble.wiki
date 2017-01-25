@@ -10,7 +10,7 @@ You need to install CppAD on your own.  It's not in our repo yet.  To do so:
 2. Unpack using "tar -xvzf [downloaded file name]"
 3. Go into the unpacked directory and "mkdir build". 
 4. Go into build: "cd build"
-5. Make sure you have cmake installed.  On OS X I installed homebrew (copy the installation shell line from their web site) and the "brew install cmake"
+5. Make sure you have cmake installed.  On OS X I installed via homebrew (which you can install using the shell line provided at their web site) and then "brew install cmake"
 6. From the build directory, do "cmake .."
 You do not need to do the "make install" step, although I guess you could.
 
