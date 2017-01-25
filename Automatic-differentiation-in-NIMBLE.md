@@ -19,6 +19,8 @@ nimbleOptions(CppAD_directory = PATH_TO_CPPAD)
 where PATH_TO_CPPAD should be a fully pathed character string to the directory that contains the cppad directory (typically cppad-2017XXXX) where XXXX is the date you downloaded it.
 
 Then try this example:
+
+```{r}
 nf <- nimbleFunction(
     name = 'ADtestFunction',
     setup = function(){},
@@ -37,4 +39,4 @@ x <- 1.5
 z <- 0.5 + 1:3
 cnf1$run(x, z)
 cnf1$run_gradient(x, z)
-
+```
