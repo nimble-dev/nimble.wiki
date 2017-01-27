@@ -11,8 +11,7 @@ rep()
     - vector times
 
 seq() and ':'
-* This works with the following exception: 
-    - if arguments from, by and length.out are given, rep() does not work.  This will be fixed.
+* Check the case when from and to are both integers but by is not 1
 * Negative integer sequences (2:1) need to be implemented.
 
 which()
