@@ -80,3 +80,8 @@ logProb <- model$calculate(nodes, derivs = c(1, 2))
 ## but now information variables should established in setup code
 logProb <- model$calculate(nodes, derivs = c(1), args = subsetOfNodes)
 ```
+
+Or if we go with the extra call layer above, then should it be:
+```{r}
+logProb <- derivs(model$calculate(nodes), order = c(1, 2), args = subsetOfNodes)
+```
