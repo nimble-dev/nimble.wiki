@@ -40,3 +40,34 @@ z <- 0.5 + 1:3
 cnf1$run(x, z)
 cnf1$run_gradient(x, z)
 ```
+
+## Discussion of eventual usage(s)
+
+### How do we want derivatives to be called from R or nimbleFunctions?
+
+Some initial ideas:
+
+First issue is how to ask for different (multiple) orders of derivatives
+
+```{r}
+y <- foo(x, derivs = c(0, 1, 2)) ## return a nimbleList of 0th, 1st, and 2nd order derivatives
+                                 ## This implies a deriv-enabled nimbleFunction automatically gets a "derivs" argument
+## Potential confusion:
+y[[1]] ## would be 0th order derivs
+y[[2]] ## would be 1st order derivs
+## but could be named
+y[['value']]
+y[['gradient']]
+y[['hessian']] ## or other naming ideas
+
+y <- derivs(foo(x), order = c(0, 1, 2)) ## This adds a call layer to the syntax but doesn't mess with foo's arguments
+## similar issues/ideas on using y as above
+```
+
+Another set of issues is about naming which arguments one wants derivatives with respect to.
+
+```{r}
+y <- derivs(foo(x, a, b), order = c(0, 2), args = c('x', 'a[2]'))
+## I'm assuming x is scalar but a is vector.  This raises all our familiar issues: writing a[2] as code, or character, and converting the meaning of 'a[2]' to a[2].
+```
+
