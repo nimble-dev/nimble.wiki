@@ -71,3 +71,12 @@ y <- derivs(foo(x, a, b), order = c(0, 2), args = c('x', 'a[2]'))
 ## I'm assuming x is scalar but a is vector.  This raises all our familiar issues: writing a[2] as code, or character, and converting the meaning of 'a[2]' to a[2].
 ```
 
+### What about from model$calculate?
+
+Similar issues to above will come up for model$calculate:
+
+```{r}
+logProb <- model$calculate(nodes, derivs = c(1, 2))
+## but now information variables should established in setup code
+logProb <- model$calculate(nodes, derivs = c(1), args = subsetOfNodes)
+```
