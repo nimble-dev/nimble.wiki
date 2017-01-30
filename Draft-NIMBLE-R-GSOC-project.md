@@ -12,17 +12,17 @@ There is a need to automate the comparison of different MCMC packages, and diffe
 
 NIMBLE includes a first version of the desired functionality, but we propose for it to be completely refactored and separated as a separate package to make it more generally useful.  Examples of the results of automated comparisons can be found here: https://nature.berkeley.edu/~pdevalpine/MCMC_comparisons/some_BUGS_comparisons/blocker/blocker.html.  Documentation can be found in MCMCsuite and compareMCMCs (to be linked or referenced).
 
-The NIMBLE implementation of this idea grew out of a narrow goal of running multiple MCMCs created within NIMBLE for the same model.  Then it was expanded to call MCMCs from other packages and generate comparison pages such as the one linked above.  However, the processing flow that evolved from this history limits flexibility.  It would be desirable to easily mix and match information from different runs into new comparisons, to modularize the choice of comparison metrics and allow multiple metrics, and to allow general mappings between different variable names and alternative formulations of equivalent models used in different cases.  In addition, the NIMBLE package is already large, and its MCMC comparison features are really a sideshow distinct from its core goals.  These are the motivations for re-writing a system for managing and comparing MCMC runs within and across packages and distribution it as an independent package.
+The NIMBLE implementation of this idea grew out of a narrow goal of running multiple MCMCs created within NIMBLE for the same model.  Then it was expanded to call MCMCs from other packages and generate comparison pages such as the one linked above.  However, the processing flow that evolved from this history limits flexibility.  It would be desirable to easily mix and match information from different runs into new comparisons, to modularize the choice of comparison metrics and allow multiple metrics, and to allow general mappings between different variable names and alternative formulations of equivalent models used in different cases.  In addition, the NIMBLE package is already large, and its MCMC comparison features are really a sideshow distinct from its core goals.  These are the motivations for re-writing a system for managing and comparing MCMC runs within and across packages and distributing it as an independent package.
 
 ## Details of your coding project
 
 As currently envisioned, the coding project would involve roughly the following steps:
 
-1. Studying the existing NIMBLE compareMCMCs system to gain understanding of the problem scope and limitations of the current design.
+1. Studying the existing NIMBLE compareMCMCs and MCMCsuite systems to gain understanding of the problem scope and limitations of the current design.
 
 2. Designing and implementing classes for the results, metadata, and comparison metrics of a single MCMC run and a collection of MCMC runs.
 
-3. Designing and implementing interfaces to call each MCMC system based on the common representation of run details.
+3. Designing and implementing interfaces to call each MCMC system based on a common representation of run details.
 
 4. Creating methods to collect multiple MCMC runs for comparisons that can be chosen in a flexible and extensible way.
 
