@@ -25,6 +25,8 @@ nimble:::clearCompiled(Rmodel)
 ```
 valueInCompiledNimbleFunction(outerNF$nestedNF, 'x')
 valueInCompiledNimbleFunction(outerNF$nestedNF, 'x', newValue)
+valueInCompiledNimbleFunction(Cmcmc$samplerFunctions[[i]], 'x')
+valueInCompiledNimbleFunction(Cmcmc$samplerFunctions[[i]], 'x', newValue)
 ```
 
 - Get ancestors (parents) of a model node:
