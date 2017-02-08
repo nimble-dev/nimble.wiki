@@ -50,10 +50,13 @@ vectorized distribution functions
 * An important difference: In R, the dimension of the return object is the dimension of the largest argument.  In NIMBLE, the number of dimensions of the return object must be determined at compile-time, so it is always a vector or a scalar.
 - rt_nonstandard needs attention
 
+type-casting in vectorized arithmetic and linear algebra
+* e.g. for Y <- A + B, if A is an integer vector and B is a double vector, Eigen needs A cast to double.  NIMBLE now does that.
+* Some cases still need testing.
+
 Not yet implemented (short list of immediate priorities):
 - single indexing when dimensionality  > 2.  e.g. mymatrix[2]
 - Return of a vector from dim(X).  Right now only dim(X)[i] works, i.e. immediately pulling out a needed scalar.
-- Type casting in vectorized arithmetic.  Right now Y <- A + B, if A is an integer vector and B is a double vector will not work.
 - rbind, cbind, append
 - for(i in X) where X can be arbitrary.  Right now X can only be sequential integers specified by ':'
 - component-wise arithmetic in > 2 dimensions
