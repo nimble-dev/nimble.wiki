@@ -37,7 +37,7 @@ values) do not work.
 * In R, if an index vector contains a "0", the result will not include
 a value corresponding to that index.  In NIMBLE, a "0" is not allowed
 in an index vector.
-* Does not work on LHS of "r" dist calls, getParam, or values 
+* Check on LHS of getParam or values 
 
 diag()
 * This works in all three usages: 
