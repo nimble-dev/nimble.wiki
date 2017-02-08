@@ -54,9 +54,11 @@ type-casting in vectorized arithmetic and linear algebra
 * e.g. for Y <- A + B, if A is an integer vector and B is a double vector, Eigen needs A cast to double.  NIMBLE now does that.
 * Some cases still need testing.
 
+return dim() as an integer vector
+* This works
+
 Not yet implemented (short list of immediate priorities):
 - single indexing when dimensionality  > 2.  e.g. mymatrix[2]
-- Return of a vector from dim(X).  Right now only dim(X)[i] works, i.e. immediately pulling out a needed scalar.
 - rbind, cbind, append
 - for(i in X) where X can be arbitrary.  Right now X can only be sequential integers specified by ':'
 - component-wise arithmetic in > 2 dimensions
