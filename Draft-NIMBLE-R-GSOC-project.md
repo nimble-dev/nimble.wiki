@@ -53,9 +53,9 @@ Here is a series of steps of increasing degree of challenge.
 
 * Write a reference class definition (sampleInfoClass) for objects that hold a numeric vector and a list of arbitrary metrics of the vector.
 * Write a reference class definition for a collection (sampleInfoCollectionClass) of sampleInfoClass objects.
-* Write a function that takes as input a sampleInfoCollectionClass and a function that computes a scalar metric from the numeric vector in each sampleInfoClass and adds the result to its list of calculated metrics.
-* Write a function that takes as input a sampleInfoCollectionClass object and the name of a metric.  It should create a barplot from the value of the named metric from each sampleInfoClass object in the sampleInfoCollectionClass object.  
-* Extend the previous function (or write a separate function) that generates an html page displaying the barplot. 
+* Add a method to sampleInfoCollectionClass that takes as input a function that computes a scalar metric from a numeric vector.  It should apply that function to the numeric vector in each sampleInfoClass object and add the result to the list of calculated metrics for the same sampleInfoClass object.
+* Add a method to sampleInfoCollectionClass that takes as input the name of a metric and a function that creates a barplot.  It should create a data frame by extracting the named metric from each sampleInfoClass object and pass that data frame to the plotting function to generate a barplot.  
+* Add another method to sampleInfoCollectionClass that generates an html page displaying a barplot generated as above. 
 
 ## Solutions of Tests
 
