@@ -49,6 +49,14 @@ The new package will make it easy for researchers to compare different MCMCs for
 
 ## Tests
 
-Here we put coding tests to evaluate applicant skills.  Maybe: Something to code-generate html with ggplot2 MCMC trace plots from two nimble configurations?
+Here is a series of steps of increasing degree of challenge.
+
+* Write a reference class definition (sampleInfoClass) for objects that hold a numeric vector and a list of arbitrary metrics of the vector.
+* Write a reference class definition for a collection (sampleInfoCollectionClass) of objects of the above class.
+* Write a function that takes as input a sampleInfoCollectionClass and a function that computes a scalar metric from the numeric vector in each sampleInfoClass and adds the result to its list of calculated metrics.
+* Write a function that takes as input a sampleInfoCollectionClass object and the name of a metric.  It should create a barplot from the value of the named metric from each sampleInfoClass object in the sampleInfoCollectionClass object.  
+* Extend the previous function (or write a separate function) that generates an html page displaying the barplot. 
 
 ## Solutions of Tests
+
+N/A
