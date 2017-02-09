@@ -4,21 +4,21 @@ This is a draft entry for the R-GSoC project list.  It is for feedback from NIMB
 
 ## Background
 
-Markov chain Monte Carlo (MCMC) is an important family of algorithms for generating simulations from complicated posterior distributions in Bayesian analysis.  There are now numerous software systems that provide MCMC for generally specified models, including JAGS, WinBUGS, OpenBUGS, Stan, and NIMBLE.  NIMBLE is an R package, and there are R packages to call the other MCMC packages from R.   The different MCMC systems provide different levels of algorithm customization, from modules in JAGS to writing and combining new samplers in NIMBLE.  In addition the different packages have different systems for writing models, from variants of the BUGS language to Stan's separate language.
+Markov chain Monte Carlo (MCMC) is an important family of algorithms for generating simulations from complicated posterior distributions in Bayesian analysis.  There are now numerous software systems that provide MCMC for generally specified models, including JAGS, WinBUGS, OpenBUGS, Stan, and [NIMBLE](http://r-nimble.org), among others.  NIMBLE is an R package, and there are R packages to call the other MCMC packages from R.   The different MCMC systems provide different levels of algorithm customization, from modules in JAGS to writing and combining new samplers in NIMBLE.  In addition the different packages have different systems for writing models, from variants of the BUGS language to Stan's separate language.
 
 There is a need to automate the comparison of different MCMC packages, and different customizations within each package, for purposes of choosing the best package for a particular problem and improving packages by revealing their strengths and weaknesses.  This project would be to develop a new R package for that purpose.
 
 ## Related Works
 
-NIMBLE includes a first version of the desired functionality, but we propose for it to be completely refactored and separated as a separate package to make it more generally useful.  Examples of the results of automated comparisons can be found here: https://nature.berkeley.edu/~pdevalpine/MCMC_comparisons/some_BUGS_comparisons/blocker/blocker.html.  Documentation can be found in MCMCsuite and compareMCMCs (to be linked or referenced).
+NIMBLE includes a first version of the desired functionality, but we propose for it to be completely refactored and separately packaged to make it more generally useful.  Examples of the results of automated comparisons can be found [here](https://nature.berkeley.edu/~pdevalpine/MCMC_comparisons/some_BUGS_comparisons/blocker/blocker.html).  Documentation can be found in ```?MCMCsuite``` and ```?compareMCMCs``` in the [nimble](https://cran.r-project.org/web/packages/nimble/index.html) package.
 
-The NIMBLE implementation of this idea grew out of a narrow goal of running multiple MCMCs created within NIMBLE for the same model.  Then it was expanded to call MCMCs from other packages and generate comparison pages such as the one linked above.  However, the processing flow that evolved from this history limits flexibility.  It would be desirable to easily mix and match information from different runs into new comparisons, to modularize the choice of comparison metrics and allow multiple metrics, and to allow general mappings between different variable names and alternative formulations of equivalent models used in different cases.  In addition, the NIMBLE package is already large, and its MCMC comparison features are really a sideshow distinct from its core goals.  These are the motivations for re-writing a system for managing and comparing MCMC runs within and across packages and distributing it as an independent package.
+The NIMBLE implementation of this idea grew out of a narrow goal of comparing multiple MCMCs created within NIMBLE for the same model.  Then it was expanded to call MCMCs from other packages and generate comparison pages such as the one linked above.  However, the processing flow that evolved from this history limits flexibility.  It would be desirable to easily mix and match information from different runs into new comparisons, to modularize the choice of comparison metrics and allow multiple metrics, and to allow general mappings between different variable names and alternative formulations of equivalent models used in different cases.  In addition, the NIMBLE package is already large, and its MCMC comparison features are really a sideshow distinct from its core goals.  These are the motivations for re-writing a system for managing and comparing MCMC runs within and across packages and distributing it as an independent package.
 
 ## Details of your coding project
 
 As currently envisioned, the coding project would involve roughly the following steps:
 
-1. Studying the existing NIMBLE compareMCMCs and MCMCsuite systems to gain understanding of the problem scope and limitations of the current design.
+1. Studying the existing NIMBLE ```compareMCMCs``` and ```MCMCsuite``` systems to gain understanding of the problem scope and limitations of the current design.
 
 2. Designing and implementing classes for the results, metadata, and comparison metrics of a single MCMC run and a collection of MCMC runs.
 
@@ -28,7 +28,7 @@ As currently envisioned, the coding project would involve roughly the following 
 
 5. Adapting and generalizing the existing graph- and html-generation system to be more flexible and extensible.
 
-6. Writing tests and documentation
+6. Writing tests and documentation.
 
 7. Putting it all together into an R package.
 
@@ -44,7 +44,8 @@ The new package will make it easy for researchers to compare different MCMCs for
 
 ## Mentors
 
-Perry de Valpine and Daniel Turek
+* [Perry de Valpine](https://nature.berkeley.edu/~pdevalpine/) <pdevalpine@berkeley.edu>
+* [Daniel Turek](http://danielturek.weebly.com/) <dbt1@williams.edu>
 
 ## Tests
 
