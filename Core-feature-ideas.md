@@ -42,6 +42,8 @@ We'd probably do this by generating code for [CppAD](http://www.coin-or.org/CppA
 
 We'd probably do this by generating code and compiler directives for one or more distributed computing protocols.
 
+Might get use cases / optimized code examples from Marc Suchard.
+
 #### Faster compiled execution.
 
 There are some aspects of generated C++ that could be improved to achieve faster compiled execution.  One likely culprit for slow performance is nimCopy for lots of model or modelValues elements.
