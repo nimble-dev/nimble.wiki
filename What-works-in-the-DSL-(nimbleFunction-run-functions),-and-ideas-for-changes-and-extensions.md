@@ -62,6 +62,8 @@ A new parameter option for round() in the DSL:
 #### more math functions
 - in particular, besselK from Rmath would be useful for spatial Matern covariance
 
+- think about Kronecker product covariance/precision matrices
+
 ### More consistent type declaration and object creation system.  See [[separate page|Design-of-type-declarations-and-object-creation]] on this topic.
 
 
