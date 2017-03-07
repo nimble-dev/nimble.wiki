@@ -20,3 +20,7 @@ Developer manuals and tutorials
 [[Random tips and tricks | Random tips and tricks]]
 
 [[Various feature ideas/requests | Various feature ideas/requests]]
+
+Notes on various features under development/consideration
+
+[[Pivoted Cholesky | Pivoted Cholesky]]
