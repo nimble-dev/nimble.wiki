@@ -30,5 +30,7 @@ So the translation of our 4 core operations above are:
 - tmp %*% B or crossprod(tmp, B):  $$ P^\top L P B $$
 
 
-I haven't fully figured out the Eigen syntax for these, but am a good chunk of the way there. In particular, the following implements forwardsolve, but with the diagonal part -- I'm still trying to figure out how to take vectorD (a vector) and do an efficient 'matrix' multiplication with D^{1/2} or D^{-1/2}.  
+I haven't fully figured out the Eigen syntax for these, but am a good chunk of the way there. In particular, the following implements forwardsolve, but is missing the diagonal matrix piece (see below):   
 ```A2.ldlt().transpositionsP().transpose() * A2.ldlt().matrixL().solve(A2.ldlt().transpositionsP() * B);```
+
+I'm still trying to figure out how to take vectorD (a vector) and do an efficient 'matrix' multiplication with D^{1/2} or D^{-1/2}. This presumably involves element-wise multiplication and therefore something like use of array() or cwiseProduct() but need to work on this more. 
