@@ -14,4 +14,11 @@ These notes provide an overview of some thoughts on improving efficiency of our 
 
 * provide dflat and dhalfflat (perhaps named differently) for improper priors that are handled by conjugacy system (including for dhalfflat recognizing that dhalfflat on std deviation parameter is IG(-0.5, 0) on variance and therefore conjugate); also check and probably allow `N(0,prec=0)`, `N(0,var=Inf)`, `N(0,sd=Inf)`
 
+* provide besselK function so we can provide matern covariance
+
+* consider possibility of allowing shallow copies with values(), getParam(), etc.
+
+* implement crossproduct()
+
+* think about Kronecker product calculations
 
