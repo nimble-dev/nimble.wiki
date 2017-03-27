@@ -8,11 +8,11 @@ I'd like to avoid run-time recalculation of coeff and offset when we can detect 
 
 I see two paths forward here:
 
-1. At the stage of processing BUGS code, convert dmnorm when appropriate to dmnorm_simple, dmnorm_offset, dmnorm_coeff, and dmnorm_linear that have coeff and offset parameters as appropriate. 
+* At the stage of processing BUGS code, convert dmnorm when appropriate to dmnorm_simple, dmnorm_offset, dmnorm_coeff, and dmnorm_linear that have coeff and offset parameters as appropriate. 
 
 Then in conjugacy checking add to the control argument information about which dependent nodes we know the coeff and offset. Then pass the enhanced control object in when we generate the dmnorm conjugate sampler so that for relevant dependencies, we use getParam(node, 'coeff') and getParam(node, 'offset') as appropriate rather than numerically calculating them. 
 
-2) Alternatively, don't add new dmnorm variants. Rather when we create the control argument include coeff and offset expressions for relevant dependent nodes. E.g., for `y~dmnorm(A[1:3,1:3]*mu[1:3]+b[1:3],Q)`, coeff would be 'A[1:3,1:3]'. Then when we generate the sampler nimbleFunction, do things like 
+* Alternatively, don't add new dmnorm variants. Rather when we create the control argument include coeff and offset expressions for relevant dependent nodes. E.g., for `y~dmnorm(A[1:3,1:3]*mu[1:3]+b[1:3],Q)`, coeff would be 'A[1:3,1:3]'. Then when we generate the sampler nimbleFunction, do things like 
 `dep_dmnorm_coeff[i,,] = model[[coeff[i]]]`
 
 In conjugacy checking, we'll need to do some parsing of the 'mean' for each dependent to be able to pick out the correct variables with their indices, and correctly handle if the expression is more complicated than A*mu+b. 
