@@ -6,6 +6,8 @@ These notes provide an overview of how we might handle Cholesky decomposition fo
 * [[Multivariate normal conjugacy | Multivariate normal conjugacy]]
 These notes provide an overview of some thoughts on improving efficiency of our dmnorm conjugacy handling for cases where we have dependencies like: `Y~dmnorm(A*mu+b)`, `Y~dmnorm(mu+b)`, `Y~dmnorm(A*mu)`, `Y~dmnorm(mu)`
 
+* [[geoNimble | geoNimble]] These notes discuss how we might handle core features in geoBUGS.
+
 * Sparse matrix handling: Eigen provides a sparse matrix type that defaults to column major standard sparse matrix storage with vector of values, vector of row indices, and vector of column starts. We need handling to create such matrices from said vectors or from dense matrix and then to properly translate matrix operations on such matrices to calls to Eigen functions such as SimplicialLDLT that work on sparse matrices. 
 
 * Provide inverse-Wishart distribution and conjugacy handling
