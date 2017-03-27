@@ -22,6 +22,3 @@ Developer manuals and tutorials
 
 [[Various feature ideas/requests | Various feature ideas/requests]]
 
-Notes on various features under development/consideration
-
-[[Pivoted Cholesky | Pivoted Cholesky]]
