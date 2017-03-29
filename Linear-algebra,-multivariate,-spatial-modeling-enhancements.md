@@ -10,15 +10,15 @@ These notes provide an overview of some thoughts on improving efficiency of our 
 
 * Sparse matrix handling: Eigen provides a sparse matrix type that defaults to column major standard sparse matrix storage with vector of values, vector of row indices, and vector of column starts. We need handling to create such matrices from said vectors or from dense matrix and then to properly translate matrix operations on such matrices to calls to Eigen functions such as SimplicialLDLT that work on sparse matrices. 
 
-* Provide inverse-Wishart distribution and conjugacy handling
-
 * allow variants on dmnorm such as mvnorm_scaledMatrix, mvnorm_diagonalMatrix and mvnorm_scaledIdentity that are handled efficiently in calculate, simulate, and conjugacy calculations
 
 * provide dflat and dhalfflat (perhaps named differently) for improper priors that are handled by conjugacy system (including for dhalfflat recognizing that dhalfflat on std deviation parameter is IG(-0.5, 0) on variance and therefore conjugate); also check and probably allow `N(0,prec=0)`, `N(0,var=Inf)`, `N(0,sd=Inf)`
 
-* provide besselK function so we can provide matern covariance
-
 * consider possibility of allowing shallow copies with values(), getParam(), etc.
+
+* Provide inverse-Wishart distribution and conjugacy handling
+
+* provide besselK function so we can provide matern covariance
 
 * implement crossproduct()
 
