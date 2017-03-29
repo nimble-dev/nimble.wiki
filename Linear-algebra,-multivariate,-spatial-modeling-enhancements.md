@@ -22,7 +22,7 @@ These notes provide an overview of some thoughts on improving efficiency of our 
 
 * provide besselK function so we can provide matern covariance
 
-* implement crossproduct()
+* implement crossproduct(): looks like this should be done analogous to EIGEN_CHOL but with 4 cases (xtx, xty, xxt, xyt), simply as x.transpose()*x and the like using Eigen.
 
 * think about Kronecker product calculations
 
