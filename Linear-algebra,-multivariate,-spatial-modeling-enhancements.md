@@ -20,7 +20,9 @@ These notes provide an overview of some thoughts on improving efficiency of our 
 
 * Provide inverse-Wishart distribution and conjugacy handling
 
-* provide besselK function so we can provide matern covariance
+* provide besselK function so we can provide matern covariance - drafted in besselK2 branch using new recyclingRule functionality. Could also probably be done without recycling via Eigen array().unaryExpr(), but that would require some work to use unaryExpr with additional arguments.
+
+* provide matern function in DSL by mimicing new besselK.
 
 * implement crossproduct(): looks like this should be done analogous to EIGEN_CHOL but with 4 cases (xtx, xty, xxt, xyt), simply as x.transpose()*x and the like using Eigen.
 
