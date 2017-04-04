@@ -8,7 +8,7 @@ ldlt() in Eigen produces an object that has the following methods:
 $$ \Sigma = P^\top L D U P $$
 
 C++ generation: 
-should we translate ```tmp <- chol(matrix, pivot = TRUE)``` to have tmp be the Eigen result of ldlt() or tmp be a nimList that contains the Eigen result of ldlt() as well as $L, $U, $D, $P?  If the former, then when a user does something like tmp$U we need to translate that to tmp.matrixU() as opposed to simple list operations. 
+should we translate ```tmp <- chol(matrix, pivot = TRUE)``` to have tmp be the Eigen result of ldlt() or tmp be a nimList that contains the Eigen result of ldlt() as well as $L, $U, $D, $P?  If the former, then when a user does something like tmp$U we need to translate that to tmp.matrixU() as opposed to simple list operations. Or we could have the ldlt object be a nimbleFunction with methods such as backsolve, solve, %*%, etc (see below). Pulling out $U, $D, etc. might involve active bindings when done on the R side.
 
 Cholesky methods:
 The natural things to do with the result of LDLT are as follows where U and L here are taken to be the result of the unpivoted Cholesky:
