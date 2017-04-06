@@ -12,7 +12,7 @@ These notes provide an overview of some thoughts on improving efficiency of our 
 
 * fix overwrite of inputs in dmnorm_chol, {r,d}wish_chol, perhaps with argument to allow overwrite for cases where copy is made elsewhere (calling from R, nodeFunctions; need to clarify where is is that nodeFunctions do a copy)
 
-* allow variants on dmnorm such as mvnorm_scaledMatrix, mvnorm_diagonalMatrix and mvnorm_scaledIdentity that are handled efficiently in calculate, simulate, and conjugacy calculations
+* allow variants on dmnorm such as mvnorm_scaledMatrix, mvnorm_diagonalMatrix and mvnorm_scaledIdentity that are handled efficiently in calculate, simulate, and conjugacy calculations. These could be particularly useful for conjugate dmnorm updates in spatial and related circumstances where the matrix depends only in a simple way on parameters.
 
 * provide dflat and dhalfflat (perhaps named differently) for improper priors that are handled by conjugacy system (including for dhalfflat recognizing that dhalfflat on std deviation parameter is IG(-0.5, 0) on variance and therefore conjugate); also check and probably allow `N(0,prec=0)`, `N(0,var=Inf)`, `N(0,sd=Inf)`
 
