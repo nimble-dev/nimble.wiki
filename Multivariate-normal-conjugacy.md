@@ -6,6 +6,10 @@ I'd like to avoid run-time recalculation of coeff and offset when we can detect 
 `y~dmnorm(A*mu,Q)`
 `y~dmnorm(A*mu+b,Q)`
 
+Per discussion at 4/5/17 meeting, we could generate individualized getCoeff and getOffset (or getContributionPrec and getContributionMean) nimbleFunctions. More simply, we might use functionality in current linearity checker to pull out coeff and offset variables (including index blocks) and hard-code those into the conjugate sampler. 
+
+Old notes from Chris:
+
 I see two paths forward here:
 
 * At the stage of processing BUGS code, convert dmnorm when appropriate to dmnorm_simple, dmnorm_offset, dmnorm_coeff, and dmnorm_linear that have coeff and offset parameters as appropriate. 
