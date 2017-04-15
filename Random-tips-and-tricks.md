@@ -1,3 +1,8 @@
+- To check that a C++ compiler installed:
+```
+devtools::has_devel()
+```
+
 - To see the internal adaptation info from adaptive samplers:
 ```
 nimbleOptions(buildInterfacesForCompiledNestedNimbleFunctions=TRUE)
