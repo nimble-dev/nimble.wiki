@@ -15,3 +15,7 @@ A list of ideas raised by users or the development team:
 * nicer interface to varInfo?
 * special case conjugate samplers: exp is gamma, unif is everything, chisq is gamma, etc. scalar N with mv N descendants is conj (might be hard)
 * distributions to add: pareto, double exponential/laplace, inverse wishart, inverse gamma, generalized gamma, multivariate t
+* revise BUGS dist parameter names (e.g. prec instead of tau)
+* make distributionsInputList for R default parameterizations
+* improve NamedObjects implementation
+* 
