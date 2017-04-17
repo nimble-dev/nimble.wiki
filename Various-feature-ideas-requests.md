@@ -9,4 +9,4 @@ A list of ideas raised by users or the development team:
 * Automatically handle <- vs. <<- issues?
 * Make a proper scoping system for nimbleFunctions
 * Progress bar for building models or other steps
-* 
+* Initialize CmodelValues with NA_real?
