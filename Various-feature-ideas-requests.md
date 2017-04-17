@@ -10,3 +10,8 @@ A list of ideas raised by users or the development team:
 * Make a proper scoping system for nimbleFunctions
 * Progress bar for building models or other steps
 * Initialize CmodelValues with NA_real?
+* [Pivoted Cholesky]
+* getPositions and/or getParents
+* nicer interface to varInfo?
+* special case conjugate samplers: exp is gamma, unif is everything, chisq is gamma, etc. scalar N with mv N descendants is conj (might be hard)
+* distributions to add: pareto, double exponential/laplace, inverse wishart, inverse gamma, generalized gamma, multivariate t
