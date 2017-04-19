@@ -34,6 +34,8 @@ These would be implemented by taking advantage of what [Eigen](http://eigen.tuxf
 
 #### Use of optimization algorithms (like R's optim) within nimbleFunctions
 
+See [design doc](https://github.com/nimble-dev/nimble/wiki/Design-Doc:-support-optim()-and-optimize()).
+
 #### Automatic differentiation
 
 We'd probably do this by generating code for [CppAD](http://www.coin-or.org/CppAD/).
