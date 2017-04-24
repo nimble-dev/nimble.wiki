@@ -43,7 +43,7 @@ Some observations about this:
 
 1a. Make optim become nimOptim.
 
-1b. Try adding optim where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  One thing not stated there is to add an entry to sizeCalls for "nimOptim".
+1b. Try adding optim where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  For this we'd typically call the new size processor `sizeOptim`. Then there would need to be a new entry in sizeCalls, like `nimOptim = 'sizeOptim'`.
 
 1c. (Skip eigenization steps for now).
 
