@@ -15,18 +15,19 @@ Ideas will follow sequence of processing steps.
 
 In the current prototype, keyword processing creates something like the following
 
-`
+```{r}
 {
   vPtrFor_innerNF <- voidPtr(innerNF,nimbleFunction)
   vPtrFor_yProvided <- voidPtr(ARG2_yProvided_,double(1))
   vPtrFor_2p5 <- voidPtr(Interm_6,double(=0,default=2.5))
   bareBonesOptim(initPar=ARG1_xInit_,optFun=OPTIMREADY_nfObjective,voidNimFunPtr=vPtrFor_innerNF,numAdditionalArgs=3,y=vPtrFor_yProvided,z=vPtrFor_2p5,w=vPtrFor_2p5)
 }
-`
+```
 
 It also creates a line of `newSetupCode` (I think to create an object named `OPTIMREADY_nfObjective` whose role is really to trigger some other steps later).
 
 Some observations about this:
+
     * We originally thought the "method" would have to be baked in at compile time and become a different keyword (e.g. `bareBonesOptim`.  We can evaluate if that is necessary.  We can probably have run-time flexibility for method.
 
     * Lifting of arguments to temporary variables (voidPtrs) is typically done in size processing, not keyword processing.
