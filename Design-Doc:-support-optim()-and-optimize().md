@@ -39,26 +39,28 @@ Some observations about this:
 
 ### Tasks to be done:
 
-1. Add a new keyword `optim(-)` with trivial behavior (`optim(x) = x`).
+- [ ] Add a new keyword `optim(-)` with trivial behavior (`optim(x) = x`).
 
-    1. Make `optim` become `nimOptim`.
+    - [ ] Make `optim` become `nimOptim`.
 
-    2. Add `optim` where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  Name the new size processor `sizeOptim`. Add a new entry in `sizeCalls`, like `nimOptim = 'sizeOptim'`.
+    - [ ] Add `optim` where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  Name the new size processor `sizeOptim`. Add a new entry in `sizeCalls`, like `nimOptim = 'sizeOptim'`.
 
-    3. (Skip eigenization steps for now).
+    - (Skip eigenization steps for now).
 
-    4. (Skip genCpp steps because default will be to emit `nimOptim` as the function name.  Later if needed we can make an entry in `cppOutputCalls` in `genCpp_generateCpp.R`)
+    - (Skip genCpp steps because default will be to emit `nimOptim` as the function name.  Later if needed we can make an entry in `cppOutputCalls` in `genCpp_generateCpp.R`)
 
-2. Define two `nimbleList` types: one for control, one for output of `optim()`.
+- [ ] Define two `nimbleList` types: one for control, one for output of `optim()`.
 
-3. Plumb `optim()` to return its `nimbleList` type.
+- [ ] Plumb `optim()` to return its `nimbleList` type.
 
-4. Plumb `optim()` to input two arguments `(par, fn)`, assuming method = 'Nelder-Mead' (say), and `fn` is an `RCfunction` or a local method or another nimbleFunction's method.  Perform the following steps in the size processor (as initially prototyped in keyword processing):
+- [ ] Plumb `optim()` to input two arguments `(par, fn)`, assuming method = 'Nelder-Mead' (say), and `fn` is an `RCfunction` or a local method or another nimbleFunction's method.  Perform the following steps in the size processor (as initially prototyped in keyword processing):
 
-    1. create voidPtrs (but you could add them directly to the symbolTable instead of constructing code); 
+    - [ ] Create voidPtrs (or add them directly to the `symbolTable` instead of constructing code); 
 
-    2. Record types needed for `optim` in the `neededTypes` system.  For a nimbleFunction, neededTypes is a list of objects (e.g. nfProcessing) that represent types that will be needed for successful compilation of the current code.   For an RCfunProc, instead of "NeededTypes" it is called "neededRCfuns".  This should be renamed neededTypes (also for purposes of nimbleLists), and we can probably use it to record types needed for optim.
+    - [ ] Record types needed for `optim` in the `neededTypes` system.  For a nimbleFunction, neededTypes is a list of objects (e.g. `nfProcessing`) that represent the types needed to compile the current code.
 
+        - [ ] Rename the `RCfunProc` list from `neededRcFuns` to `NeededTypes`. (This renaming is useful for both `nimbleList`s and for `optim`.
 
+- [ ] Handle Eigenization.
 
-
+- [ ] Repeat the process for 'optimize()'.
