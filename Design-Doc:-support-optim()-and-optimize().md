@@ -39,11 +39,11 @@ Some observations about this:
 
 ### Tasks to be done:
 
-- [ ] [PR](https://github.com/fritzo/nimble/pull/1) Expunge Cliff's original `optim()` code to prepare for reimplementation.
+- [x] [PR](https://github.com/fritzo/nimble/pull/1) Expunge Cliff's original `optim()` code to prepare for reimplementation.
 
 - [ ] [PR](https://github.com/fritzo/nimble/pull/2) Add a new keyword `fakeOptim(-)` with trivial behavior (`fakeOptim(x) = x`).
 
-    - [ ] Make `fakeOptim` become `nimFakeOptim`.
+    - [x] Make `fakeOptim` become `nimFakeOptim`.
 
     - [ ] Add `fakeOptim` where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  Name the new size processor `sizeOptim`. Add a new entry in `sizeCalls`, like `nimFakeOptim = 'sizeOptim'`.  As the following steps progress, `sizeOptim` will gain more steps.  It will need to label it's return type as a nimbleList, ensure the sizeExprs is an appropriate nimbleList symbol (see other cases, talk to NM), and probably self-lift out of non-assignment callers.  Also it will probably process some of the nimOptim arguments.
 
