@@ -43,11 +43,11 @@ Some observations about this:
 
     - [ ] Make `fakeOptim` become `nimFakeOptim`.
 
-    - [ ] Add `fakeOptim` where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  Name the new size processor `sizeOptim`. Add a new entry in `sizeCalls`, like `nimOptim = 'sizeOptim'`.
+    - [ ] Add `fakeOptim` where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  Name the new size processor `sizeOptim`. Add a new entry in `sizeCalls`, like `nimFakeOptim = 'sizeOptim'`.
 
     - (Skip eigenization steps for now).
 
-    - (Skip genCpp steps because default will be to emit `nimOptim` as the function name.  Later if needed we can make an entry in `cppOutputCalls` in `genCpp_generateCpp.R`)
+    - (Skip genCpp steps because default will be to emit `nimFakeOptim` as the function name.  Later if needed we can make an entry in `cppOutputCalls` in `genCpp_generateCpp.R`)
 
 - [ ] Define two `nimbleList` types: one for control, one for output of `fakeOptim()`.
 
