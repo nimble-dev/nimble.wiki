@@ -39,27 +39,35 @@ Some observations about this:
 
 ### Tasks to be done:
 
-- [ ] Add a new keyword `optim(-)` with trivial behavior (`optim(x) = x`).
+- [ ] Add a new keyword `fakeOptim(-)` with trivial behavior (`fakeOptim(x) = x`).
 
-    - [ ] Make `optim` become `nimOptim`.
+    - [ ] Make `fakeOptim` become `nimFakeOptim`.
 
-    - [ ] Add `optim` where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  Name the new size processor `sizeOptim`. Add a new entry in `sizeCalls`, like `nimOptim = 'sizeOptim'`.
+    - [ ] Add `fakeOptim` where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  Name the new size processor `sizeOptim`. Add a new entry in `sizeCalls`, like `nimOptim = 'sizeOptim'`.
 
     - (Skip eigenization steps for now).
 
     - (Skip genCpp steps because default will be to emit `nimOptim` as the function name.  Later if needed we can make an entry in `cppOutputCalls` in `genCpp_generateCpp.R`)
 
-- [ ] Define two `nimbleList` types: one for control, one for output of `optim()`.
+- [ ] Define two `nimbleList` types: one for control, one for output of `fakeOptim()`.
 
-- [ ] Plumb `optim()` to return its `nimbleList` type.
+- [ ] Plumb `fakeOptim()` to return its `nimbleList` type.
 
-- [ ] Plumb `optim()` to input two arguments `(par, fn)`, assuming method = 'Nelder-Mead' (say), and `fn` is an `RCfunction` or a local method or another nimbleFunction's method.  Perform the following steps in the size processor (as initially prototyped in keyword processing):
+- [ ] Plumb `fakeOptim()` to input two arguments `(par, fn)`, assuming method = 'Nelder-Mead' (say), and `fn` is an `RCfunction` or a local method or another nimbleFunction's method.  Perform the following steps in the size processor (as initially prototyped in keyword processing):
 
     - [ ] Create voidPtrs (or add them directly to the `symbolTable` instead of constructing code); 
 
     - [ ] Record types needed for `optim` in the `neededTypes` system.  For a nimbleFunction, neededTypes is a list of objects (e.g. `nfProcessing`) that represent the types needed to compile the current code.
 
-        - [ ] Rename the `RCfunProc` list from `neededRcFuns` to `NeededTypes`. (This renaming is useful for both `nimbleList`s and for `optim`.
+        - [ ] Rename the `RCfunProc` list from `neededRcFuns` to `NeededTypes`. (This renaming is useful for both `nimbleList`s and for `fakeOptim`.
+
+- [ ] Create a C++ wrapper 'nimOptim()' around R's C implementation of ['optim()'](https://github.com/wch/r-source/blob/trunk/src/library/stats/src/optim.c#L175).
+
+- [ ] Swap out the C++ implementation to use 'nimOptim()'.
+
+- [ ] Replace all occurrences of 'fakeOptim' with 'optim'.
+
+    - At this point we should have a minimal working implementation (w/o support for vectors).
 
 - [ ] Handle Eigenization.
 
