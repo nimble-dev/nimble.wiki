@@ -37,7 +37,7 @@ Some observations about this:
 * The prototype only works if the objective function is the run function of a nimbleFunction class (i.e. with setup code).  We probably, ideally, want optim to work with 3-4 cases: an RCfunction (aka simple nimbleFunction, without setup code), a member function of the same class in which optim is being used, or a method of another class (potentially nested: method of a nimbleFunction contained in another nimbleFunction, `optim(par, fn = A$B$foo)`).  The prototype works only because (using our example) keyword processing for nf2Gen$run can expect that innerNF is already populated in the symbolTable and we can look up its `run` symbol.  But for some of the desired cases, we won't be able to find another nimbleFunction's symbolTable until size processing. E.g. if we call `optim(par, fn = foo)` and foo is an RCfunction, we would normally not know anything about foo during keyword processing, but we would know (or be able to find out) about it during size processing.  Summary: I bet we'll want to move much (all?) of what keyword processing does in the prototype to size processing.
 
 
-### Tasks to be done:
+### Task summary
 
 - [x] [PR](https://github.com/fritzo/nimble/pull/1) Expunge Cliff's original `optim()` code to prepare for reimplementation.
 
@@ -45,7 +45,9 @@ Some observations about this:
 
     - [x] Make `fakeOptim` become `nimFakeOptim`.
 
-    - [ ] Add `fakeOptim` where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  Name the new size processor `sizeOptim`. Add a new entry in `sizeCalls`, like `nimFakeOptim = 'sizeOptim'`.  As the following steps progress, `sizeOptim` will gain more steps.  It will need to label it's return type as a nimbleList, ensure the sizeExprs is an appropriate nimbleList symbol (see other cases, talk to NM), and probably self-lift out of non-assignment callers.  Also it will probably process some of the nimOptim arguments.
+    - [ ] Add `fakeOptim` where needed to various steps.
+
+        - [ ] Size processing. See [details below](#Size-processing)
 
     - (Skip eigenization steps for now).
 
@@ -74,3 +76,9 @@ Some observations about this:
 - [ ] Handle Eigenization.  This may be automatic.
 
 - [ ] Repeat the process for 'optimize()'.
+
+## Task details
+
+### Size processing
+
+See [size processing docs](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  Name the new size processor `sizeOptim`. Add a new entry in `sizeCalls`, like `nimFakeOptim = 'sizeOptim'`.  As the following steps progress, `sizeOptim` will gain more steps.  It will need to label it's return type as a nimbleList, ensure the sizeExprs is an appropriate nimbleList symbol (see other cases, talk to NM), and probably self-lift out of non-assignment callers.  Also it will probably process some of the nimOptim arguments.
