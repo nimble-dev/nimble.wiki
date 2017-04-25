@@ -23,3 +23,4 @@ A list of ideas raised by users or the development team:
 * passing of length-1 vector arg to a nimbleFunction in BUGS code is confusing
 * carefully dig for Eigen aliasing issues
 * variable name that happens to be a replaced keyword gets replaced
+* provide solve(x) as synonym for inverse(x) for compatibility with R
