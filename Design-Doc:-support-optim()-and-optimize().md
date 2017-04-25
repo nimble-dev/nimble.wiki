@@ -39,7 +39,9 @@ Some observations about this:
 
 ### Tasks to be done:
 
-- [ ] Add a new keyword `fakeOptim(-)` with trivial behavior (`fakeOptim(x) = x`).
+- [ ] [PR](https://github.com/fritzo/nimble/pull/1) Expunge Cliff's original `optim()` code to prepare for reimplementation.
+
+- [ ] [PR](https://github.com/fritzo/nimble/pull/2) Add a new keyword `fakeOptim(-)` with trivial behavior (`fakeOptim(x) = x`).
 
     - [ ] Make `fakeOptim` become `nimFakeOptim`.
 
