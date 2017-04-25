@@ -45,7 +45,7 @@ Some observations about this:
 
     - [ ] Make `fakeOptim` become `nimFakeOptim`.
 
-    - [ ] Add `fakeOptim` where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  Name the new size processor `sizeOptim`. Add a new entry in `sizeCalls`, like `nimFakeOptim = 'sizeOptim'`.
+    - [ ] Add `fakeOptim` where needed to various steps.  E.g. [size processing](http://nimble-dev.github.io/nimble-docs/howTo_sizeProcessing.html).  Name the new size processor `sizeOptim`. Add a new entry in `sizeCalls`, like `nimFakeOptim = 'sizeOptim'`.  As the following steps progress, `sizeOptim` will gain more steps.  It will need to label it's return type as a nimbleList, ensure the sizeExprs is an appropriate nimbleList symbol (see other cases, talk to NM), and probably self-lift out of non-assignment callers.  Also it will probably process some of the nimOptim arguments.
 
     - (Skip eigenization steps for now).
 
@@ -61,7 +61,7 @@ Some observations about this:
 
     - [ ] Record types needed for `optim` in the `neededTypes` system.  For a nimbleFunction, neededTypes is a list of objects (e.g. `nfProcessing`) that represent the types needed to compile the current code.
 
-        - [ ] Rename the `RCfunProc` list from `neededRcFuns` to `NeededTypes`. (This renaming is useful for both `nimbleList`s and for `fakeOptim`.
+        - [ ] Rename the `RCfunProc` list from `neededRcFuns` to `NeededTypes`. (This renaming is useful for both `nimbleList`s and for `fakeOptim`.  Ideally we'll do this separately and you can just grab the changes.)
 
 - [ ] Create a C++ wrapper 'nimOptim()' around R's C implementation of ['optim()'](https://github.com/wch/r-source/blob/trunk/src/library/stats/src/optim.c#L175).
 
@@ -71,6 +71,6 @@ Some observations about this:
 
     - At this point we should have a minimal working implementation (w/o support for vectors).
 
-- [ ] Handle Eigenization.
+- [ ] Handle Eigenization.  This may be automatic.
 
 - [ ] Repeat the process for 'optimize()'.
