@@ -41,13 +41,13 @@ Some observations about this:
 
 - [x] [PR](https://github.com/fritzo/nimble/pull/1) Expunge Cliff's original `optim()` code to prepare for reimplementation.
 
-- [ ] [PR](https://github.com/fritzo/nimble/pull/2) Add a new keyword `fakeOptim(-)` with trivial behavior (`fakeOptim(x) = x`).
+- [x] [PR](https://github.com/fritzo/nimble/pull/2) Add a new keyword `fakeOptim(-)` with trivial behavior (`fakeOptim(x) = x`).
 
     - [x] Make `fakeOptim` become `nimFakeOptim`.
 
-    - [ ] Add `fakeOptim` where needed to various steps.
+    - [x] Add `fakeOptim` where needed to various steps.
 
-        - [ ] Size processing. See [details below](#Size-processing)
+        - [x] Size processing. See [details below](#Size-processing)
 
     - (Skip eigenization steps for now).
 
