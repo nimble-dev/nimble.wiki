@@ -30,18 +30,18 @@ Most of the following steps have a dedicated "genCpp_XYZ.R" file.
 
 * [`exprClasses_initSizes`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_initSizes.R#L83) initialize `typeEnv` with types from arguments and return type.
 
-* [`exprClasses_setSizes`]() ("size processing"): 
+* [`exprClasses_setSizes`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_sizeProcessing.R#L103) ("size processing"): 
 
     * annotate syntax tree with dimensionality, type, and eigenizability (["yes"|"no"|"maybe"]).
     * generate intermediates and run-time checks (asserts) for later insertion
     * populates symbol table (`newLocalSymbolTable`) with local variables.  
 
-* [`exprClasses_insertAssertions`](): Adds "assertions" (misnamed) collected during size processing to AST.
+* [`exprClasses_insertAssertions`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_insertAssertions.R#L14): Adds "assertions" (misnamed) collected during size processing to AST.
 
-* [`exprClasses_labelForEigenization`](): Inserts an `eigenize(x)` node in the AST around each node (line) `x` to be eigenized.
+* [`exprClasses_labelForEigenization`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_eigenization.R#L23): Inserts an `eigenize(x)` node in the AST around each node (line) `x` to be eigenized.
  
-* [`exprClasses_eigenize`]() ("eigenization"): Add `Eigen::Map<>`s, initialization code, and AST changes for Eigen.
+* [`exprClasses_eigenize`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_eigenization.R#L211) ("eigenization"): Add `Eigen::Map<>`s, initialization code, and AST changes for Eigen.
 
-* [`exprClasses_liftMaps`]() : Handle maps (slices) that will be implement in C++ `NimArr<>`s, not Eigen.
+* [`exprClasses_liftMaps`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_liftMaps.R#L7) : Handle maps (slices) that will be implement in C++ `NimArr<>`s, not Eigen.
 
-Note: C++ generation is done from some kind of ["cppDef"](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/cppDefs_core.R#L8) object, which contains the AST, using [`nimGenerateCpp`]().
+Note: C++ generation is done from some kind of ["cppDef"](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/cppDefs_core.R#L8) object, which contains the AST, using [`nimGenerateCpp`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_generateCpp.R#L82).
