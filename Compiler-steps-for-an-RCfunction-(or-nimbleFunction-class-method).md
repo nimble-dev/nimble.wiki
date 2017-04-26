@@ -14,7 +14,7 @@ These steps are in the [process](https://github.com/nimble-dev/nimble/blob/07a42
 
     * [`processKeywords_recurse`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/nimbleFunction_keywordProcessing.R#L1048) walks the parse tree.
 
-    * [`keywordList`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/nimbleFunction_keywordProcessing.R#L834) contains keyword processor objects.
+    * [`keywordList`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/nimbleFunction_keywordProcessing.R#L834) maps keywords to instances of [`keywordInfoClass`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/nimbleFunction_keywordProcessing.R#L8).
 
 * [`setupSymbolTables`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/RCfunction_compile.R#L47): Initialize local symbol table from arguments and set up `returnSymbol`.
 
@@ -36,12 +36,12 @@ Most of the following steps have a dedicated "genCpp_XYZ.R" file.
     * generate intermediates and run-time checks (asserts) for later insertion
     * populates symbol table (`newLocalSymbolTable`) with local variables.  
 
-* [`exprClasses_insertAssertions`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_insertAssertions.R#L14): Adds "assertions" (misnamed) collected during size processing to AST.
+* [`exprClasses_insertAssertions`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_insertAssertions.R#L14) Adds "assertions" (misnamed) collected during size processing to AST.
 
-* [`exprClasses_labelForEigenization`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_eigenization.R#L23): Inserts an `eigenize(x)` node in the AST around each node (line) `x` to be eigenized.
+* [`exprClasses_labelForEigenization`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_eigenization.R#L23) Inserts an `eigenize(x)` node in the AST around each node (line) `x` to be eigenized.
  
-* [`exprClasses_eigenize`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_eigenization.R#L211) ("eigenization"): Add `Eigen::Map<>`s, initialization code, and AST changes for Eigen.
+* [`exprClasses_eigenize`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_eigenization.R#L211) ("eigenization") Add `Eigen::Map<>`s, initialization code, and AST changes for Eigen.
 
-* [`exprClasses_liftMaps`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_liftMaps.R#L7) : Handle maps (slices) that will be implement in C++ `NimArr<>`s, not Eigen.
+* [`exprClasses_liftMaps`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_liftMaps.R#L7) Handle maps (slices) that will be implement in C++ `NimArr<>`s, not Eigen.
 
 Note: C++ generation is done from some kind of ["cppDef"](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/cppDefs_core.R#L8) object, which contains the AST, using [`nimGenerateCpp`](https://github.com/nimble-dev/nimble/blob/07a4206c26e674e2f3bb97cf53ed9c41461409fc/packages/nimble/R/genCpp_generateCpp.R#L82).
