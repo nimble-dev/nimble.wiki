@@ -39,9 +39,9 @@ Some observations about this:
 
 ## Task summary
 
-- [x] [PR](https://github.com/fritzo/nimble/pull/1) Expunge Cliff's original `optim()` code to prepare for reimplementation.
+- [x] [PR](https://github.com/fritzo/nimble/pull/1/files) Expunge Cliff's original `optim()` code to prepare for reimplementation.
 
-- [x] [PR](https://github.com/fritzo/nimble/pull/2) Add a new keyword `fakeOptim(-)` with trivial behavior (`fakeOptim(x) = x`).
+- [x] [PR](https://github.com/fritzo/nimble/pull/2/files) Add a new keyword `fakeOptim(-)` with trivial behavior (`fakeOptim(x) = x`).
 
     - [x] Make `fakeOptim` become `nimFakeOptim`.
 
@@ -53,7 +53,11 @@ Some observations about this:
 
     - (Skip genCpp steps because default will be to emit `nimFakeOptim` as the function name.  Later if needed we can make an entry in `cppOutputCalls` in `genCpp_generateCpp.R`)
 
-- [ ] Define two `nimbleList` types: one for control, one for output of `fakeOptim()`.
+- [ ] [PR](https://github.com/fritzo/nimble/pull/3/files) Define two `nimbleList` types: one for control, one types for `fakeOptim()`.
+
+    - [x] `optimResultNimbleList` for result type of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
+
+    - [ ] `optimControlNimbleList` for control parameters of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
 
 - [ ] Plumb `fakeOptim()` to return its `nimbleList` type.
 
