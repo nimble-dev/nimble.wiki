@@ -41,6 +41,7 @@ I think that stochDepObject will be a part of the model, as we want one for each
 
 stochDepObject might look like this:
 ```
+member data: name of variable that is stochastically indexed (e.g., 'mu')
 member data:
 [1]: vector of indices that are equal to 1
 [2]: vector of indices that are equal to 2
