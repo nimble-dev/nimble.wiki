@@ -20,7 +20,7 @@ These range from small details to large revamps.  Please feel free to send us fe
 
 #### More core R functions. 
 
-#### Support for dynamic indexing, such as stochastic indexing
+#### Support for dynamic indexing, such as [[stochastic indexing|stochastic indexing]]
 
 #### Faster compilation, especially of MCMCs
 
