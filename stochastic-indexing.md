@@ -33,7 +33,7 @@ with fixedDeps to get the sorted, unique deps. This will be stored in currentDep
 and returned
 ```
 
-Note that depsObject will be created by algorithms and are not a part of a model.
+Note that depsObject will be created by algorithms and are not a part of a model. depsObject will need to exist in C++ as calls to the get method will be invoked at run-time.
 
 stochDepObject will be another class that will have instances for each variable that involves stochastic indexing. So in the example above, there will be a stochDepObject for 'mu' that has a list of relevant indices, 'index[1]','index[2]',...
 
@@ -54,8 +54,8 @@ up-to-date. If not, it will see if the queued changes involve theindex.
 If they do, it will update the relevant vectors. It will then return the 
 relevant nodes.
 ```
-So a call to `mu_stochDepObject$get(myindex)` will look up all the indices that are equal to myindex and will return the corresponding nodes. These nodes can then be queried for their dependencies using standard getDependencies() functionality. 
-
+So a call to `mu_stochDepObject$get(myindex)` will look up all the indices that are equal to myindex and will return the corresponding nodes. These nodes can then be queried for their dependencies.
+ 
 Now here's the part that would be good computationally but may get rather involved. Whenever 'index[1]' (or other indices) changes, we want to pass that info to all stochDepObjects that involve 'index[1]', telling them that 'index[1]' has changed  - this info would get put in the queued_changes slot. Then mu_stochDepObject knows that it is out-of-date and what needs to be recalculated. 
 
 So we somehow need that the dependencies of 'index[1]' include 'mu_stochDepObject' as some sort of special deterministic 'node' so that `calculate(getDependencies('index[1]'))` modifies 'mu_stochDepObject'. And I think for the caching above, we need to store the most recent values for the various indices so that mu_stochDepObject can be updated efficiently. This may mean having a vector of index values in stochDepObject ('stored_index_values'). Then when index[1] changes and mu_stochDepObject updates itself by seeing that queued_values includes index[1], it can look up `stored_index_values['index[1]']` and the current value of index[1] and use that to update the relevant member data vectors.
