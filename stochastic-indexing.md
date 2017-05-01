@@ -54,7 +54,7 @@ up-to-date. If not, it will see if the queued changes involve theindex.
 If they do, it will update the relevant vectors. It will then return the 
 relevant nodes.
 ```
-So a call to `mu_stochDepObject$get(myindex)` will look up all the indices that are equal to myindex and will return the corresponding nodes. These nodes can then be queried for their dependencies.
+So a call to `mu_stochDepObject$get(myindex)` will look up all the indices that are equal to myindex and will return the corresponding nodes. These nodes can then be queried for their dependencies using the depObjects functionality (this probably means that a call to getDependencies() in setup code may trigger some downstream additional calls to getDependencies for relevant indices.
  
 Now here's the part that would be good computationally but may get rather involved. Whenever 'index[1]' (or other indices) changes, we want to pass that info to all stochDepObjects that involve 'index[1]', telling them that 'index[1]' has changed  - this info would get put in the queued_changes slot. Then mu_stochDepObject knows that it is out-of-date and what needs to be recalculated. 
 
