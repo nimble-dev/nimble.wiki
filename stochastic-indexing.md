@@ -47,6 +47,7 @@ member data:
 [2]: vector of indices that are equal to 2
 ...
 member data: queued_changes
+member data: stored_index_values
 member method: get(theindex) -- will return the nodes for the indices 
 indicated by the vector corresponding to theindex, if stochDepObject is 
 up-to-date. If not, it will see if the queued changes involve theindex. 
@@ -55,6 +56,8 @@ relevant nodes.
 ```
 So a call to `mu_stochDepObject$get(myindex)` will look up all the indices that are equal to myindex and will return the corresponding nodes. These nodes can then be queried for their dependencies using standard getDependencies() functionality. 
 
-Now here's the part that would be good computationally but may get rather involved. Whenever 'index[1]' (or other indices) changes, we want to pass that info to all stochDepObjects that involve 'index[1]', telling them that 'index[1]' has changed and what its past and current values are - this info would get put in the queued_changes slot. Then mu_stochDepObject knows that it is out-of-date and what needs to be recalculated. 
+Now here's the part that would be good computationally but may get rather involved. Whenever 'index[1]' (or other indices) changes, we want to pass that info to all stochDepObjects that involve 'index[1]', telling them that 'index[1]' has changed  - this info would get put in the queued_changes slot. Then mu_stochDepObject knows that it is out-of-date and what needs to be recalculated. 
 
-So we somehow need that the dependencies of 'index[1]' include 'mu_stochDepObject' as some sort of special 'node' so that `calculate(getDependencies('index[1]'))` modifies 'mu_stochDepObject'. And I think for the caching above, we need to store the most recent values for the various indices so that mu_stochDepObject can be updated efficiently. This may mean having a vector of index values in stochDepObject. This can be used to look up the most recent value when, say, index[1] changes.
+So we somehow need that the dependencies of 'index[1]' include 'mu_stochDepObject' as some sort of special deterministic 'node' so that `calculate(getDependencies('index[1]'))` modifies 'mu_stochDepObject'. And I think for the caching above, we need to store the most recent values for the various indices so that mu_stochDepObject can be updated efficiently. This may mean having a vector of index values in stochDepObject ('stored_index_values'). Then when index[1] changes and mu_stochDepObject updates itself by seeing that queued_values includes index[1], it can look up `stored_index_values['index[1]']` and the current value of index[1] and use that to update the relevant member data vectors.
+
+As a side note, we presumably need "indexID" as a notion analogous to "nodeID". 
