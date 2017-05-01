@@ -14,7 +14,7 @@ So I think we can focus on
 y[i] ~ dnorm(mu[index[i]], 1)
 ```
 
-In terms of nodeFunctions, we'll end up with code like `model$logProb_y[i] = dnorm(model$mu[model$index[i]], 1)` but then we'll need to modify the indexed nodeFunction functionality to handle non-constants. Haven't looked into this.
+In terms of nodeFunctions, we'll end up with code like `model$logProb_y[i] = dnorm(model$mu[model$index[i]], 1)` but then we'll need to modify the INDEXEDNODEINFO functionality to handle model values (i.e., model$index[i]) as well as constants. I hope that this is a straightforward change.
 
 I think the main challenge is in dealing with dynamic dependencies. At a high level, I think we want dynamic dependency objects that return the current dependents at run-time when used in calculate(), simulate(), etc., but that are only updated when needed (lazy evaluation) and may only be updated specific to the dependency information that is needed. Here are some further thoughts:
 
@@ -27,7 +27,10 @@ depsObject might be something like this:
 member data: currentDeps
 member data: fixedDeps
 member data: stochDepObject
-member method: get -- a getter will return the currentDeps if these are up-to-date; if not, it will get the current stochastic deps from stochDepObject and combine with fixedDeps to get the sorted, unique deps. This will be stored in currentDeps and returned
+member method: get -- a getter will return the currentDeps if these are up-to-date; 
+if not, it will get the current stochastic deps from stochDepObject and combine 
+with fixedDeps to get the sorted, unique deps. This will be stored in currentDeps 
+and returned
 ```
 
 Note that depsObject will be created by algorithms and are not a part of a model.
@@ -43,10 +46,14 @@ stochDepObject might look like this:
 [2]: vector of indices that are equal to 2
 ...
 member data: queued_changes
-member method: get(theindex) -- will return the dependencies of the indices indicated by the vector corresponding to theindex, if stochDepObject is up-to-date. If not, it will see if the queued changes involve 'index'. If they do, it will update the relevant vectors. It will then return the dependencies.
+member method: get(theindex) -- will return the dependencies of the indices 
+indicated by the vector corresponding to theindex, if stochDepObject is 
+up-to-date. If not, it will see if the queued changes involve 'index'. 
+If they do, it will update the relevant vectors. It will then return the 
+dependencies.
 ```
 So a call to `mu_stochDepObject$get(myindex)` will look up all the indices that are equal to myindex and will return the dependencies of all of those indices. 
 
 Now here's the part that would be good computationally but may get rather involved. Whenever 'index[1]' (or other indices) changes, we want to pass that info to all stochDepObjects that involve 'index[1]', telling them that 'index[1]' has changed and what its past and current values are - this info would get put in the queued_changes slot. Then mu_stochDepObject knows that it is out-of-date and what needs to be recalculated. 
 
-So 
+So we somehow need that the dependencies of 'index[1]' include 'mu_stochDepObject' as some sort of special 'node' so that `calculate(getDependencies('index[1]'))` modifies 'mu_stochDepObject'. And I think for the caching above, we need to store the most recent values for the various indices so that mu_stochDepObject can be updated efficiently. This may mean having a vector of index values in stochDepObject. This can be used to look up the most recent value when, say, index[1] changes.
