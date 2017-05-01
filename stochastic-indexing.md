@@ -49,9 +49,9 @@ member data:
 member data: queued_changes
 member method: get(theindex) -- will return the dependencies of the indices 
 indicated by the vector corresponding to theindex, if stochDepObject is 
-up-to-date. If not, it will see if the queued changes involve 'index'. 
+up-to-date. If not, it will see if the queued changes involve theindex. 
 If they do, it will update the relevant vectors. It will then return the 
-dependencies.
+dependencies of all the relevant indices.
 ```
 So a call to `mu_stochDepObject$get(myindex)` will look up all the indices that are equal to myindex and will return the dependencies of all of those indices. 
 
