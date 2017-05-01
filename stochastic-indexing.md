@@ -47,13 +47,13 @@ member data:
 [2]: vector of indices that are equal to 2
 ...
 member data: queued_changes
-member method: get(theindex) -- will return the dependencies of the indices 
+member method: get(theindex) -- will return the nodes for the indices 
 indicated by the vector corresponding to theindex, if stochDepObject is 
 up-to-date. If not, it will see if the queued changes involve theindex. 
 If they do, it will update the relevant vectors. It will then return the 
-dependencies of all the relevant indices.
+relevant nodes.
 ```
-So a call to `mu_stochDepObject$get(myindex)` will look up all the indices that are equal to myindex and will return the dependencies of all of those indices. 
+So a call to `mu_stochDepObject$get(myindex)` will look up all the indices that are equal to myindex and will return the corresponding nodes. These nodes can then be queried for their dependencies using standard getDependencies() functionality. 
 
 Now here's the part that would be good computationally but may get rather involved. Whenever 'index[1]' (or other indices) changes, we want to pass that info to all stochDepObjects that involve 'index[1]', telling them that 'index[1]' has changed and what its past and current values are - this info would get put in the queued_changes slot. Then mu_stochDepObject knows that it is out-of-date and what needs to be recalculated. 
 
