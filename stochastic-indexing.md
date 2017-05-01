@@ -1,7 +1,9 @@
 Some initial thoughts from Chris (5/1/17):
 
 Here's an example that I think will cover many of the use cases:
-```y[i] ~ dnorm(mu[tmp[i]+1], 1)```
+```
+y[i] ~ dnorm(mu[tmp[i]+1], 1)
+```
 In cases like this we presumably need to lift
 `index[i] <- tmp[i]+1`
 `y[i] ~ dnorm(mu[index[i]], 1)`
