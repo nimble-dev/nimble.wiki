@@ -26,7 +26,7 @@ depsObject might be something like this:
 ```
 member data: currentDeps
 member data: fixedDeps
-member data: stochDepObject
+member data: one or more stochDepObjects (see below)
 member method: get -- a getter will return the currentDeps if these are up-to-date; 
 if not, it will get the current stochastic deps from stochDepObject and combine 
 with fixedDeps to get the sorted, unique deps. This will be stored in currentDeps 
