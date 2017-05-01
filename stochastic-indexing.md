@@ -1,12 +1,12 @@
 Some initial thoughts from Chris (5/1/17):
 
 Here's an example that I think will cover many of the use cases:
-y[i] ~ dnorm(mu[tmp[i]+1], 1)
+`y[i] ~ dnorm(mu[tmp[i]+1], 1)`
 In cases like this we presumably need to lift
-index[i] <- tmp[i]+1
-y[i] ~ dnorm(mu[index[i]], 1)
+`index[i] <- tmp[i]+1`
+`y[i] ~ dnorm(mu[index[i]], 1)`
 So I think we can focus on
-y[i] ~ dnorm(mu[index[i]], 1)
+`y[i] ~ dnorm(mu[index[i]], 1)`
 
 In terms of nodeFunctions, we'll end up with code like `model$logProb_y[i] = dnorm(model$mu[model$index[i]], 1)` but then we'll need to modify the indexed nodeFunction functionality to handle non-constants. Haven't looked into this.
 
