@@ -20,7 +20,7 @@ I think the main challenge is in dealing with dynamic dependencies. At a high le
 
 I think we'll want a dynamic depsObject class that can be queried by calculate(), simulate(), etc. and will return a vector of nodes. So there will be another level of indirection when using a nodeFunction because the vector of dependencies will not be static. 
 
-In the example above, the dependency of index[1] is y[1], while the dependent of mu[i] changes as index[] changes. 
+In the example above, the dependency of index[1] is y[1], while the dependent of mu[i] changes as index[1:n] changes. 
 
 depsObject might be something like this:
 ```
