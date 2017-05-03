@@ -53,13 +53,11 @@ Some observations about this:
 
     - (Skip genCpp steps because default will be to emit `nimFakeOptim` as the function name.  Later if needed we can make an entry in `cppOutputCalls` in `genCpp_generateCpp.R`)
 
-- [ ] [PR](https://github.com/fritzo/nimble/pull/3/files) Define two `nimbleList` types: one for control, one types for `fakeOptim()`.
+- [x] [PR](https://github.com/fritzo/nimble/pull/3/files) Return a `nimbleList` from `fakeOptim()`.
 
-    - [x] `optimResultNimbleList` for result type of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
+    - [x] Define a `optimResultNimbleList` for result type of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
 
-    - [ ] `optimControlNimbleList` for control parameters of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
-
-- [ ] Plumb `fakeOptim()` to return its `nimbleList` type.
+    - [x] Plumb `fakeOptim()` to return its `nimbleList` type.
 
 - [ ] Plumb `fakeOptim()` to input two arguments `(par, fn)`, assuming method = 'Nelder-Mead' (say), and `fn` is an `RCfunction` or a local method or another nimbleFunction's method.  Perform the following steps in the size processor (as initially prototyped in keyword processing):
 
@@ -76,6 +74,8 @@ Some observations about this:
 - [ ] Replace all occurrences of 'fakeOptim' with 'optim'.
 
     - At this point we should have a minimal working implementation (w/o support for vectors).
+
+- [ ] Define `optimControlNimbleList` for control parameters of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
 
 - [ ] Handle Eigenization.  This may be automatic.
 
