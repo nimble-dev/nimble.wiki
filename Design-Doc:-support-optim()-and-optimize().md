@@ -65,7 +65,7 @@ Some observations about this:
 
     - [ ] Record types needed for `optim` in the `neededTypes` system.  For a nimbleFunction, neededTypes is a list of objects (e.g. `nfProcessing`) that represent the types needed to compile the current code.
 
-        - [ ] Rename the `RCfunProc` list from `neededRcFuns` to `NeededTypes`. (This renaming is useful for both `nimbleList`s and for `fakeOptim`.  Ideally we'll do this separately and you can just grab the changes.)
+        - [x] [PR](https://github.com/nimble-dev/nimble/pull/322) Rename the `RCfunProc` list from `neededRcFuns` to `NeededTypes`. (This renaming is useful for both `nimbleList`s and for `fakeOptim`.  Ideally we'll do this separately and you can just grab the changes.)
 
 - [ ] Create a C++ wrapper 'nimOptim()' around R's C implementation of ['optim()'](https://github.com/wch/r-source/blob/trunk/src/library/stats/src/optim.c#L175).
 
