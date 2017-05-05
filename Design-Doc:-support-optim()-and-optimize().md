@@ -67,11 +67,11 @@ Some observations about this:
 
         - CANCELLED Rename the `RCfunProc` list from `neededRcFuns` to `NeededTypes`. (This renaming is useful for both `nimbleList`s and for `fakeOptim`.  Ideally we'll do this separately and you can just grab the changes.)
 
-- [x] Create a C++ wrapper 'nimOptim()' around R's C implementation of ['optim()'](https://github.com/wch/r-source/blob/trunk/src/library/stats/src/optim.c#L175).
+- [x] Create a C++ wrapper `nimOptim()` around R's C implementation of [`optim()`](https://github.com/wch/r-source/blob/trunk/src/library/stats/src/optim.c#L175).
 
-- [x] Swap out the C++ implementation to use 'nimOptim()'.
+- [x] Swap out the C++ implementation to use `nimOptim()`.
 
-- [x] Replace all occurrences of 'fakeOptim' with 'optim'.
+- [x] Replace all occurrences of `fakeOptim` with `optim`.
 
     - [PR](https://github.com/nimble-dev/nimble/pull/318) At this point we should have a minimal working implementation (w/o support for vectors).
 
