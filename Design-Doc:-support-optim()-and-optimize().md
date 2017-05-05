@@ -69,11 +69,11 @@ Some observations about this:
 
 - [x] Create a C++ wrapper 'nimOptim()' around R's C implementation of ['optim()'](https://github.com/wch/r-source/blob/trunk/src/library/stats/src/optim.c#L175).
 
-- [ ] Swap out the C++ implementation to use 'nimOptim()'.
+- [x] Swap out the C++ implementation to use 'nimOptim()'.
 
-- [ ] Replace all occurrences of 'fakeOptim' with 'optim'.
+- [x] Replace all occurrences of 'fakeOptim' with 'optim'.
 
-    - At this point we should have a minimal working implementation (w/o support for vectors).
+    - [PR](https://github.com/nimble-dev/nimble/pull/318) At this point we should have a minimal working implementation (w/o support for vectors).
 
 - [ ] Define `optimControlNimbleList` for control parameters of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
 
