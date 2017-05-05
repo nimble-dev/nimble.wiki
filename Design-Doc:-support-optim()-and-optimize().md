@@ -59,15 +59,15 @@ Some observations about this:
 
     - [x] Plumb `fakeOptim()` to return its `nimbleList` type.
 
-- [ ] Plumb `fakeOptim()` to input two arguments `(par, fn)`, assuming method = 'Nelder-Mead' (say), and `fn` is an `RCfunction` or a local method or another nimbleFunction's method.  Perform the following steps in the size processor (as initially prototyped in keyword processing):
+- [x] Plumb `fakeOptim()` to input two arguments `(par, fn)`, assuming method = 'Nelder-Mead' (say), and `fn` is an `RCfunction` or a local method or another nimbleFunction's method.  Perform the following steps in the size processor (as initially prototyped in keyword processing):
 
-    - [ ] Create voidPtrs (or add them directly to the `symbolTable` instead of constructing code); 
+    - CANCELLED Create voidPtrs (or add them directly to the `symbolTable` instead of constructing code); 
 
-    - [ ] Record types needed for `optim` in the `neededTypes` system.  For a nimbleFunction, neededTypes is a list of objects (e.g. `nfProcessing`) that represent the types needed to compile the current code.
+    - [x] Record types needed for `optim` in the `neededTypes` system.  For a nimbleFunction, neededTypes is a list of objects (e.g. `nfProcessing`) that represent the types needed to compile the current code.
 
-        - [x] [PR](https://github.com/nimble-dev/nimble/pull/322) Rename the `RCfunProc` list from `neededRcFuns` to `NeededTypes`. (This renaming is useful for both `nimbleList`s and for `fakeOptim`.  Ideally we'll do this separately and you can just grab the changes.)
+        - CANCELLED Rename the `RCfunProc` list from `neededRcFuns` to `NeededTypes`. (This renaming is useful for both `nimbleList`s and for `fakeOptim`.  Ideally we'll do this separately and you can just grab the changes.)
 
-- [ ] Create a C++ wrapper 'nimOptim()' around R's C implementation of ['optim()'](https://github.com/wch/r-source/blob/trunk/src/library/stats/src/optim.c#L175).
+- [x] Create a C++ wrapper 'nimOptim()' around R's C implementation of ['optim()'](https://github.com/wch/r-source/blob/trunk/src/library/stats/src/optim.c#L175).
 
 - [ ] Swap out the C++ implementation to use 'nimOptim()'.
 
