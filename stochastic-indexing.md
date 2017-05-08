@@ -61,3 +61,24 @@ Now here's the part that would be good computationally but may get rather involv
 So we somehow need that the dependencies of 'index[1]' include 'mu_stochDepObject' as some sort of special deterministic 'node' so that `calculate(getDependencies('index[1]'))` modifies 'mu_stochDepObject'. And I think for the caching above, we need to store the most recent values for the various indices so that mu_stochDepObject can be updated efficiently. This may mean having a vector of index values in stochDepObject ('stored_index_values'). Then when index[1] changes and mu_stochDepObject updates itself by seeing that queued_values includes index[1], it can look up `stored_index_values['index[1]']` and the current value of index[1] and use that to update the relevant member data vectors.
 
 As a side note, we presumably need "indexID" as a notion analogous to "nodeID". 
+
+Further thoughts:
+
+We'll presumably want to handle complications to basic scalar stochastic indexing, such as 
+```
+y[i,] ~ dmnorm(mu[index, ], prec[ , , index])
+```
+
+I'm not sure if we want to allow multiple stochastic indices, e.g.,:
+```
+index <- c(rcat(1, p), rcat(1, p))
+tmp[1:2] ~ dmnorm(mu[index], prec[,])
+```
+That might be handled by requiring the user to construct things manually but will need to think through in terms of dependency stuff:
+```
+for(i in 1:n) {
+  id <- rcat(1, p)
+  muvec[i] <- mu[id]
+}
+tmp[1:n] ~ dmnorm(muvec[1:n], prec[,])
+```
