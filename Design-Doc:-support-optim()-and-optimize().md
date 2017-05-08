@@ -75,11 +75,19 @@ Some observations about this:
 
     - [PR](https://github.com/nimble-dev/nimble/pull/318) At this point we should have a minimal working implementation (w/o support for vectors).
 
-- [ ] Define `optimControlNimbleList` for control parameters of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
+- [ ] Allow `fnMethod`s as objective functions.
 
-- [ ] Handle Eigenization.  This may be automatic.
+- [ ] Allow `RCfunction`s to use `optim` (using Perry's [`nimbleList-RCfun`](https://github.com/nimble-dev/nimble/tree/nimbleList-RCfun) branch.
 
-- [ ] Repeat the process for 'optimize()'.
+- [ ] Define `optimControlNimbleList` for `control` parameters of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
+
+- [ ] Support 1-dimensional optimization with `optimize()`.
+
+- [ ] Support other optimization `method`s: "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent"
+
+- [ ] Support gradient arguments `gr`
+
+- [ ] Support bound arguments `lower` and `upper`
 
 ## Task details
 
