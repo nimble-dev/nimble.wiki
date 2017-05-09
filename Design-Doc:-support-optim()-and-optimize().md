@@ -39,9 +39,9 @@ Some observations about this:
 
 ## Task summary
 
-- [x] [PR](https://github.com/fritzo/nimble/pull/1/files) Expunge Cliff's original `optim()` code to prepare for reimplementation.
+- [x] Expunge Cliff's original `optim()` code to prepare for reimplementation.
 
-- [x] [PR](https://github.com/fritzo/nimble/pull/2/files) Add a new keyword `fakeOptim(-)` with trivial behavior (`fakeOptim(x) = x`).
+- [x] Add a new keyword `fakeOptim(-)` with trivial behavior (`fakeOptim(x) = x`).
 
     - [x] Make `fakeOptim` become `nimFakeOptim`.
 
@@ -53,7 +53,7 @@ Some observations about this:
 
     - (Skip genCpp steps because default will be to emit `nimFakeOptim` as the function name.  Later if needed we can make an entry in `cppOutputCalls` in `genCpp_generateCpp.R`)
 
-- [x] [PR](https://github.com/fritzo/nimble/pull/3/files) Return a `nimbleList` from `fakeOptim()`.
+- [x] Return a `nimbleList` from `fakeOptim()`.
 
     - [x] Define a `optimResultNimbleList` for result type of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
 
@@ -73,9 +73,7 @@ Some observations about this:
 
 - [x] Replace all occurrences of `fakeOptim` with `optim`.
 
-    - [PR](https://github.com/nimble-dev/nimble/pull/318) At this point we should have a minimal working implementation (w/o support for vectors).
-
-- [x] [PR](https://github.com/nimble-dev/nimble/pull/326/files) Allow `nfMethod`s as objective functions.
+- [x] Allow `nfMethod`s as objective functions.
 
 - [ ] Allow `RCfunction`s to use `optim` (using Perry's [`nimbleList-RCfun`](https://github.com/nimble-dev/nimble/tree/nimbleList-RCfun) branch.
 
