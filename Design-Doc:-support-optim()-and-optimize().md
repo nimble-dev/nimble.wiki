@@ -89,6 +89,8 @@ Some observations about this:
 
 - [ ] Support bound arguments `lower` and `upper`
 
+- [ ] Support extra arguments via `nimOptim(par, fn, ...)`
+
 ## Task details
 
 ### Size processing
