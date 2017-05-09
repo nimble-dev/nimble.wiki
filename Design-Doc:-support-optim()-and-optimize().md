@@ -75,7 +75,7 @@ Some observations about this:
 
     - [PR](https://github.com/nimble-dev/nimble/pull/318) At this point we should have a minimal working implementation (w/o support for vectors).
 
-- [ ] Allow `fnMethod`s as objective functions.
+- [x] [PR](https://github.com/nimble-dev/nimble/pull/326/files) Allow `nfMethod`s as objective functions.
 
 - [ ] Allow `RCfunction`s to use `optim` (using Perry's [`nimbleList-RCfun`](https://github.com/nimble-dev/nimble/tree/nimbleList-RCfun) branch.
 
