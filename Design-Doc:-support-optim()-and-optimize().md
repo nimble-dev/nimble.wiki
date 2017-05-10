@@ -75,15 +75,15 @@ Some observations about this:
 
 - [x] Allow `nfMethod`s as objective functions.
 
+- [x] Support gradient arguments `gr`
+
+- [ ] Support other optimization `method`s: "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent"
+
 - [ ] Allow `RCfunction`s to use `optim` (using Perry's [`nimbleList-RCfun`](https://github.com/nimble-dev/nimble/tree/nimbleList-RCfun) branch.
 
 - [ ] Define `optimControlNimbleList` for `control` parameters of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
 
 - [ ] Support 1-dimensional optimization with `optimize()`.
-
-- [ ] Support other optimization `method`s: "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent"
-
-- [ ] Support gradient arguments `gr`
 
 - [ ] Support bound arguments `lower` and `upper`
 
