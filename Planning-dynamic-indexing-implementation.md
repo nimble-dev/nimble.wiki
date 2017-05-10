@@ -1,6 +1,6 @@
 ## Make run-time `getDependencies` work.
 
-The idea here is to support run-time determination of descendant nodes but (at first) do so for a static graph.  This will allow benchmarking of the computational cost.  For dynamic dependencies, we will also need to do topological sorting at run-time, and we can add that step later.  If we get `getDependencies` working, I think little it will be simple to add a topological sorting step with perhaps just one additional function call.
+The idea here is to support run-time determination of descendant nodes but (at first) do so for a static graph.  This will allow benchmarking of the computational cost.  For dynamic dependencies, we will also need to do topological sorting at run-time, and we can add that step later.  If we get `getDependencies` working, I think it will be simple to add a topological sorting step with perhaps just one additional function call.
 
 ### Some pointers to relevant code:
 
@@ -12,7 +12,7 @@ The idea here is to support run-time determination of descendant nodes but (at f
 
 * **Seeing the C++ representation of a "nodeFunctionVector:"** The C++ "nodeFunctionVector" class is [`NodeVectorClassNew`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/include/nimble/accessorClasses.h#L45).  (There is an old version lying around the code that should probably be cleaned up). 
 
-* **Seeing how a `nodeVectorClassNew` object is used by `calculate()`:** A function like [`calculate`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/CppCode/accessorClasses.cpp#L45) iterates through the `vector<oneNodeUseInfo> useInfoVec`.  Each [`oneNodeUseInfo`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/include/nimble/accessorClasses.h#L35) has a `nodeFun*` and a [`useInfoForIndexedNodeInfo`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/include/nimble/nodeFun.h#L27).  This last class contains only a `vector<int>`, but it is set up as a class so it is easier to put additional content into it if we need to in the future.
+* **Seeing how a `nodeVectorClassNew` object is used by `calculate()`:** A function like [`calculate`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/CppCode/accessorClasses.cpp#L45) iterates through the `vector<oneNodeUseInfo> useInfoVec`.  Each [`oneNodeUseInfo`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/include/nimble/accessorClasses.h#L35) has a `nodeFun*` and a [`useInfoForIndexedNodeInfo`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/include/nimble/nodeFun.h#L27).  This last class contains only a `vector<int>`, but it is set up as a class so it is easier to put additional content into it if we need to in the future.  If we use the idea of wrapping a nodeFunctionVector in a "`getNodes`" function, we won't need to modify `calculate` etc.
 
 * **Seeing where a `nodeFunctionVector` is created in R**.  This is normally done by `newSetupCode` generated from keyword processing of `calculate` or one of the other model methods.  The keyword processor uses the [`nodeFunctionVector_SetupTemplate`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/nimbleFunction_keywordProcessing.R#L1170), which shows it will create a call to [`nimble:::nodeFunctionVector`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/types_nodeFxnVector.R#L7).  If you want to actually see the `newSetupCode`, here is an example of how to do so:
 
@@ -43,15 +43,30 @@ model_node_nodeFxnVector_includeData_TRUE_SU <- nimble:::nodeFunctionVector(mode
     errorContext = "calculate(model = model, nodes = node)")
 ```
 
-* **Seeing where the contents of a C++ `nodeFunctionVectorNew` are populated from R during `compileNimble`**: This is done by [`populateNodeFxnVecNew`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/cppInterfaces_otherTypes.R#L119) There are two places from which this is called, corresponding to our "full interfaces" and "multi-interfaces":[`copyFromRObjectViaActiveBindings`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/cppInterfaces_nimbleFunctions.R#L765) (which for a `nodeFxnVec` does not actually use active bindings, despite the function name); and [copyFromRobject](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/cppInterfaces_nimbleFunctions.R#L891)
+* **Seeing where the contents of a C++ `nodeFunctionVectorNew` are populated from R during `compileNimble`**: This is done by [`populateNodeFxnVecNew`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/cppInterfaces_otherTypes.R#L119) There are two places from which this is called, corresponding to our "full interfaces" and "multi-interfaces":[`copyFromRObjectViaActiveBindings`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/cppInterfaces_nimbleFunctions.R#L765) (which for a `nodeFxnVec` does not actually use active bindings, despite the function name); and [`copyFromRobject`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/cppInterfaces_nimbleFunctions.R#L891)
+
+* **Seeing the mapping from BUGS declaration IDs to nodeFunction pointers**: For convenience when populating C++ objects from R, early on we create a C++ object that stores the nodeFunction pointer for every BUGS declaration ID.  Then when we need them later we can easily get them.  An example of using this object is [here](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/cppInterfaces_otherTypes.R#L126).  That external pointer SEXP may be needed in the suggested plan below.  (For future reference, it is populated [here](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/cppInterfaces_models.R#L127) )
 
 ### Suggested plan
 
 I'm sure this won't be all right, but here is a try at outlining the steps.
 
-- [ ] Make a version of C++ `calculate(nodeFunctionVector)` or `calculate(nodeFunctionVector$getNodes())` or `calculate(getNodes(nodeFunctionVector))` that gets dependencies first.
+- [ ] Make a version of `model$getDependencies` that returns an object annotated to need run-time dependencies.  Since the current return object is a character vector, I think it will be easiest to simply add an attribute to it.  Making a new class for it would require modification at every step where it is used, and that could become a huge pain since we sometimes do expect it to behave as a character vector.
 
-- [ ] Draft an extension of `nodeFunctionVector` concept to somehow indicate that dependencies need to be calculated at run-time.
+- [ ] Make the keyword processor for `calculate` (assuming that is the trial function for now) change from substituting on ` calculate(nodeFxnVector = NODEFUNVEC_NAME)` to substituting on `calculate(nodeFxnVector = getNodes(NODEFUNVEC_NAME))`.  
+
+- [ ] For R execution: write `getNodes(nodes)` so if `nodes` is annotated for run-time dependencies, it does that step and returns the dependencies.  Otherwise it just returns `nodes` as is.
+
+- [ ] Modify C++ `NodeVectorClassNew` to have a new variable flagging whether it requires run-time dependency lookup. It probably also needs to have a `nimbleGraph*`, unless we plumb that information in via another route.  And it probably needs to have access to the `.nodeFxnPointers_byDeclID` (or equivalent) in order to convert BUGS declaration IDs into nodeFunction pointers.
+
+- [ ] Modify R `populateNodeFxnVecNew` and the C++ SEXP function it calls to populate additional new content of the `NodeVectorClassNew` when necessary.  Note that in `populateNodeFxnVecNew`, the `Robject` will be whatever was returned from `nimble:::nodeFunctionVector` (in the `newSetupCode` constructed from the setup template during keyword processing).
+
+- [ ] Write a C++ version of `getNodes(nodeFxnVec)` that either returns `nodeFxnVec` as is (if run-time dependency is not needed) or uses the `nimbleGraph` to obtain run-time dependencies as needed.
+
+- [ ] Either in C++ `getNodes` or a helper function, rearrange the results of `nimbleGraph::getDependencies` into the `nodeFxnVec` member data, similarly to how it comes out via `populateNodeFxnVecNew`.  This will require looking up the nodeFunction from BUGS declaration IDs using the "NumberedObjects" object pointed to by `.nodeFxnPointers_byDeclID` in R.  
+(The `NumberedObjects` class is an abstraction that didn't really take off and so may look silly.)  Also beware of 1-based vs. 0-based indexing.  When populating a `NodeVectorClassNew` from R, we go through `populateNodeFxnVectorNew_byDeclID`, which subtracts 1s from indices.
+
+
 
 ### Later steps
 
