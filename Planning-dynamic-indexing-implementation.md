@@ -1,26 +1,29 @@
-## Make run-time `getDependencies` work (separately from using it later for dynamic indices)
+## Make run-time `getDependencies` work.
 
-1. Make it work when the graph is still static, so topolgical sorting is automatic by index.
+The idea here is to support run-time determination of descendant nodes but (at first) do so for a static graph.  This will allow benchmarking of the computational cost.  For dynamic dependencies, we will also need to do topological sorting at run-time, and we can add that step later.  If we get `getDependencies` working, I think little it will be simple to add a topological sorting step with perhaps just one additional function call.
 
-Some pointers to relevant code:
+### Some pointers to relevant code:
 
-When we do `model$getDependencies` in R, the call to C++ comes from [here](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/BUGS_model.R#L673) which goes to [here](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/BUGS_nimbleGraph.R#L35).
+* **Seeing what goes into C++ getDependencies from R currently**: When we do `model$getDependencies` in R, the call to C++ comes from [here](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/BUGS_model.R#L673) which goes through [here](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/BUGS_nimbleGraph.R#L35).
 
-In C++, the relevant classes are in [include/nimble/nimbleGraph.h](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/include/nimble/nimbleGraph.h) and [include/nimble/nimbleGraph.h](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/CppCode/nimbleGraph.cpp)
+* **Seeing the C++ `nimbleGraph` and `graphNode` classes**: In C++, the relevant classes are in [include/nimble/nimbleGraph.h](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/include/nimble/nimbleGraph.h) and [include/CppCode/nimbleGraph.cpp](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/CppCode/nimbleGraph.cpp)
 
-The SEXP entry point is [here](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/CppCode/nimbleGraph.cpp#L103).
+* **Seeing where the `getDependencies` is called from inside C++ when called from R:** The SEXP entry point is [here](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/CppCode/nimbleGraph.cpp#L103).  This unpacks a `nimbleGraph*` (passed in a SEXP external pointer) and calls its `getDependencies` method.  
 
-This unpacks a `nimbleGraph*` and calls its `getDependencies` method.  
+* **Seeing the C++ representation of a "nodeFunctionVector:"** The C++ "nodeFunctionVector" class is [`NodeVectorClassNew`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/include/nimble/accessorClasses.h#L45).  (There is an old version lying around the code that should probably be cleaned up). 
 
+* **Seeing how a `nodeVectorClassNew` object is used by `calculate()`:** A function like [`calculate`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/CppCode/accessorClasses.cpp#L45) iterates through the `vector<oneNodeUseInfo> useInfoVec`.  Each [`oneNodeUseInfo`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/include/nimble/accessorClasses.h#L35) has a `nodeFun*` and a [`useInfoForIndexedNodeInfo`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/inst/include/nimble/nodeFun.h#L27).  This last class contains only a `vector<int>`, but it is set up as a class so it is easier to put additional content into it if we need to in the future.
 
+* **Seeing where the contents of a C++ `nodeFunctionVectorNew` are populated from R during `compileNimble`**:  There are two places this can happen, corresponding to our "full interfaces" and "multi-interfaces".  In [`copyFromRObjectViaActiveBindings`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/cppInterfaces_nimbleFunctions.R#L765) (which for a `nodeFxnVec` does not actually use active bindings.  Also [copyFromRobject](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/cppInterfaces_nimbleFunctions.R#L891)
 
+### Suggested plan
 
-Older content below:
-
-- [ ] Move C++ version of `topologicalSort` into working branch.
+I'm sure this won't be all right, but here is a try at outlining the steps.
 
 - [ ] Make a version of C++ `calculate(nodeFunctionVector)` or `calculate(nodeFunctionVector$getNodes())` or `calculate(getNodes(nodeFunctionVector))` that gets dependencies first.
 
 - [ ] Draft an extension of `nodeFunctionVector` concept to somehow indicate that dependencies need to be calculated at run-time.
 
-## 
+### Later steps
+
+- [ ] Move C++ version of `topologicalSort` into working branch and get it called at run-time as well.
