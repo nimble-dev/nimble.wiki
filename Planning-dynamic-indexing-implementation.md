@@ -66,8 +66,32 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
 - [ ] Either in C++ `getNodes` or a helper function, rearrange the results of `nimbleGraph::getDependencies` into the `nodeFxnVec` member data, similarly to how it comes out via `populateNodeFxnVecNew`.  This will require looking up the nodeFunction from BUGS declaration IDs using the "NumberedObjects" object pointed to by `.nodeFxnPointers_byDeclID` in R.  
 (The `NumberedObjects` class is an abstraction that didn't really take off and so may look silly.)  Also beware of 1-based vs. 0-based indexing.  When populating a `NodeVectorClassNew` from R, we go through `populateNodeFxnVectorNew_byDeclID`, which subtracts 1s from indices.
 
-
-
 ### Later steps
 
 - [ ] Move C++ version of `topologicalSort` into working branch and get it called at run-time as well.
+
+## Make R graph construction handle dynamic indices
+
+### Code notes
+
+* The monster function, misnamed, that does a huge amount of graph construction steps and is crying to be refactored, is [`modelDefClass::genExpandedNodeAndParentNames3`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/BUGS_modelDef.R#L1478).
+
+* I suggest we get scalar dynamic indexing working before expanding to cases like `mu[static_i, foo(stochastic_k[i])]` or `mu[ stochastic_k[i]:stochastic_j[i] ]`.
+
+### Specific plan
+- [ ] Modify `getSymbolicParentNodes` so that if we have `y[i] ~ dnorm(mu[ foo(k[i]) ], 1)` on the RHS, with `k[i]` non-constant, the `BUGSdeclClass` objects in the `declInfo` list will have:
+
+    1. `symbolicParentNodes` will include `mu[NA]` and `USED_IN_INDEX_(k[i])` (or similar idea).
+    2. `parentIndexNamePieces` has some suitable entry for `mu[NA]`, maybe `list(NA)`.
+   
+- [ ] Update uses of `symbolicParentNodes` and `parentIndexNamePieces` (e.g. for determining variables and their declared ranges) to not break for entries like `mu[NA]`.
+
+- [ ] At some step in `genExpandedNodeAndParentNames3`, create a vector or "vars" environment to record `usedInDynamicIndex` status (TRUE | FALSE) and strip the "USED_IN_INDEX_" from `symbolicParentNodes` entries.
+
+- [ ] At some step in `genExpandedNodeAndParentNames3`, create vertices like `mu_UKNOWN_INDEX_` for nodes that appear anywhere with `NA` in a `symbolicParentNodes` entry.
+
+- [ ] Add collection of edges from each `mu[i]` to `mu_UNKNOWN_INDEX_` and from `mu_UNKNOWN_INDEX` to each 'y[i]`.
+
+- [ ] Determine where `mu_UNKOWN_INDEX_` fits in the graph if there are also split vertices for `mu`.  I think it would be a descendent of any split vertices.
+
+- [ ] (General opportunity for BUGS model processing) Write unit tests of individual steps, not just as we have of at entire model at once.  This will help us keep clear in future on relevant use cases.
