@@ -1,6 +1,6 @@
 ## NIMBLE Developer Guide
 
-Here we are going to start filling in information about how NIMBLE works internally.
+Here we started filling in information about how NIMBLE works internally.  More content was put [here](http://nimble-dev.github.io/nimble-docs/).
 
 ### Contents
 
