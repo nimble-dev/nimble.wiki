@@ -68,7 +68,7 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
 
 ### Later steps
 
-- [ ] Move C++ version of `topologicalSort` into working branch and get it called at run-time as well.
+- [ ] Move C++ version of `topologicalSort` into working branch and get it called at run-time as well. (Per Slack discussion, this probably won't be necessary, since we can do topologicalSort at compile-time.)
 
 ## Make R graph construction handle dynamic indices
 
@@ -76,7 +76,7 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
 
 * The monster function, misnamed, that does a huge amount of graph construction steps and is crying to be refactored, is [`modelDefClass::genExpandedNodeAndParentNames3`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/BUGS_modelDef.R#L1478).
 
-* I suggest we get scalar dynamic indexing working before expanding to cases like `mu[static_i, foo(stochastic_k[i])]` or `mu[ stochastic_k[i]:stochastic_j[i] ]`.
+* I suggest we get scalar dynamic indexing working before expanding to cases like `mu[static_i, foo(stochastic_k[i])]` or `mu[ stochastic_k[i], stochastic_j[i] ]`. (CJP changed `:` to `,` as I believe that is what PdV intended)
 
 ### Specific plan
 - [ ] Modify `getSymbolicParentNodes` so that if we have `y[i] ~ dnorm(mu[ foo(k[i]) ], 1)` on the RHS, with `k[i]` non-constant, the `BUGSdeclClass` objects in the `declInfo` list will have:
