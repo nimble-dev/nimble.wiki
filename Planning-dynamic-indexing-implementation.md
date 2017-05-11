@@ -1,6 +1,6 @@
 ## Make run-time `getDependencies` work.
 
-The idea here is to support run-time determination of descendant nodes but (at first) do so for a static graph.  This will allow benchmarking of the computational cost.  For dynamic dependencies, we will also need to do topological sorting at run-time, and we can add that step later.  If we get `getDependencies` working, I think it will be simple to add a topological sorting step with perhaps just one additional function call.
+The idea here is to support run-time determination of descendant nodes but (at first) do so for a static graph.  This will allow benchmarking of the computational cost.  For dynamic dependencies, we will also need to do topological sorting at run-time, and we can add that step later.  If we get `getDependencies` working, I think it will be simple to add a topological sorting step with perhaps just one additional function call. (CJP: I think the conclusion is that the last two sentences should be removed.)
 
 ### Some pointers to relevant code:
 
@@ -95,3 +95,11 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
 - [ ] Determine where `mu_UNKOWN_INDEX_` fits in the graph if there are also split vertices for `mu`.  I think it would be a descendent of any split vertices.
 
 - [ ] (General opportunity for BUGS model processing) Write unit tests of individual steps, not just as we have of at entire model at once.  This will help us keep clear in future on relevant use cases.
+
+## (Later) Explore computational shortcuts to reduce dependency processing
+
+- [ ] save dependencies when no stochastic indices are present and simply return them
+ 
+- [ ] save fixed dependencies and don't recompute them; simply concatenate them with the recomputed dependencies
+ 
+- [ ] explore possibility of checking in the dependencies object if graph has been recomputed; if not simply return cached dependencies; this might rely on having a running counter in the graph that indicates the present state of the graph; a dependencies object can store what it thinks is the current state and only recalculate if the states are discordant
