@@ -23,3 +23,18 @@
      }
     )
 ```
+
+* if statements not allowed within for loops
+```
+code <- nimbleCode({
+  for(t in 1:T) {  
+      omega[t] ~ dexp(lambda[t]*lambda[t]/2)
+      if(t < 4) {  
+          lambda[t]~dgamma(1,1)
+      } else  lambda[t] ~ dgamma(1, rate = sigma) 
+  }
+})
+m = nimbleModel(code)
+Error in t < 4 : 
+  comparison (3) is possible only for atomic and list types
+```
