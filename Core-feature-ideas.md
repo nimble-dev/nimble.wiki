@@ -20,7 +20,10 @@ These range from small details to large revamps.  Please feel free to send us fe
 
 #### More core R functions. 
 
-#### Support for dynamic indexing, such as [[stochastic indexing|stochastic indexing]]
+#### Support for dynamic indexing:
+
+* [[Design doc|Planning-dynamic-indexing-implementation]] for stochastic indexing
+* Some [[initial thoughts from Chris|stochastic indexing]], now mostly out-of-date 
 
 #### Faster compilation, especially of MCMCs
 
