@@ -51,7 +51,7 @@ model_node_nodeFxnVector_includeData_TRUE_SU <- nimble:::nodeFunctionVector(mode
 
 I'm sure this won't be all right, but here is a try at outlining the steps.
 
-- [ ] Make a version of `model$getDependencies` that returns an object annotated to need run-time dependencies.  Since the current return object is a character vector, I think it will be easiest to simply add an attribute to it.  Making a new class for it would require modification at every step where it is used, and that could become a huge pain since we sometimes do expect it to behave as a character vector.
+- [ ] Make a version of `model$getDependencies` that returns an object annotated to need run-time dependencies.  Since the current return object is a character vector, I think it will be easiest to simply add an attribute to it.  Making a new class for it would require modification at every step where it is used, and that could become a huge pain since we sometimes do expect it to behave as a character vector.  [CJP: could the new class behave such that trying to get its value as if it were a character vector behaves as it currently does, but potentially via more complicated processing? Sort of like the indexVar idea for triggering run-time graph updates...]
 
 - [ ] Make the keyword processor for `calculate` (assuming that is the trial function for now) change from substituting on ` calculate(nodeFxnVector = NODEFUNVEC_NAME)` to substituting on `calculate(nodeFxnVector = getNodes(NODEFUNVEC_NAME))`.  
 
