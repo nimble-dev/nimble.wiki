@@ -70,6 +70,16 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
 
 - [ ] Move C++ version of `topologicalSort` into working branch and get it called at run-time as well. (Per Slack discussion, this probably won't be necessary, since we can do topologicalSort at compile-time.)
 
+## Make modification of nodes flagged as dynamic indices trigger run-time update of graph
+
+- [ ] make `indexVar` class that contains:
+   * value
+   * assignment operator that also triggers update of graph
+   * (may need to know the name of the node it has the value for so this can be passed to graph update function)
+   * etc.
+
+- [ ] write graph update function that takes dynamic index node, and updates parent info for its indexed dependents and updates child info of the relevant parents
+
 ## Make R graph construction handle dynamic indices
 
 ### Code notes
