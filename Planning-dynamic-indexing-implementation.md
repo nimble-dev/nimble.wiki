@@ -75,7 +75,7 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
 - [ ] make `indexVar` class that contains:
    * value
    * assignment operator that also triggers update of graph
-   * (may need to know the name of the node it has the value for so this can be passed to graph update function)
+   * graphID whose value this is
    * etc.
 
 - [ ] write graph update function that takes dynamic index node, and updates parent info for its indexed dependents and updates child info of the relevant parents
@@ -99,6 +99,8 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
 - [ ] Update uses of `symbolicParentNodes` and `parentIndexNamePieces` (e.g. for determining variables and their declared ranges) to not break for entries like `mu[NA]`.
 
 - [ ] At some step in `genExpandedNodeAndParentNames3`, create a vector or "vars" environment to record `usedInDynamicIndex` status (TRUE | FALSE) and strip the "USED_IN_INDEX_" from `symbolicParentNodes` entries.
+
+- [ ] (CJP) I  think we may want an object within each declInfo that indicates the nodes that stochastically determine the indexing of any parameters (somewhat analogous to parentIndexNamePieces) -- this will allow us to know that a node's parents for a given parameter are determined by stochastic indexing. But it may be that simply having mu[i] depend on k[i] (with k[i] flagged as a stochastic index) and having getIndex() will allow us to do the edge determination we will need to do when we get dependencies.
 
 - [ ] At some step in `genExpandedNodeAndParentNames3`, create vertices like `mu_UKNOWN_INDEX_` for nodes that appear anywhere with `NA` in a `symbolicParentNodes` entry.
 
