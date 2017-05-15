@@ -80,6 +80,8 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
 
 - [ ] write graph update function that takes dynamic index node, and updates parent info for its indexed dependents and updates child info of the relevant parents
 
+- [ ] create `getIndices` analog to `getParam` to compute current values of indices; this will allow recomputation of edges when a node involved in a stochastic index changes
+
 ## Make R graph construction handle dynamic indices
 
 ### Code notes
