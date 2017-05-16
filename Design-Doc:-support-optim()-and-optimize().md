@@ -77,17 +77,17 @@ Some observations about this:
 
 - [x] Support gradient arguments `gr`
 
-- [ ] Support other optimization `method`s: "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent"
+- [x] Support bound arguments `lower` and `upper`
+
+- [x] Support other optimization `method`s: "Nelder-Mead", "BFGS", "CG", "L-BFGS-B", "SANN", "Brent"
+
+- [x] Define `optimControlNimbleList` for `control` parameters of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
 
 - [ ] Allow `RCfunction`s to use `optim` (using Perry's [`nimbleList-RCfun`](https://github.com/nimble-dev/nimble/tree/nimbleList-RCfun) branch.
 
-- [ ] Define `optimControlNimbleList` for `control` parameters of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
+- [ ] Support extra arguments via `nimOptim(par, fn, ...)`
 
 - [ ] Support 1-dimensional optimization with `optimize()`.
-
-- [ ] Support bound arguments `lower` and `upper`
-
-- [ ] Support extra arguments via `nimOptim(par, fn, ...)`
 
 ## Task details
 
