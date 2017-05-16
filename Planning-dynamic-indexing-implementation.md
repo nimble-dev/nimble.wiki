@@ -108,6 +108,8 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
 
 - [ ] Determine where `mu_UNKOWN_INDEX_` fits in the graph if there are also split vertices for `mu`.  I think it would be a descendent of any split vertices.
 
+- [ ] We discussed not lifting expressions of dynamic indices to such that don't need to worry about deterministic dependencies when recalculate graph upon change to the relevant node values
+
 - [ ] (General opportunity for BUGS model processing) Write unit tests of individual steps, not just as we have of at entire model at once.  This will help us keep clear in future on relevant use cases.
 
 ## (Later) Explore computational shortcuts to reduce dependency processing
