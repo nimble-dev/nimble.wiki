@@ -11,6 +11,7 @@ Topics:
 * [[Internal implementation ideas | Internal implementation ideas]]
 * [[Places for more informative error messages | Places for more informative error messages]]
 * [[Examples/case studies | Examples/case studies]]
+* [[Cleanup work | Cleanup work]]
 * [[Minor improvements | Minor improvements in UI or efficiency]]
  
 
