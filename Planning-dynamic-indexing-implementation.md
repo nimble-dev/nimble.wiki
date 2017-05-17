@@ -93,10 +93,10 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
 ### Specific plan
 - [ ] Modify `getSymbolicParentNodes` so that if we have `y[i] ~ dnorm(mu[ foo(k[i]) ], 1)` on the RHS, with `k[i]` non-constant, the `BUGSdeclClass` objects in the `declInfo` list will have:
 
-    1. `symbolicParentNodes` will include `mu[NA]` and `USED_IN_INDEX_(k[i])` (or similar idea).
-    2. `parentIndexNamePieces` has some suitable entry for `mu[NA]`, maybe `list(NA)`.
+    - [x] `symbolicParentNodes` will include `mu[NA]` and `USED_IN_INDEX_(k[i])` (or similar idea).
+    - [ ] `parentIndexNamePieces` has some suitable entry for `mu[NA]`, maybe `list(NA)`.
    
-- [ ] Update uses of `symbolicParentNodes` and `parentIndexNamePieces` (e.g. for determining variables and their declared ranges) to not break for entries like `mu[NA]`.
+- [ ] Update uses of `symbolicParentNodes` and `parentIndexNamePieces` (e.g. for determining variables and their declared ranges) to not break for entries like `mu[NA]`. 
 
 - [ ] At some step in `genExpandedNodeAndParentNames3`, create a vector or "vars" environment to record `usedInDynamicIndex` status (TRUE | FALSE) and strip the "USED_IN_INDEX_" from `symbolicParentNodes` entries.
 
