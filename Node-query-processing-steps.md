@@ -26,7 +26,10 @@ Notes include which other major methods, or `modelDef` or `modelDef$maps` data o
 
 * Uses `expandNodeNames` | `getDeclnfo`
 
+* Circuitous: `expandNodeNames`  goes to graphIDs and back to names.  `getDeclInfo` goes to `getDeclID` which goes back to graphIDs in order to declIDs
+
 #### [`getParamExpr`](https://github.com/nimble-dev/nimble/blob/ab11691f8906d7c93e1ac02267092baeeb9ffe66/packages/nimble/R/BUGS_model.R#L132)
+
 
 
 #### [`getValueExpr`](https://github.com/nimble-dev/nimble/blob/ab11691f8906d7c93e1ac02267092baeeb9ffe66/packages/nimble/R/BUGS_model.R#146)
@@ -34,6 +37,8 @@ Notes include which other major methods, or `modelDef` or `modelDef$maps` data o
 #### [`isMultivariate`](https://github.com/nimble-dev/nimble/blob/ab11691f8906d7c93e1ac02267092baeeb9ffe66/packages/nimble/R/BUGS_model.R#L153)
 
 * Uses `expandNodeNames` | `getDistribution`
+
+* This and several others are circuitous (back and forth between graphIDs and names multiple times)
 
 #### [`isDiscrete`](https://github.com/nimble-dev/nimble/blob/ab11691f8906d7c93e1ac02267092baeeb9ffe66/packages/nimble/R/BUGS_model.R#L173)
 
@@ -69,17 +74,21 @@ Notes include which other major methods, or `modelDef` or `modelDef$maps` data o
 
 #### [`getNodeNames`](https://github.com/nimble-dev/nimble/blob/ab11691f8906d7c93e1ac02267092baeeb9ffe66/packages/nimble/R/BUGS_model.R#L344)
 
-* Uses `isDataFromGraphID(modelDef$maps$graphIDs)` twice (note this is on all `graphIDs`)
+* Previous: Uses `isDataFromGraphID(modelDef$maps$graphIDs)` twice (note this is on all `graphIDs`)
 
-* Uses `expandNodeNames(modelDef$maps$graphID_2_nodeName[validValues],...)`
+* Previous: Uses `expandNodeNames(modelDef$maps$graphID_2_nodeName[validValues],...)`
+
+* New (fixIssue340): filters out `LHSinferred` types from the begining. Uses new `expandNodeNamesFromGraphIDs` to avoid ID -> name -> ID -> name where the middle "name -> ID" could break from a LHSinferred node.
 
 #### [`expandNodeNames`](https://github.com/nimble-dev/nimble/blob/ab11691f8906d7c93e1ac02267092baeeb9ffe66/packages/nimble/R/BUGS_model.R#L391)
 
 * Uses `modelDef$nodeName2GraphIDs` | `modelDef$maps$elementNames[graphID]`,  `modelDef$maps$graphID_2_nodeName[graphID]`
 
+* Will not get vertexIDs, so will not return vertex names, hence will not return LHSinferred names.
+
 #### [`topologicallySortNodes`](https://github.com/nimble-dev/nimble/blob/ab11691f8906d7c93e1ac02267092baeeb9ffe66/packages/nimble/R/BUGS_model.R#L425)
 
-* Uses `expandNodeNames(..., returnType = 'ids') ` | `expandNodeNames`
+* Uses `expandNodeNames(..., returnType = 'ids') ` | `expandNodeNames` (not a typo)
 
 #### [`getVarInfo`](https://github.com/nimble-dev/nimble/blob/ab11691f8906d7c93e1ac02267092baeeb9ffe66/packages/nimble/R/BUGS_model.R#L443)
 
@@ -99,17 +108,27 @@ Notes include which other major methods, or `modelDef` or `modelDef$maps` data o
 
 * Uses `modelDef$nodeName2GraphIDs` | `isDataFromGraphID`
 
+* This is safe because no vertexIDs (hence no LHSinferred nodes) are passed to `isDataFromGraphID`
+
 #### `isDataFromGraphID`
 
-* Uses `modelDef$maps$graphID_2_nodeName` | `eval(parse(...), envir = isDataEnv)`
+* Uses `modelDef$maps$graphID_2_nodeName` | `eval(parse(...), envir = isDataEnv)`, so cannot accept a vertex name such as a split LHSinferred name.
 
-#### `getDependenciesList`
+#### `getDependenciesList` provides access to `modelDef$maps$edgesFrom2To`, sorted and/or named ####
 
 * Uses `modelDef$maps$graphID_2_nodeName`
+
+* Should be safe.
+
+* No longer used anywhere, so could be deprecated.
 
 #### `getDependencyPathCountOneNode`
 
 * Uses `modelDef$nodeName2GraphIDs` | `modelDef$maps$nimbleGraph$getDependencyPathCountOneNode`
+
+* Should be safe because latter function dives into C++ `getDependencyPathCountOneNode`, which should handle any index.
+
+* Used only from `conjugacyRelationshipsClass::checkConjugacy`
 
 #### `getDependencies`
 
@@ -127,4 +146,6 @@ Notes include which other major methods, or `modelDef` or `modelDef$maps` data o
 
 #### `nodeName2GraphIDs` returns either graphIDs (nodeFunctions and RHSonly) (if `nodeFunctionID == TRUE`) or elementIDs.
 
-This uses `parseEval...` steps so cannot take LHSinferred names.
+* Calls `parseEval...` steps so cannot take LHSinferred names as input.
+
+* Uses `maps$vars2GraphID_functions_and_RHSonly` or `maps$vars2ID_elements`, so returns either graphIDs or elementIDs (not vertexIDs)
