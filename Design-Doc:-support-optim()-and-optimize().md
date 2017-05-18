@@ -83,7 +83,7 @@ Some observations about this:
 
 - [x] Define `optimControlNimbleList` for `control` parameters of [`optim()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html)
 
-- [ ] Allow `RCfunction`s to use `optim` (using Perry's [`nimbleList-RCfun`](https://github.com/nimble-dev/nimble/tree/nimbleList-RCfun) branch.
+- [x] Allow `RCfunction`s to use `optim` (using Perry's [`nimbleList-RCfun`](https://github.com/nimble-dev/nimble/tree/nimbleList-RCfun) branch.
 
 - [ ] Support extra arguments via `nimOptim(par, fn, ...)`
 
