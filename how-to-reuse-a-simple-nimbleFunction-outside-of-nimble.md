@@ -1,8 +1,8 @@
 ## How to reuse a simple nimbleFunction outside of nimble
 
-The NIMBLE compiler can produce code that can be used outside of nimble.   In the future we hope to automate this process.  For now, here is a guide on to do it manually.
+The NIMBLE compiler can produce code that can be used outside of nimble.   In the future we hope to automate this process.  For now, here is a guide on how to do it manually.
 
-This how-to covers only `nimbleFunction`s with no `setup` code. For `nimbleFunction`s with `setup` code, the process would not be trivial, because nimble populates member data of the resulting C++ classes from calls from R.
+This how-to covers only a `nimbleFunction` with no `setup` code. For a `nimbleFunction`with `setup` code, the process would not be trivial, because nimble populates member data of the resulting C++ classes from calls from R based on the corresponding uncompiled `nimbleFunction`.
 
 ### Working example.
 
@@ -34,7 +34,7 @@ where the last 5 numeric entries encode the date and time, so they will be diffe
 
 Finally, you will find a file called `Makevars`.
 
-Finally, in your R session you can look at the code `cplus1`:
+In your R session, you can look at the code for `cplus1` constructed by `compileNimble`:
 ```{r}
 cplus1
 ```
@@ -58,7 +58,7 @@ function (x)
 Two ways to re-use `cplus1` are:
 
 * directly re-use the compiled C++ library.  This would make sense if you just want to reload `cplus1` in a new R session.
-* include the C++ in a locally built package.   This would make sense if you want the `R CMD install` system to re-compile the  C++ source code.
+* recompile the C++ source code and use the resulting library.   This would make sense if you want to place nimble-generated C++ code into an R package src directory, so that the `R CMD install` system will compile it when building the package.  This how-to will not cover the R package aspects of this process. Instead it will show you how to recompile the C++ source from R, with the hope that it is straightforward to see how this would be useful within a package.  Note also that the nimble package needs to be installed for the re-compilation to work, so one cannot yet include nimble-generated code in a package on CRAN.
 
 For either method, you will need to modify the R code for `cplus1` to replace `CnativeSymbolInfo_` with either a name or the result of `getNativeSymbolInfo`.  I'll use a name for simplicity.  Based on inspection of the C++ source files, this should be `CALL_plus1`.  You can also remove the error-checking code at the top.   Therefore you would use the following:
 
@@ -66,7 +66,7 @@ For either method, you will need to modify the R code for `cplus1` to replace `C
 Assuming you are now in a new R session:
 
 ```{r}
-cplus1 <- function (x) ## copied from above
+cplus1 <- function (x) ## copied and modified from above
 {
     ans <- .Call("CALL_plus1", x)
     ans <- ans[[2]]
@@ -93,7 +93,7 @@ The only file you need for this to work is the `P_1_plus1_05_18_13_54_45.so`.
 
 To do this, you will need the two C++ source files and the `Makevars` file.  You will also need the nimble package installed, since the C++ source files will expect to find nimble's C++ .h and .cpp files in the installed package directory, as listed in the `Makevars` file.
 
-You would need to do:
+You will need to do:
 ```{r}
 system("R CMD SHLIB P_1_plus1.cpp")
 ```
