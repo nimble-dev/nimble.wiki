@@ -85,6 +85,8 @@ Some observations about this:
 
 - [x] Allow `RCfunction`s to use `optim` (using Perry's [`nimbleList-RCfun`](https://github.com/nimble-dev/nimble/tree/nimbleList-RCfun) branch.
 
+- [x] Support control parameter `fnscale` for maximization problems.
+
 - [ ] Support extra arguments via `nimOptim(par, fn, ...)`
 
 - [ ] Support 1-dimensional optimization with `optimize()`.
