@@ -87,6 +87,8 @@ Some observations about this:
 
 - [x] Support control parameter `fnscale` for maximization problems.
 
+- [ ] Fall back to numerical gradient when `gr` argument is missing.
+
 - [ ] Support extra arguments via `nimOptim(par, fn, ...)`
 
 - [ ] Support 1-dimensional optimization with `optimize()`.
