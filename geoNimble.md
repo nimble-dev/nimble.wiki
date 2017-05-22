@@ -17,3 +17,12 @@ CAR models are tricky because they involve cycles in the graph. Some things we p
     * another possibility is that we explicitly create a vector of scalar calculate nodeFunctions for the elements in the spatial field; not sure if this would be useful to have rather than embedding everything in the sampler functions. This would allow us to use all of our current scalar and blocked samplers, but not clear how this would be implemented.
 
 GP models shouldn't take much work - just some additional wrapping of functionality we already have.
+
+### Questions for Andrew Thomas / MRC BUGS Team
+- Density evaluation for (improper) `car.normal` distribution?
+- More detail about sampler assignments:
+  - Truly just RWMH for continuous nodes, slice for discrete nodes?
+- Implementation for conjugate samplers:
+  - Using "two-point method"?
+  - Efficient handling of `dmnorm-dmnorm` conjugacy?
+- Said they have AD capability, but aren't using it extensively.  What usages have they implemented?
