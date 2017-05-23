@@ -2,7 +2,7 @@ Here's the [[geoBUGS manual | https://www.mrc-bsu.cam.ac.uk/wp-content/uploads/g
 
 - [x] manipulation of adjacency matrices/data structures for CAR style models
 - [ ] import of shapefiles/polygons
-- [~] CAR models:
+- [ ] CAR models:
   - [x] car.normal (ICAR)
   - [ ] car.proper (CAR) models
 - [ ] Gaussian process (GP) spatial models
