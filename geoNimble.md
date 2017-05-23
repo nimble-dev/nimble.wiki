@@ -1,8 +1,10 @@
 Here's the [[geoBUGS manual | https://www.mrc-bsu.cam.ac.uk/wp-content/uploads/geobugs12manual.pdf]]. Core features include:
 
 - [x] manipulation of adjacency matrices/data structures for CAR style models
-- [] import of shapefiles/polygons
-- [x] car.normal (ICAR) and [ ] car.proper (CAR) models
+- [ ] import of shapefiles/polygons
+- [~] CAR models:
+  - [x] car.normal (ICAR)
+  - [ ] car.proper (CAR) models
 - [ ] Gaussian process (GP) spatial models
 - [ ] specialized models: multivariate CAR and Poisson-based model
 
