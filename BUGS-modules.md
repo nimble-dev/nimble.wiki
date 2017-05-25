@@ -6,7 +6,7 @@ A working demo is [here](https://perrydv.github.io/onTheSide/BUGSmodules.html)
 
 ### How does it work:
 
-1. A function like `nim_lm` is registered as a `BUGSmodule` using [`makeBUGSmodule`](https://github.com/nimble-dev/nimble/blob/284bbc2331c5b141852c79f0fa20d65e91380eee/packages/nimble/R/BUGS_modules.R#L5).
+1. A function like `nim_lm` is registered as a `BUGSmodule` using [`makeBUGSmodule`](https://github.com/nimble-dev/nimble/blob/284bbc2331c5b141852c79f0fa20d65e91380eee/packages/nimble/R/BUGS_modules.R#L5) (See `nim_lm` right below this).
 
     * This could expand to manage / store additional information.
 
@@ -26,17 +26,19 @@ A working demo is [here](https://perrydv.github.io/onTheSide/BUGSmodules.html)
 
 #### Where does data come in?  Without data, how are factors and lengths indicated?
 
-    * In R's `lm`-style functions, the data are provided, so expansion of terms can look at see what is what.
-    * We normally process BUGS code without knowing what the data are, but knowing any provided `constants` and `dimensions`.
-    * We could make it possible for any `data`, `constants`, and `dimensions` to be provided to BUGS modules during expansion.  But it would have to be clear to a user if data is required.
-	* And/or we could have modules that use calls use `predY[1:n] <- lmPred( factor(A[1:num.blocks]) * X[1:n] )` or `lmPred( A[1:num.blocks] * X[1:n], types = list(A = 'factor'))` or similar.  (In this example, we want an interaction between a factor and numeric explanatory variable.
-	* In the preceding examples, a programmer would have to ensure `n` and `num.blocks` are provided as `constants`, similar to what they have to do now.
-	* This could draw in some related issues, but I'll stop there.
+* In R's `lm`-style functions, the data are provided, so expansion of terms can look at see what is what.
+* We normally process BUGS code without knowing what the data are, but knowing any provided `constants` and `dimensions`.
+* We could make it possible for any `data`, `constants`, and `dimensions` to be provided to BUGS modules during expansion.  But it would have to be clear to a user if data is required.
+* And/or we could have modules that use calls use `predY[1:n] <- lmPred( factor(A[1:num.blocks]) * X[1:n] )` or `lmPred( A[1:num.blocks] * X[1:n], types = list(A = 'factor'))` or similar.  (In this example, we want an interaction between a factor and numeric explanatory variable.
+	
+  * In the preceding examples, a programmer would have to ensure `n` and `num.blocks` are provided as `constants`, similar to what they have to do now.
+  * This could draw in some related issues, but I'll stop there.
 
 #### How are new variables named?
 
-    * From `Y[1:n] ~ nim_glm(X[1:n])`, a programmer might need to know about `predY` and `X_coeff` and want control over their naming.
-    * It could entirely up to the BUGS module programmer to address this need:
-        * They could document a fixed naming convention.
-    	* They could allow arguments to control the naming, up to full flexibility of accepting an arbitrary function to construct names.
+* From `Y[1:n] ~ nim_glm(X[1:n])`, a programmer might need to know about `predY` and `X_coeff` and want control over their naming.
+* It could entirely up to the BUGS module programmer to address this need:
+
+  * They could document a fixed naming convention.
+  * They could allow arguments to control the naming, up to full flexibility of accepting an arbitrary function to construct names.
 
