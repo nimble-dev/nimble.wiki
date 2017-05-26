@@ -22,6 +22,7 @@ GP models shouldn't take much work - just some additional wrapping of functional
 
 ### Questions for Andrew Thomas / MRC BUGS Team
 - Density evaluation for (improper) `car.normal` distribution?
+- Exactly how winBUGS imposes the "sum to zero" constraint for car.normal() distribution?
 - What features from geoBUGS were the most widely used?
 - More detail about sampler assignments:
   - Truly just RWMH for continuous nodes, slice for discrete nodes?
