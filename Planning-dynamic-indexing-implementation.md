@@ -91,22 +91,22 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
 * I suggest we get scalar dynamic indexing working before expanding to cases like `mu[static_i, foo(stochastic_k[i])]` or `mu[ stochastic_k[i], stochastic_j[i] ]`. (CJP changed `:` to `,` as I believe that is what PdV intended)
 
 ### Specific plan
-- [ ] Modify `getSymbolicParentNodes` so that if we have `y[i] ~ dnorm(mu[ foo(k[i]) ], 1)` on the RHS, with `k[i]` non-constant, the `BUGSdeclClass` objects in the `declInfo` list will have:
+- [x] Modify `getSymbolicParentNodes` so that if we have `y[i] ~ dnorm(mu[ foo(k[i]) ], 1)` on the RHS, with `k[i]` non-constant, the `BUGSdeclClass` objects in the `declInfo` list will have:
 
     - [x] `symbolicParentNodes` will include `mu[NA]` and `USED_IN_INDEX_(k[i])` (or similar idea).
-    - [ ] `parentIndexNamePieces` has some suitable entry for `mu[NA]`, maybe `list(NA)`.
+    - [x] `parentIndexNamePieces` has some suitable entry for `mu[NA]`, maybe `list(NA)`.
    
-- [ ] Update uses of `symbolicParentNodes` and `parentIndexNamePieces` (e.g. for determining variables and their declared ranges) to not break for entries like `mu[NA]`. 
+- [x] Update uses of `symbolicParentNodes` and `parentIndexNamePieces` (e.g. for determining variables and their declared ranges) to not break for entries like `mu[NA]`. 
 
 - [ ] At some step in `genExpandedNodeAndParentNames3`, create a vector or "vars" environment to record `usedInDynamicIndex` status (TRUE | FALSE) and strip the "USED_IN_INDEX_" from `symbolicParentNodes` entries.
 
 - [ ] (CJP) I  think we may want an object within each declInfo that indicates the nodes that stochastically determine the indexing of any parameters (somewhat analogous to parentIndexNamePieces) -- this will allow us to know that a node's parents for a given parameter are determined by stochastic indexing. But it may be that simply having mu[i] depend on k[i] (with k[i] flagged as a stochastic index) and having getIndex() will allow us to do the edge determination we will need to do when we get dependencies.
 
-- [ ] At some step in `genExpandedNodeAndParentNames3`, create vertices like `mu_UKNOWN_INDEX_` for nodes that appear anywhere with `NA` in a `symbolicParentNodes` entry.
+- [x] At some step in `genExpandedNodeAndParentNames3`, create vertices like `mu_UKNOWN_INDEX_` for nodes that appear anywhere with `NA` in a `symbolicParentNodes` entry.
 
-- [ ] Add collection of edges from each `mu[i]` to `mu_UNKNOWN_INDEX_` and from `mu_UNKNOWN_INDEX` to each 'y[i]`.
+- [x] Add collection of edges from each `mu[i]` to `mu_UNKNOWN_INDEX_` and from `mu_UNKNOWN_INDEX` to each 'y[i]`.
 
-- [ ] Determine where `mu_UNKOWN_INDEX_` fits in the graph if there are also split vertices for `mu`.  I think it would be a descendent of any split vertices.
+- [x] Determine where `mu_UNKOWN_INDEX_` fits in the graph if there are also split vertices for `mu`.  I think it would be a descendent of any split vertices.
 
 - [ ] We discussed not lifting expressions of dynamic indices to such that don't need to worry about deterministic dependencies when recalculate graph upon change to the relevant node values
 
