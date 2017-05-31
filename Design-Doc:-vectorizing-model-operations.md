@@ -1,6 +1,7 @@
 ## Objective
 
-Allow vectorization of `model$calculate()` invocations in compiled inference code.
+Speed up inference in models of >100 nodes
+by vectorizing `model$calculate()` invocations in compiled inference code.
 
 ## Overview
 
@@ -13,11 +14,30 @@ The larger effort can start with pure Eigen vectorization, before we decide on G
 
 Node functions already inherit from a base class `nodeFun`.
 To allow vectorized overrides of these functions (when vecorization is possible),
-we can mark virtual the base class methods `nodeFun::*Block()`.
+we can mark virtual the base class methods `nodeFun::*Block()`, e.g.
+```C++
+class Example : public nodeFun ... {
+   public:
+    // Caches and returns the logprob of single node.
+    double calculate(indexedNodeInfo const& ARG1_INDEXEDNODEINFO__) const override;
+    // Caches each node's logprob and returns the total logprob summed over all nodes.
+    double calculateBlock(const useInfoForIndexedNodeInfo &ARG1_BLOCK__) const override;
+    ...
+};
+```
+The `calculateBlock` method will then be compiled from DSL code using `compileNimble`.
 
 ### The hard part: vectorizing arbitrary DSL code
 
+We propose to generalize our limited "eigenization" to a more general "tensorization", and then perform the tensor-to-eigen compilation in a later compilation stage.
 
+#### Tensorization
+
+We can start tensorizing 
+
+### Tensor representation
+
+It remains to be seen whether Eigen is suitable for 
 
 ## Tasks
 
