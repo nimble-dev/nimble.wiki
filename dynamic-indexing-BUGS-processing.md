@@ -1,13 +1,13 @@
 Steps in BUGS declaration and graph processing for dynamic indexing
 
-currently we do explicitly  handle
-mu[i,k[i], j[i], 3]
+currently we do not explicitly  handle
+`mu[i,k[i], j[i], 3]`
 though much of the processing may work for that case
 
 we also do not handle:
-mu[1:3, k[i]]
+`mu[1:3, k[i]]`
 
-We do handle: mu[i,k[i],3], which will be used here as a running example.
+We do handle: `mu[i,k[i],3]`, which will be used here as a running example.
 
 1) genSymbolicParentNodes: convert y[i] ~ dnorm(mu[i,k[i],3], 1) to y[i] ~ dnorm(mu[i,NA,3], 1) and have .USED_IN_INDEX(k[i]) as symbolicParentNode
 
