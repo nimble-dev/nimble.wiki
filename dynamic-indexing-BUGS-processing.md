@@ -31,7 +31,6 @@ convert y[i] ~ dnorm(mu[i,k[i],3], 1) to y[i] ~ dnorm(mu[i,NA,3], 1) and have .U
 5) genExpandedNodeAndParentNames3
 
 - step 4 (split vertices): split mu[i,NA,3] into all possible fractured vertices: mu[i,1,3],mu[i,2,3],mu[i,3,3],mu[i,4,3] 
-Note that some of this code might be reworked in some way to rely on the fact that we already have the "unknownIndex" declaration: .mu_UNKNOWN_INDEX[i,1:4,3] <- mu[i,1:4,3]
 
 - step 7d: now that vars_2_vertexOrigID are created, set vars_2_nodeOrigID for unknownIndex variables back to NAs since in some sense they are RHS only and not nodeFunctions
 
