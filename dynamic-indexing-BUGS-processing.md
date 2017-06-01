@@ -9,20 +9,18 @@ we also do not handle:
 
 We do handle: `mu[i,k[i],3]`, which will be used here as a running example.
 
-1) genSymbolicParentNodes: convert y[i] ~ dnorm(mu[i,k[i],3], 1) to y[i] ~ dnorm(mu[i,NA,3], 1) and have .USED_IN_INDEX(k[i]) as symbolicParentNode
+1) genSymbolicParentNodes: 
+convert y[i] ~ dnorm(mu[i,k[i],3], 1) to y[i] ~ dnorm(mu[i,NA,3], 1) and have .USED_IN_INDEX(k[i]) as symbolicParentNode
 
 2) genUnknownIndexDeclarations (do this after genSymbolicParentNodes because we need the NAs in the symbolicParentNodes, but no later so we can rely on various processing of the declarations that will be created at this step using existing machinery):
-
-create additional declInfo elements for unknownIndex variables:
+ - create additional declInfo elements for unknownIndex variables:
 .mu_UNKNOWN_INDEX[i,NA,3] <- mu[i,NA,3]
-
-cannot insert full extent of dynamic index because don't know variable sizes yet
-this step facilities relying on existing machinery to determine vertices
+ - cannot insert full extent of dynamic index because don't know variable sizes yet
+ - this step facilities relying on existing machinery to determine vertices
 
 3) addDynamicIndexVars (after genVarInfo3):
-this creates a variable '.mu_UNKNOWN_INDEX' in varInfo that mimics the 'mu' variable; this will be used for looking up the full extent of the variable to replace NA index
-
-this also creates a vector of names of variables that represent unknown indices: 'unknownIndexNames'
+ - this creates a variable '.mu_UNKNOWN_INDEX' in varInfo that mimics the 'mu' variable; this will be used for looking up the full extent of the variable to replace NA index
+ - this also creates a vector of names of variables that represent unknown indices: 'unknownIndexNames'
 
 
 4) findDynamicIndexParticipants (after addDynamicIndexVars because it uses varInfo)
