@@ -36,7 +36,7 @@ Note that some of this code might be reworked in some way to rely on the fact th
 - step 7d: now that vars_2_vertexOrigID are created, set vars_2_nodeOrigID for unknownIndex variables back to NAs since in some sense they are RHS only and not nodeFunctions
 
 - new step preceding step 8: replace symbolicParentNodes and parentIndexNamePieces that contain unknown indices with the unknownIndex variable, e.g.,
-y[i] ~ dnorm(mu[i,NA,3],1) becomes y[i] ~ dnorm(.mu_UNKNOWN_INDEX[i,1:4,3],1) in terms of symbolicParentNodes and parentIndexNamePieces
+y[i] ~ dnorm(mu[i,NA,3],1) becomes y[i] ~ dnorm(.mu_UNKNOWN_INDEX[i,1:4,3],1) in terms of symbolicParentNodes and parentIndexNamePieces; 
 this allows current machinery to determine children of .mu_UNKNOWN_INDEX
 
 FIXME: need to check some elements of maps to make sure the UNKNOWN_INDEX variables/vertices are properly done
