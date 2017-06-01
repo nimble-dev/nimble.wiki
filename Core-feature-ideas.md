@@ -23,6 +23,7 @@ These range from small details to large revamps.  Please feel free to send us fe
 #### Support for dynamic indexing:
 
 * [[Design doc|Planning-dynamic-indexing-implementation]] for stochastic indexing
+* [[notes on BUGS declaration implementation|dynamic-indexing-BUGS-processing]] giving Chris' status as of 5/31/17.
 * Some [[initial thoughts from Chris|stochastic indexing]], now mostly out-of-date 
 
 #### Faster compilation, especially of MCMCs
