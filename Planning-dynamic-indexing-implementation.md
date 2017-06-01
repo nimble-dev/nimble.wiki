@@ -98,15 +98,15 @@ I'm sure this won't be all right, but here is a try at outlining the steps.
    
 - [x] Update uses of `symbolicParentNodes` and `parentIndexNamePieces` (e.g. for determining variables and their declared ranges) to not break for entries like `mu[NA]`. 
 
-- [ ] At some step in `genExpandedNodeAndParentNames3`, create a vector or "vars" environment to record `usedInDynamicIndex` status (TRUE | FALSE) and strip the "USED_IN_INDEX_" from `symbolicParentNodes` entries.
+- [ ] At some step in `genExpandedNodeAndParentNames3`, create a vector or "vars" environment to record `usedInDynamicIndex` status (TRUE | FALSE) and strip the "USED_IN_INDEX_" from `symbolicParentNodes` entries. (CJP: expecting this to be straightforward but not yet done)
 
 - [ ] (CJP) I  think we may want an object within each declInfo that indicates the nodes that stochastically determine the indexing of any parameters (somewhat analogous to parentIndexNamePieces) -- this will allow us to know that a node's parents for a given parameter are determined by stochastic indexing. But it may be that simply having mu[i] depend on k[i] (with k[i] flagged as a stochastic index) and having getIndex() will allow us to do the edge determination we will need to do when we get dependencies.
 
-- [x] At some step in `genExpandedNodeAndParentNames3`, create vertices like `mu_UKNOWN_INDEX_` for nodes that appear anywhere with `NA` in a `symbolicParentNodes` entry.
+- [x] At some step in `genExpandedNodeAndParentNames3`, create vertices like `mu_UNKNOWN_INDEX_` for nodes that appear anywhere with `NA` in a `symbolicParentNodes` entry.
 
 - [x] Add collection of edges from each `mu[i]` to `mu_UNKNOWN_INDEX_` and from `mu_UNKNOWN_INDEX` to each 'y[i]`.
 
-- [x] Determine where `mu_UNKOWN_INDEX_` fits in the graph if there are also split vertices for `mu`.  I think it would be a descendent of any split vertices.
+- [x] Determine where `mu_UNKOWN_INDEX_` fits in the graph if there are also split vertices for `mu`.  I think it would be a descendent of any split vertices. (CJP note - yes that is how I've implemented it)
 
 - [ ] We discussed not lifting expressions of dynamic indices to such that don't need to worry about deterministic dependencies when recalculate graph upon change to the relevant node values
 
