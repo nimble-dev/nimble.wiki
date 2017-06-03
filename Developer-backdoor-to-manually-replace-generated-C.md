@@ -18,7 +18,7 @@ cnf1(rnorm(3))
 ## Now we have myProject_nf1.[h, cpp, .o] and myProject_nf1_<time-date-stamp>.[so, log]
 
 ## Now we wish to modify C++
-## An RCfunction does is not one-to-one with its compiled version (the way an instance of a nimbleFunction class is)
+## An RCfunction is not one-to-one with its compiled version (the way an instance of a nimbleFunction class is)
 ## We can (1) make a new nimbleFunction with same prototype if that is a useful way to manage work
 ## or (2) re-use an one.
 ## Method (1): Make a new (identical in interface) nimbleFunction
