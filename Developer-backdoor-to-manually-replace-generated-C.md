@@ -34,6 +34,7 @@ nimble:::specialHandling(nf1) ## getter
 
 ## Modify previous files as you wish.
 ## I will copy and replace the text instead of hand-editing.
+## # Customize to say "Hello from modified nf1"
 ## (i) Modify the message printed
 system('sed s/original/modified/g myProject_nf1.cpp > myNimbleFunctionWork.cpp')
 ## (ii) Modify the #include line
