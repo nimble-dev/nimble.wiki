@@ -20,7 +20,7 @@ cnf1(rnorm(3))
 ## Now we wish to modify C++
 ## An RCfunction is not one-to-one with its compiled version (the way an instance of a nimbleFunction class is)
 ## We can (1) make a new nimbleFunction with same prototype if that is a useful way to manage work
-## or (2) re-use an one.
+## or (2) re-use an old one.
 ## Method (1): Make a new (identical in interface) nimbleFunction
 nf1 <- nimbleFunction(
     name = 'nf1', ## must match above to be used in C++ names
