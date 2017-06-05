@@ -2,7 +2,7 @@ We have a rough first version of generating C++ to use CppAD to obtain automatic
 
 Here is how to try it:
 
-Install NIMBLE from the AD branch.
+Install NIMBLE from the fixed_nickAD branch.
 
 You need to install CppAD on your own.  It's not in our repo yet.  To do so:
 
