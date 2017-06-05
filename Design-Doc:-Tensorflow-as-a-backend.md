@@ -47,14 +47,32 @@ An advantage of using the R tensorflow package is that it gives Nimble access to
 ## Tensor memory and conversion
 
 Nimble currently uses the custom `NimArr<>` for tensor memory management and uses `Eigen::Map<>` to alias this memory for interaction with Eigen.
-To use Tensorflow, Nimble will need modifications to `NimArr()` to use aligned memory. This might be accomplished by any of:
+We plan to dynamically generate conversion code to feed inputs to- and read outputs from Tensorflow graphs (as an alternative to the existing compiler code to generate `Eigen::Map<>`s).
 
-- aligning memory using `Eigen::aligned_allocator`, or 
+To use Tensorflow efficiently, Nimble will need modifications to `NimArr()` to use **aligned memory**. This might be accomplished by any of:
+
 - allowing `NimArr<>` to alias an existing block of contiguous memory (rather than insisting on owning the memory), or
+- aligning memory using `Eigen::aligned_allocator`, or 
 - replacing `NimArr<>` with `Eigen::Tensor` (would require C++11).
 
-We plan to dynamically generate conversion code to feed inputs to- and read outputs from Tensorflow graphs.
-This conversion code is analogous to Nimble's existing code to generate `Eigen::Map<>`s.
+As a short-term workaround, we can copy rather than alias.
+```c++
+// Create a NimArr.
+NimArr<3, double> my_array;
+my_array.initialize(0.0, False, 2, 3, 5);
+
+// Create a TF_Tensor.
+const int num_dims = 3;
+const int64_t dims[3] = {5, 3, 2};  // Row-major.
+const size_t len = 2 * 3 * 5 * sizeof(double);  // Byte size.
+TF_Tensor* my_tensor = TF_AllocateTensor(TF_DOUBLE, dims, num_dims, len);
+
+// Copy from NumArr to TF_Tensor.
+memcpy(TF_TensorData(my_tensor), my_array.getPtr(), TF_TensorByteSize(my_tensor));
+
+// Copy from TF_Tensor to NimArr.
+memcpy(my_array.getPtr(), TF_TensorData(my_tensor), TF_TensorByteSize(my_tensor));
+```
 
 For reference, here is the [`TF_Tensor` portion of the C API](https://github.com/tensorflow/tensorflow/blob/r1.1/tensorflow/c/c_api.h#L180):
 ```c
