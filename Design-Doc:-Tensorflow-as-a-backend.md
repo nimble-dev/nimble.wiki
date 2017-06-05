@@ -29,8 +29,94 @@ Specifically, we can compile math expressions, multiple assignment statements, s
 
 # Design Details
 
-## Compilation and Linking
+## Linking dynamically compiled code
 
-There are multiple possibilities for dynamically generating Tensorflow code from Nimble DSL.
+As of June 2017, it appears that the best-supported method for dynamically generating Tensorflow code is to split code generation into two parts and use different APIs for each part.
 
-As of June 2017, Tensorflow does not supports custom C++ extension (e.g. for custom ops), but does not distribut a C++ library interface for using Tensorflow in existing projects (see [Github issue](https://github.com/tensorflow/tensorflow/issues/2412)).
+1. Dynamically generate Tensorflow graphs using the R [tensorflow package](https://github.com/rstudio/tensorflow). The results of this step will be serialized Tensorflow graphs.
+
+2. Dynamically generate C++ code to convert tensors between the Tensorflow C API and tensor representation managed by Nimble.
+
+As of June 2017, Tensorflow does not supports custom C++ extension (e.g. for custom ops), but does not distribute a C++ library interface for using Tensorflow in existing projects (see [Github issue](https://github.com/tensorflow/tensorflow/issues/2412)).
+However the C API is stable and can be built on a local machine and linked as libtensorflow.so.
+The C API is severly restricted, but does support running existing graphs (constructed by another interface) and i/o of tensor data in dense row-major order.
+Note that the C API does not need C++11 support, in contrast to the C++ API.
+
+An advantage of using the R tensorflow package is that it gives Nimble access to the most mature Tensorflow client interface (Python), and in particular gives us access to the well-engineered [distributions](https://www.tensorflow.org/api_guides/python/contrib.distributions) library for statistical distributions.
+
+## Tensor memory and conversion
+
+Nimble currently uses the custom `NimArr<>` for tensor memory management and uses `Eigen::Map<>` to alias this memory for interaction with Eigen.
+To use Tensorflow, Nimble will need modifications to `NimArr()` to use aligned memory, will need to 
+
+We plan to dynamically generate conversion code to feed inputs to- and read outputs from Tensorflow graphs.
+This conversion code is analogous to Nimble's existing code to generate `Eigen::Map<>`s.
+
+For reference, here is the [`TF_Tensor` portion of the C API](https://github.com/tensorflow/tensorflow/blob/r1.1/tensorflow/c/c_api.h#L180):
+```
+// --------------------------------------------------------------------------
+// TF_Tensor holds a multi-dimensional array of elements of a single data type.
+// For all types other than TF_STRING, the data buffer stores elements
+// in row major order.  E.g. if data is treated as a vector of TF_DataType:
+//
+//   element 0:   index (0, ..., 0)
+//   element 1:   index (0, ..., 1)
+//   ...
+//
+// The format for TF_STRING tensors is:
+//   start_offset: array[uint64]
+//   data:         byte[...]
+//
+//   The string length (as a varint), followed by the contents of the string
+//   is encoded at data[start_offset[i]]]. TF_StringEncode and TF_StringDecode
+//   facilitate this encoding.
+
+typedef struct TF_Tensor TF_Tensor;
+
+// Return a new tensor that holds the bytes data[0,len-1].
+//
+// The data will be deallocated by a subsequent call to TF_DeleteTensor via:
+//      (*deallocator)(data, len, deallocator_arg)
+// Clients must provide a custom deallocator function so they can pass in
+// memory managed by something like numpy.
+TF_CAPI_EXPORT extern TF_Tensor* TF_NewTensor(
+    TF_DataType, const int64_t* dims, int num_dims, void* data, size_t len,
+    void (*deallocator)(void* data, size_t len, void* arg),
+    void* deallocator_arg);
+
+// Allocate and return a new Tensor.
+//
+// This function is an alternative to TF_NewTensor and should be used when
+// memory is allocated to pass the Tensor to the C API. The allocated memory
+// satisfies TensorFlow's memory alignment preferences and should be preferred
+// over calling malloc and free.
+//
+// The caller must set the Tensor values by writing them to the pointer returned
+// by TF_TensorData with length TF_TensorByteSize.
+TF_CAPI_EXPORT extern TF_Tensor* TF_AllocateTensor(TF_DataType,
+                                                   const int64_t* dims,
+                                                   int num_dims, size_t len);
+
+// Deletes `tensor` and returns a new TF_Tensor with the same content if
+// possible. Returns nullptr and leaves `tensor` untouched if not.
+TF_CAPI_EXPORT extern TF_Tensor* TF_TensorMaybeMove(TF_Tensor* tensor);
+
+// Destroy a tensor.
+TF_CAPI_EXPORT extern void TF_DeleteTensor(TF_Tensor*);
+
+// Return the type of a tensor element.
+TF_CAPI_EXPORT extern TF_DataType TF_TensorType(const TF_Tensor*);
+
+// Return the number of dimensions that the tensor has.
+TF_CAPI_EXPORT extern int TF_NumDims(const TF_Tensor*);
+
+// Return the length of the tensor in the "dim_index" dimension.
+// REQUIRES: 0 <= dim_index < TF_NumDims(tensor)
+TF_CAPI_EXPORT extern int64_t TF_Dim(const TF_Tensor* tensor, int dim_index);
+
+// Return the size of the underlying data in bytes.
+TF_CAPI_EXPORT extern size_t TF_TensorByteSize(const TF_Tensor*);
+
+// Return a pointer to the underlying data buffer.
+TF_CAPI_EXPORT extern void* TF_TensorData(const TF_Tensor*);
+```
