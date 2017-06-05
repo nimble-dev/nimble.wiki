@@ -14,7 +14,7 @@ You need to install CppAD on your own.  It's not in our repo yet.  To do so:
 6. From the build directory, do "cmake .."
 You do not need to do the "make install" step, although I guess you could.
 
-After these steps, copy the `cppad` directory from the unpacked directory into `packages/nimble/inst/include/`.  The `cppad` directory must contain the file `cppad.hpp`.  
+After these steps, copy the `cppad/` directory from the unpacked directory into `packages/nimble/inst/include/`.  The `cppad/` directory must contain the file `cppad.hpp`.  
 
 Before using any AD features in NIMBLE, be sure to set `nimbleOptions(enableDerivs = TRUE)`.
 
