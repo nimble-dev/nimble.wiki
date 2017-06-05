@@ -53,7 +53,7 @@ We plan to dynamically generate conversion code to feed inputs to- and read outp
 This conversion code is analogous to Nimble's existing code to generate `Eigen::Map<>`s.
 
 For reference, here is the [`TF_Tensor` portion of the C API](https://github.com/tensorflow/tensorflow/blob/r1.1/tensorflow/c/c_api.h#L180):
-```
+```c
 // --------------------------------------------------------------------------
 // TF_Tensor holds a multi-dimensional array of elements of a single data type.
 // For all types other than TF_STRING, the data buffer stores elements
