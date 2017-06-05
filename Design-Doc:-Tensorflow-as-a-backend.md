@@ -47,7 +47,11 @@ An advantage of using the R tensorflow package is that it gives Nimble access to
 ## Tensor memory and conversion
 
 Nimble currently uses the custom `NimArr<>` for tensor memory management and uses `Eigen::Map<>` to alias this memory for interaction with Eigen.
-To use Tensorflow, Nimble will need modifications to `NimArr()` to use aligned memory, will need to 
+To use Tensorflow, Nimble will need modifications to `NimArr()` to use aligned memory. This might be accomplished by any of:
+
+- aligning memory using `Eigen::aligned_allocator`, or 
+- allowing `NimArr<>` to alias an existing block of contiguous memory (rather than insisting on owning the memory), or
+- replacing `NimArr<>` with `Eigen::Tensor` (would require C++11).
 
 We plan to dynamically generate conversion code to feed inputs to- and read outputs from Tensorflow graphs.
 This conversion code is analogous to Nimble's existing code to generate `Eigen::Map<>`s.
