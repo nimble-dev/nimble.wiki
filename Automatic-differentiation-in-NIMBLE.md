@@ -14,31 +14,37 @@ You need to install CppAD on your own.  It's not in our repo yet.  To do so:
 6. From the build directory, do "cmake .."
 You do not need to do the "make install" step, although I guess you could.
 
-In NIMBLE, you will need to do
-nimbleOptions(CppAD_directory = PATH_TO_CPPAD)
-where PATH_TO_CPPAD should be a fully pathed character string to the directory that contains the cppad directory (typically cppad-2017XXXX) where XXXX is the date you downloaded it.
+After these steps, copy the `cppad` directory from the unpacked directory into `packages/nimble/inst/include/`.  The `cppad` directory must contain the file `cppad.hpp`.  
+
+Before using any AD features in NIMBLE, be sure to set `nimbleOptions(enableDerivs = TRUE)`.
 
 Then try this example:
 
 ```{r}
-nf <- nimbleFunction(
-    name = 'ADtestFunction',
-    setup = function(){},
-    run = function(x = double(0), z = double(1, 3)) {
-        y <- 3.5 * x + 1 + 0.5 * sum(z[1:2])
-        w <- z + 1
-        returnType(double())
-        return(y)
-    },
-    enableDerivs = TRUE
-)
+ ADfun <- nimbleFunction(
+      setup = function(){},
+      run = function(x = double(0)) {
+        outList <- derivs(testMethod(x))
+        returnType(ADNimbleList())
+        return(outList)
+      },
+      methods = list(
+        testMethod = function(x = double(0)) {
+          out <- dnorm(x,0,1)
+          returnType(double())
+          return(out)
+        }
+      ), enableDerivs = list('testMethod')
+    )
+ 
+    ADfunInst <- ADfun()
+    cADfunInst <- compileNimble(ADfunInst)
 
-nf1 <- nf()
-cnf1 <- compileNimble(nf1)
-x <- 1.5
-z <- 0.5 + 1:3
-cnf1$run(x, z)
-cnf1$run_gradient(x, z)
+    ## Two methods for getting derivatives:
+    cADfunInst$run(x)
+    cADfunInst$testMethod_deriv(x, c(0, 1, 2)) 
+    ## Second argument in above call to `testMethod_deriv` specifies which orders of derivs we are interested in.
+    ## Currently available are 0th order (function value), 1st order (gradient), and 2nd order (Hessian).
 ```
 
 ## Discussion of eventual usage(s)
