@@ -31,7 +31,7 @@ Specifically, we can compile math expressions, multiple assignment statements, s
 
 ## Linking dynamically compiled code
 
-[**Prototype**]([a working prototype](https://fritzo.github.io/nimble-notes/tf-prototype.html))
+See [**Prototype**](https://fritzo.github.io/nimble-notes/tf-prototype.html).
 
 As of June 2017, it appears that the best-supported method for dynamically generating Tensorflow code is to split code generation into two parts and use different APIs for each part.
 
