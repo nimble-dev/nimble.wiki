@@ -31,14 +31,16 @@ Specifically, we can compile math expressions, multiple assignment statements, s
 
 ## Linking dynamically compiled code
 
+[**Prototype**]([a working prototype](https://fritzo.github.io/nimble-notes/tf-prototype.html))
+
 As of June 2017, it appears that the best-supported method for dynamically generating Tensorflow code is to split code generation into two parts and use different APIs for each part.
 
 1. Dynamically generate Tensorflow graphs using the R [tensorflow package](https://github.com/rstudio/tensorflow). The results of this step will be serialized Tensorflow graphs.
 
 2. Dynamically generate C++ code to pass tensors between Nimble and the Tensorflow C API.
 
-Here is [a working prototype](https://fritzo.github.io/nimble-notes/tf-prototype.html) that uses the `_pywrap_tensorflow_internal.so` library for both the R API (via the Python API) and the C API.
-This dual API is [under review](https://github.com/tensorflow/tensorflow/pull/10469) for upstream merging into Tensorflow, and is available immediately as the [`v1.1.0-nimble` branch](https://github.com/nimble-dev/tensorflow/tree/v1.1.0-nimble) of Nimble's fork of Tensorflow.
+The [prototype](https://fritzo.github.io/nimble-notes/tf-prototype.html) uses the `_pywrap_tensorflow_internal.so` shared library for both the R API (via the Python API) and the C API.
+Support for dual API use is [under review](https://github.com/tensorflow/tensorflow/pull/10469) for upstreaming into Tensorflow, and is available immediately as the [`v1.1.0-nimble` branch](https://github.com/nimble-dev/tensorflow/tree/v1.1.0-nimble) of Nimble's fork of Tensorflow.
 See the [prototype](https://fritzo.github.io/nimble-notes/tf-prototype.html) for instructions on building.
 
 As of June 2017, Tensorflow supports custom C++ extension (e.g. for custom ops), but does not distribute a C++ library interface for using Tensorflow in existing projects (see [Github issue](https://github.com/tensorflow/tensorflow/issues/2412)).
