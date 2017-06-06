@@ -35,11 +35,15 @@ As of June 2017, it appears that the best-supported method for dynamically gener
 
 1. Dynamically generate Tensorflow graphs using the R [tensorflow package](https://github.com/rstudio/tensorflow). The results of this step will be serialized Tensorflow graphs.
 
-2. Dynamically generate C++ code to convert tensors between the Tensorflow C API and tensor representation managed by Nimble.
+2. Dynamically generate C++ code to pass tensors between Nimble and the Tensorflow C API.
 
-As of June 2017, Tensorflow does not supports custom C++ extension (e.g. for custom ops), but does not distribute a C++ library interface for using Tensorflow in existing projects (see [Github issue](https://github.com/tensorflow/tensorflow/issues/2412)).
-However the C API is stable and can be built on a local machine and linked as libtensorflow.so.
-The C API is severly restricted, but does support running existing graphs (constructed by another interface) and i/o of tensor data in dense row-major order.
+Here is [a working prototype](https://fritzo.github.io/nimble-notes/tf-prototype.html) that uses the `_pywrap_tensorflow_internal.so` library for both the R API (via the Python API) and the C API.
+This dual API is [under review](https://github.com/tensorflow/tensorflow/pull/10469) for upstream merging into Tensorflow, and is available immediately as the [`v1.1.0-nimble` branch](https://github.com/nimble-dev/tensorflow/tree/v1.1.0-nimble) of Nimble's fork of Tensorflow.
+See the [prototype](https://fritzo.github.io/nimble-notes/tf-prototype.html) for instructions on building.
+
+As of June 2017, Tensorflow supports custom C++ extension (e.g. for custom ops), but does not distribute a C++ library interface for using Tensorflow in existing projects (see [Github issue](https://github.com/tensorflow/tensorflow/issues/2412)).
+The C API is stable and can be built on a local machine and linked as `libtensorflow.so`, but conflicts with `_pywrap_tensorflow_internal.so` loaded by the R tensorflow package (see [Github issue](https://github.com/tensorflow/tensorflow/issues/7541)).
+The C API is very limited, yet it does support running existing graphs (constructed by another interface) and i/o of tensor data in dense row-major order.
 Note that the C API does not need C++11 support, in contrast to the C++ API.
 
 An advantage of using the R tensorflow package is that it gives Nimble access to the most mature Tensorflow client interface (Python), and in particular gives us access to the well-engineered [distributions](https://www.tensorflow.org/api_guides/python/contrib.distributions) library for statistical distributions.
