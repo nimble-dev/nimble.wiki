@@ -1,6 +1,6 @@
 # Objective
 
-Speed up large NIMBLE DSL computations by compiling DSL code to Tensorflow.
+Speed up large Nimble DSL computations by compiling DSL code to Tensorflow.
 
 See also: [Vectorizing model operations](https://github.com/nimble-dev/nimble/wiki/Design-Doc:-vectorizing-model-operations)
 
@@ -79,72 +79,34 @@ memcpy(TF_TensorData(my_tensor), my_array.getPtr(), TF_TensorByteSize(my_tensor)
 // Copy from TF_Tensor to NimArr.
 memcpy(my_array.getPtr(), TF_TensorData(my_tensor), TF_TensorByteSize(my_tensor));
 ```
+For reference, see the [`TF_Tensor` portion of the C API](https://github.com/tensorflow/tensorflow/blob/r1.1/tensorflow/c/c_api.h#L180):
 
-For reference, here is the [`TF_Tensor` portion of the C API](https://github.com/tensorflow/tensorflow/blob/r1.1/tensorflow/c/c_api.h#L180):
-```c
-// --------------------------------------------------------------------------
-// TF_Tensor holds a multi-dimensional array of elements of a single data type.
-// For all types other than TF_STRING, the data buffer stores elements
-// in row major order.  E.g. if data is treated as a vector of TF_DataType:
-//
-//   element 0:   index (0, ..., 0)
-//   element 1:   index (0, ..., 1)
-//   ...
-//
-// The format for TF_STRING tensors is:
-//   start_offset: array[uint64]
-//   data:         byte[...]
-//
-//   The string length (as a varint), followed by the contents of the string
-//   is encoded at data[start_offset[i]]]. TF_StringEncode and TF_StringDecode
-//   facilitate this encoding.
+# Tasks
 
-typedef struct TF_Tensor TF_Tensor;
+- [ ] Compile Tensorflow code.
 
-// Return a new tensor that holds the bytes data[0,len-1].
-//
-// The data will be deallocated by a subsequent call to TF_DeleteTensor via:
-//      (*deallocator)(data, len, deallocator_arg)
-// Clients must provide a custom deallocator function so they can pass in
-// memory managed by something like numpy.
-TF_CAPI_EXPORT extern TF_Tensor* TF_NewTensor(
-    TF_DataType, const int64_t* dims, int num_dims, void* data, size_t len,
-    void (*deallocator)(void* data, size_t len, void* arg),
-    void* deallocator_arg);
+  - [ ] [PR](https://github.com/nimble-dev/nimble/pull/425) Factor eigenization logic out of `sizeProcessing`.
 
-// Allocate and return a new Tensor.
-//
-// This function is an alternative to TF_NewTensor and should be used when
-// memory is allocated to pass the Tensor to the C API. The allocated memory
-// satisfies TensorFlow's memory alignment preferences and should be preferred
-// over calling malloc and free.
-//
-// The caller must set the Tensor values by writing them to the pointer returned
-// by TF_TensorData with length TF_TensorByteSize.
-TF_CAPI_EXPORT extern TF_Tensor* TF_AllocateTensor(TF_DataType,
-                                                   const int64_t* dims,
-                                                   int num_dims, size_t len);
+  - [ ] Add an alternate Tensorflow compiler stage gated by `nimbleOptions(useTensorflow = TRUE)`.
 
-// Deletes `tensor` and returns a new TF_Tensor with the same content if
-// possible. Returns nullptr and leaves `tensor` untouched if not.
-TF_CAPI_EXPORT extern TF_Tensor* TF_TensorMaybeMove(TF_Tensor* tensor);
+  - [ ] Create a minimal wrapper of the Tensorflow C API for Nimble.
 
-// Destroy a tensor.
-TF_CAPI_EXPORT extern void TF_DeleteTensor(TF_Tensor*);
+    - [ ] Add base64 decoding library to Nimble.
 
-// Return the type of a tensor element.
-TF_CAPI_EXPORT extern TF_DataType TF_TensorType(const TF_Tensor*);
+    - [ ] Add helpers to check `TF_Status`, e.g. `TF_CHECK_OK()`.
 
-// Return the number of dimensions that the tensor has.
-TF_CAPI_EXPORT extern int TF_NumDims(const TF_Tensor*);
+    - [ ] Convert between `NimArr<>` and `TF_Tensor`.
 
-// Return the length of the tensor in the "dim_index" dimension.
-// REQUIRES: 0 <= dim_index < TF_NumDims(tensor)
-TF_CAPI_EXPORT extern int64_t TF_Dim(const TF_Tensor* tensor, int dim_index);
+    - [ ] Handle sessions and running.
 
-// Return the size of the underlying data in bytes.
-TF_CAPI_EXPORT extern size_t TF_TensorByteSize(const TF_Tensor*);
+    - [ ] Possibly optimize to share/cache sessions or graphs.
 
-// Return a pointer to the underlying data buffer.
-TF_CAPI_EXPORT extern void* TF_TensorData(const TF_Tensor*);
-```
+- [ ] Link against Tensorflow shared library.
+
+  - [ ] [PR](https://github.com/tensorflow/tensorflow/pull/10469) Add dual API support to Tensorflow (see [`v1.1.0-nimble branch](https://github.com/nimble-dev/tensorflow/tree/v1.1.0-nimble)).
+
+  - [ ] Add `_pywrap_tensorflow_internal.so` to `PKG_LIBS` in `configure` script.
+
+  - [ ] Test linking in Windows.
+
+- [ ] Add `tensorflow` to Recommended packages in DESCRIPTION
