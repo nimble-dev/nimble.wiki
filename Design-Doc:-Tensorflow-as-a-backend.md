@@ -103,7 +103,7 @@ For reference, see the [`TF_Tensor` portion of the C API](https://github.com/ten
 
 - [ ] Link against Tensorflow shared library.
 
-  - [ ] [PR](https://github.com/tensorflow/tensorflow/pull/10469) Add dual API support to Tensorflow (see [`v1.1.0-nimble branch](https://github.com/nimble-dev/tensorflow/tree/v1.1.0-nimble)).
+  - [x] [PR](https://github.com/tensorflow/tensorflow/pull/10469) Add dual API support to Tensorflow (see [`v1.1.0-nimble branch](https://github.com/nimble-dev/tensorflow/tree/v1.1.0-nimble)).
 
   - [ ] Add `_pywrap_tensorflow_internal.so` to `PKG_LIBS` in `configure` script.
 
