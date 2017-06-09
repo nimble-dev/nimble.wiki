@@ -89,17 +89,17 @@ For reference, see the [`TF_Tensor` portion of the C API](https://github.com/ten
 
   - [ ] Add an alternate Tensorflow compiler stage gated by `nimbleOptions(useTensorflow = TRUE)`.
 
-  - [ ] Create a minimal wrapper of the Tensorflow C API for Nimble.
+  - [ ] [PR](https://github.com/nimble-dev/nimble/pull/430) Create a minimal wrapper of the Tensorflow C API for Nimble.
 
-    - [ ] Add base64 decoding library to Nimble.
+    - [x] Add base64 decoding library to Nimble.
 
-    - [ ] Add helpers to check `TF_Status`, e.g. `TF_CHECK_OK()`.
+    - [x] Add helpers to check `TF_Status`, e.g. `TF_CHECK_OK()`.
 
-    - [ ] Convert between `NimArr<>` and `TF_Tensor`.
+    - [x] Convert between `NimArr<>` and `TF_Tensor`.
 
-    - [ ] Handle sessions and running.
+    - [x] Handle sessions and running.
 
-    - [ ] Possibly optimize to share/cache sessions or graphs.
+    - [x] Possibly optimize to share/cache sessions or graphs.
 
 - [ ] Link against Tensorflow shared library.
 
