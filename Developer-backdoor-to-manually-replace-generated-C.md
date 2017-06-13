@@ -98,4 +98,5 @@ m <- nimbleModel(nimbleCode({a ~ dnorm(0,1)}), name = 'myModel')
 nimble:::specialHandling(m) <- list(filename = "custom_myProject_myModel", nfFileName = "custom_myProject_myModel_nfCode")
 nimbleOptions(enableSpecialHandling = TRUE)
 cm <- compileNimble(m, dirName = '.', projectName = 'myProject')
+## As above, this will result in an error, but only after calling the C++ compiler.  This allows checking of whether the C++ code could be compiled.
 ```
