@@ -1,4 +1,8 @@
-For development purposes, it is useful to be able to repeatedly modify generated C++ during `compileNimble` workflow.  The flag `nimbleOptions('pauseAfterWritingFiles')` allows one simple way to do this.  The compiler will pause and allow any modification.  After discussion we wanted a slightly more controllable system.  That is drafted for `RCfunctions` (nimbleFunctions without setup code).  The following example should work (currently on branch `compile-backdoor`):
+For development purposes, it is useful to be able to repeatedly modify generated C++ during `compileNimble` workflow.  The flag `nimbleOptions('pauseAfterWritingFiles')` allows one simple way to do this.  The compiler will pause and allow any modification.  After discussion we wanted a slightly more controllable system. 
+
+## Backdoor for `RCfunction`s
+
+The following example should work for `RCfunctions` (nimbleFunctions without setup code):
 
 ```{r}
 library(nimble)
@@ -62,4 +66,37 @@ system('cp myNimbleFunctionWork.h myNimbleFunctionWork2.h')
 
 cnf1twiceModified <- compileNimble(nf1, dirName = '.')
 cnf1twiceModified(rnorm(3))
+```
+
+## Backdoor for `model`s
+
+The following example should work for `model`s:
+
+```{r}
+## demo of compiling a model via backdoor
+library(nimble)
+
+## first generate valid code with our choice of names
+m <- nimbleModel(nimbleCode({a ~ dnorm(0,1)}), name = 'myModel')
+cm <- compileNimble(m, dirName = '.', projectName = 'myProject')
+
+## next copy or move the files and modify as desired
+## I will move them to be sure that the specialHandling mechanism works (does not accidentally use the old files)
+system('mv myProject_myModel.cpp custom_myProject_myModel.cpp')
+system('mv myProject_myModel.h custom_myProject_myModel.h')
+system('mv myProject_myModel_nfCode.cpp custom_myProject_myModel_nfCode.cpp')
+system('mv myProject_myModel_nfCode.h custom_myProject_myModel_nfCode.h')
+system('rm myProject_myModel*.o')
+system('rm myProject_myModel*.so')
+
+## various #includes need to be updated
+system('sed -i.bak s/myProject_myModel/custom_myProject_myModel/g custom_myProject_myModel.cpp')
+system('sed -i.bak s/myProject_myModel_nfCode/custom_myProject_myModel_nfCode/g custom_myProject_myModel_nfCode.cpp')
+
+## Now reset model and assign special handling
+m <- nimbleModel(nimbleCode({a ~ dnorm(0,1)}), name = 'myModel')
+nimble:::specialHandling(m) <- list(filename = "custom_myProject_myModel", nfFileName = "custom_myProject_myModel_nfCode")
+nimble:::nimbleProjectClass$trace('compileModel', browser)
+nimbleOptions(enableSpecialHandling = TRUE)
+cm <- compileNimble(m, dirName = '.', projectName = 'myProject')
 ```
