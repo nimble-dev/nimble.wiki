@@ -96,7 +96,6 @@ system('sed -i.bak s/myProject_myModel_nfCode/custom_myProject_myModel_nfCode/g 
 ## Now reset model and assign special handling
 m <- nimbleModel(nimbleCode({a ~ dnorm(0,1)}), name = 'myModel')
 nimble:::specialHandling(m) <- list(filename = "custom_myProject_myModel", nfFileName = "custom_myProject_myModel_nfCode")
-nimble:::nimbleProjectClass$trace('compileModel', browser)
 nimbleOptions(enableSpecialHandling = TRUE)
 cm <- compileNimble(m, dirName = '.', projectName = 'myProject')
 ```
