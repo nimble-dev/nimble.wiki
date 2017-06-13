@@ -16,7 +16,7 @@ The idea here is to support run-time determination of descendant nodes but (at f
 
 * **Seeing where a `nodeFunctionVector` is created in R**.  This is normally done by `newSetupCode` generated from keyword processing of `calculate` or one of the other model methods.  The keyword processor uses the [`nodeFunctionVector_SetupTemplate`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/nimbleFunction_keywordProcessing.R#L1170), which shows it will create a call to [`nimble:::nodeFunctionVector`](https://github.com/nimble-dev/nimble/blob/dd75a5db2086ec8c9a93f2c4d1abc2fc2e9046d1/packages/nimble/R/types_nodeFxnVector.R#L7).  If you want to actually see the `newSetupCode`, here is an example of how to do so:
 
-```{r}
+```r
 library(nimble)
 
 m <- nimbleModel( nimbleCode({a ~ dnorm(0,1)}))
@@ -37,7 +37,7 @@ getNimbleProject(compiled$nf1)$getNimbleFunctionNFproc(compiled$nf1)$newSetupCod
 ```
 
 which shows this line of `newSetupCode`:
-```{r}
+```r
 model_node_nodeFxnVector_includeData_TRUE_SU <- nimble:::nodeFunctionVector(model = model, 
     nodeNames = node, excludeData = FALSE, sortUnique = TRUE, 
     errorContext = "calculate(model = model, nodes = node)")

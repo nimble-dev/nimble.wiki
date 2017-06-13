@@ -8,7 +8,7 @@ This how-to covers only a `nimbleFunction` with no `setup` code. For a `nimbleFu
 
 Let's say you've run
 
-```{r}
+```r
 library(nimble)
 
 plus1 <- nimbleFunction(
@@ -35,12 +35,12 @@ where the last 5 numeric entries encode the date and time, so they will be diffe
 Finally, you will find a file called `Makevars`.
 
 In your R session, you can look at the code for `cplus1` constructed by `compileNimble`:
-```{r}
+```r
 cplus1
 ```
 
 which for our example looks like this:
-```{r}
+```r
 function (x) 
 {
     if (is.null(CnativeSymbolInfo_)) {
@@ -65,7 +65,7 @@ For either method, you will need to modify the R code for `cplus1` to replace `C
 #### Re-defining R function `cplus1`
 Assuming you are now in a new R session:
 
-```{r}
+```r
 cplus1 <- function (x) ## copied and modified from above
 {
     ans <- .Call("CALL_plus1", x)
@@ -78,12 +78,12 @@ Now you are ready to either load the previously compiled shared library or to re
 
 #### Re-load the previously compiled shared library...
 
-```{r}
+```r
 dyn.load("P_1_plus1_05_18_13_54_45.so")
 ```
 
 Then it should work:
-```{r}
+```r
 cplus1(1:4) ## should return [1] 2 3 4 5
 ```
 
@@ -94,17 +94,17 @@ The only file you need for this to work is the `P_1_plus1_05_18_13_54_45.so`.
 To do this, you will need the two C++ source files and the `Makevars` file.  You will also need the nimble package installed, since the C++ source files will expect to find nimble's C++ .h and .cpp files in the installed package directory, as listed in the `Makevars` file.
 
 You will need to do:
-```{r}
+```r
 system("R CMD SHLIB P_1_plus1.cpp")
 ```
 
 This should create "P_1_plus1.so" (or ".dll" on Windows).  Now you can load this similarly to in the step above but with the different file name.  Specifically:
 
-```{r}
+```r
 dyn.load("P_1_plus1.so")
 ```
 
 Again, if you define `cplus1` as above, this should work:
-```{r}
+```r
 cplus1(1:4) ## should return [1] 2 3 4 5
 ```

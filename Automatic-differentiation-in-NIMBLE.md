@@ -20,7 +20,7 @@ Before using any AD features in NIMBLE, be sure to set `nimbleOptions(enableDeri
 
 Then try this example:
 
-```{r}
+```r
  ADfun <- nimbleFunction(
       setup = function(){},
       run = function(x = double(0)) {
@@ -55,7 +55,7 @@ Some initial ideas:
 
 First issue is how to ask for different (multiple) orders of derivatives
 
-```{r}
+```r
 y <- foo(x, derivs = c(0, 1, 2)) ## return a nimbleList of 0th, 1st, and 2nd order derivatives
                                  ## This implies a deriv-enabled nimbleFunction automatically gets a "derivs" argument
 ## Potential confusion:
@@ -72,7 +72,7 @@ y <- derivs(foo(x), order = c(0, 1, 2)) ## This adds a call layer to the syntax 
 
 Another set of issues is about naming which arguments one wants derivatives with respect to.
 
-```{r}
+```r
 y <- derivs(foo(x, a, b), order = c(0, 2), args = c('x', 'a[2]'))
 ## I'm assuming x is scalar but a is vector.  This raises all our familiar issues: writing a[2] as code, or character, and converting the meaning of 'a[2]' to a[2].
 ```
@@ -81,13 +81,13 @@ y <- derivs(foo(x, a, b), order = c(0, 2), args = c('x', 'a[2]'))
 
 Similar issues to above will come up for model$calculate:
 
-```{r}
+```r
 logProb <- model$calculate(nodes, derivs = c(1, 2))
 ## but now information variables should established in setup code
 logProb <- model$calculate(nodes, derivs = c(1), args = subsetOfNodes)
 ```
 
 Or if we go with the extra call layer above, then should it be:
-```{r}
+```r
 logProb <- derivs(model$calculate(nodes), order = c(1, 2), args = subsetOfNodes)
 ```

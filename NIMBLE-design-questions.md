@@ -4,7 +4,7 @@ This page contains some NIMBLE design questions under consideration.  The NIMBLE
 
 Currently the nimbleFunction system, when including setup code, works as follows:
 
-```{r}
+```r
 setAndCalc <- nimbleFunction(
    setup = function(model, nodes) {
      calcNodes <- model$getDependencies(nodes) ## whatever setup work is needed
@@ -29,11 +29,11 @@ Under the hood, this is a class-like system, where ```setAndCalc``` is the class
 
 Would it be better now to replace 
 
-```{r}
+```r
 setAndCalc_for_my_model <- setAndCalc(m, c('a','b'))
 ```
  with the more class-like
-```{r}
+```r
 setAndCalc_for_my_model <- setAndCalc$new(m, c('a','b'))
 ``` 
 This may seem like a small change, but we are wondering if it would be more, or less, natural for users.
@@ -42,7 +42,7 @@ This may seem like a small change, but we are wondering if it would be more, or 
 
 Early versions of NIMBLE led into some inconsistency and what some might see as awkwardness for type declarations for run-code.  For example, we have
 
-```{r}
+```r
 doSillyVectorStuff <- nimbleFunction(x = double(2)) {
   y <- numeric(10)
   y[2:3] <- x[4:5,]

@@ -15,7 +15,7 @@ Ideas will follow sequence of processing steps.
 
 In the current prototype, keyword processing creates something like the following
 
-```{r}
+```r
 {
   vPtrFor_innerNF <- voidPtr(innerNF,nimbleFunction)
   vPtrFor_yProvided <- voidPtr(ARG2_yProvided_,double(1))
