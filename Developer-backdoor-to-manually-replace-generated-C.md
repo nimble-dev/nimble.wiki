@@ -4,7 +4,7 @@ For development purposes, it is useful to be able to repeatedly modify generated
 
 The following example should work for `RCfunctions` (nimbleFunctions without setup code):
 
-```{r}
+```r
 library(nimble)
 
 ## Go through a regular compilation process
@@ -72,7 +72,7 @@ cnf1twiceModified(rnorm(3))
 
 The following example should work for `model`s:
 
-```{r}
+```r
 ## demo of compiling a model via backdoor
 library(nimble)
 
