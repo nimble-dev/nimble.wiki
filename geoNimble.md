@@ -30,3 +30,29 @@ GP models shouldn't take much work - just some additional wrapping of functional
   - Using "two-point method"?
   - Efficient handling of `dmnorm-dmnorm` conjugacy?
 - Said they have AD capability, but aren't using it extensively.  What usages have they implemented?
+
+### Design decisions for `dcar_normal()` sampling in NIMBLE:
+
+1. When a component of the `dcar_normal` process *has* neighbors, everything is well-defined.  We apply one of:
+    - a conjugate sampler (in the case of only `dnorm` dependents),
+    - a scalar RW sampler (in the case of non-conjugate dependents), or otherwise,
+    - a posterior predictive sampler (in the case of no dependents).
+2. When a component has 0 neighbors, i.e., itself makes up it's own island consisting of one region (itself), then the conditional prior density is entirely uninformative, and can be thought of as either `dflat()`, or `dnorm(mean=anything, sd=infinity)`.  Thus, the conditional posterior is entirely determined by the dependent nodes (if any).  In these cases, BUGS (arbitrarily) sets and fixes the value of these 0-neighbor island components to 0.  I don't agree this this decision.  Instead, we proceed as:
+
+    - (in the conjugate case, of only `dnorm` dependents) sampling the component according to the correct conjugate posterior, using the conjugate dependents.
+    - (in the case of non-conjugate dependents) sampling the component according to RW-MH, with posterior determined by the dependents.
+    - (in the case of no dependents) the posterior is entirely un-defined.  In this case, we literally do nothing (simply, `return()`).  Do not change the value of the component, ever.  Also, by virture of having no neighbors, this component does not contribute anything to the joint density of the CAR node, hence it's value (even if it's `NA`) does not matter, and will never be changed.
+
+3. We also handle initial `NA` values differently from WinBUGS.  WinBUGS mandates that all 0-neighbor components begin with initial value `NA`, then fixes these components at 0.  We have different behaviour.  We allow 0-neighbor components to have initial value `NA`, but do not require it.  If they have initial value `NA`, they are handled as:
+    - (in the conjugate case, of only `dnorm` dependents) the conditional posterior is independent of the initial value of the component, so a sample from the conjugate posterior over-writes the `NA` initial value on the first MCMC iteration.
+    - (in the case of non-conjugate dependents) the RW sampling behaviour *requires* a valid initial value, from which to begin the RW.  Even though the conditional posterior is independent of the current value, we still need an initial value just as a starting position for the RW sampling (e.g., first proposed jump needs to be centered around *some non-NA value*.  If an `NA` is detected, it is over-written with 0 on the first MCMC iteration, and the RW sampling begins with its first proposal in the vicinity of 0, and proceeds from there.
+    - (in the case of no dependents) nothing is ever changed, so an initial value of `NA` will persist, indefinitely.
+
+4. Regarding calculation of the "number of islands" for an adjacency structure (hereafter `numIslands`), we follow WinBUGS.  Imagine a undirected graph, with vertices being the components of the CAR distribution, and connecting edges representing the neighboring relationships between components.  Count the total number of disjoint groupings of vertices.  That's `numIslands`.  Clearly, any components with 0-neighbors constitute their own, small, island.  But likewise, a group of 2 components whose only neighbors are one another, constitute another island.  `numIslands` is used in the conditional density calculation of the CAR node, as:
+
+`p(tau | x1,x2,...,xN) ~ tau^((N-c)/2) * exp(-tau/2 * sum_{i,j} w_ij * (xi-xj)^2)`,
+
+where `c` = `numIslands`, and the sum is taken over all pairs of neighboring components `xi`, `xj`.  This is the approach and calculation used by WinBUGS.
+
+5. WinBUGS imposes a sum-to-zero constraint on all components of the CAR process (including, or excepting, those with 0-neighbors, since they're fixed to equal 0).  We impose this same constraint, by subtracting away the mean of all CAR process components, at the conclusion of the component-wise sampling on each MCMC iteration.  The calculation of this mean, and subtraction, *excludes* all 0-neighbor components, which agrees (in some sense) with WinBUGS.
+ 
