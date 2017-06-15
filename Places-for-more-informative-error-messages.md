@@ -38,3 +38,17 @@ m = nimbleModel(code)
 Error in t < 4 : 
   comparison (3) is possible only for atomic and list types
 ```
+
+* missing {} brackets for loop body result in an indexed expression outside a loop, and the error msg does not highlight the line on which the problem occurs.
+
+```
+schoolsCode <- nimbleCode({
+    tau ~ dunif(0, 50)
+    for(i in 1:K) 
+        y[i] ~ dnorm(mu + theta[i], sd = sigma[i])
+    theta[i] ~ dnorm(0, sd = tau)
+    mu ~ dflat()
+})
+
+schoolsModel <- nimbleModel(schoolsCode, constants = list(K=8))
+```
