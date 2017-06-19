@@ -83,13 +83,11 @@ For reference, see the [`TF_Tensor` portion of the C API](https://github.com/ten
 
 # Tasks
 
-- [ ] Compile Tensorflow code.
+- [ ] Compile and link against the Tensorflow library.
 
-  - [ ] [PR](https://github.com/nimble-dev/nimble/pull/425) Factor eigenization logic out of `sizeProcessing`.
+  - [x] [PR](https://github.com/tensorflow/tensorflow/pull/10469) Add dual API support to Tensorflow (see [`v1.1.0-nimble branch](https://github.com/nimble-dev/tensorflow/tree/v1.1.0-nimble)).
 
-  - [ ] Add an alternate Tensorflow compiler stage gated by `nimbleOptions(useTensorflow = TRUE)`.
-
-  - [ ] [PR](https://github.com/nimble-dev/nimble/pull/430) Create a minimal wrapper of the Tensorflow C API for Nimble.
+  - [ ] [PR](https://github.com/nimble-dev/nimble/pull/430) Support compiling against `tensorflow/c/c_api.h` and linking against `_pywrap_tensorflow_internal.so` in Nimble.
 
     - [x] Add base64 decoding library to Nimble.
 
@@ -97,16 +95,20 @@ For reference, see the [`TF_Tensor` portion of the C API](https://github.com/ten
 
     - [x] Convert between `NimArr<>` and `TF_Tensor`.
 
-    - [x] Handle sessions and running.
+    - [x] Add helpers to handle sessions and running.
 
-    - [x] Possibly optimize to share/cache sessions or graphs.
+    - [x] Optimize to share/cache sessions or graphs.
 
-- [ ] Link against Tensorflow shared library.
+- [ ] Generate Tensorflow code.
 
-  - [x] [PR](https://github.com/tensorflow/tensorflow/pull/10469) Add dual API support to Tensorflow (see [`v1.1.0-nimble branch](https://github.com/nimble-dev/tensorflow/tree/v1.1.0-nimble)).
+  - [x] [PR](https://github.com/nimble-dev/nimble/pull/425) Factor eigenization logic out of `sizeProcessing`.
 
-  - [ ] Add `_pywrap_tensorflow_internal.so` to `PKG_LIBS` in `configure` script.
+  - [ ] [branch](https://github.com/nimble-dev/nimble/tree/tensorflow-generate-sketch) Add an alternate Tensorflow compiler stage gated by `nimbleOptions(useTensorflow = TRUE)`.
 
-  - [ ] Test linking in Windows.
+  - [ ] Decide what generated code should look like.
 
-- [ ] Add `tensorflow` to Recommended packages in DESCRIPTION
+    - [ ] [prototype](https://fritzo.github.io/nimble-notes/tf-prototype.html) For `RCfunction`s.
+
+    - [ ] [prototype](https://fritzo.github.io/nimble-notes/tf-models.html) For `nimbleModel`s.
+
+    - [ ] For inference algorithms against models.
