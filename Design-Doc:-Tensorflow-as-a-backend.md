@@ -107,8 +107,8 @@ For reference, see the [`TF_Tensor` portion of the C API](https://github.com/ten
 
   - [ ] Decide what generated code should look like.
 
-    - [ ] [prototype](https://fritzo.github.io/nimble-notes/tf-prototype.html) For `RCfunction`s.
+    - [ ] [notebook](https://fritzo.github.io/nimble-notes/tf-prototype.html) For `RCfunction`s.
 
-    - [ ] [prototype](https://fritzo.github.io/nimble-notes/tf-models.html) For `nimbleModel`s.
+    - [ ] [notebook](https://fritzo.github.io/nimble-notes/tf-models.html) For `nimbleModel`s.
 
     - [ ] For inference algorithms against models.
