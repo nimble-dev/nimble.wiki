@@ -53,7 +53,7 @@ GP models shouldn't take much work - just some additional wrapping of functional
 
 where `c` = `numIslands`, and the sum is taken over all pairs of neighboring components `xi`, `xj`.  This is the approach and calculation used by WinBUGS.
 
-Furthermore, the value of `numIslands` (equivalently, `c`) can instead be provided as a parameter to the `dcar_normal()` distribution in BUGS code, e.g. `x[1:N] ~ dcar_normal(..., numIslands = 2)`.  In this case, the user-provided value will always be used for density evaluations, and the nimble calculation of the number of islands never takes place.
+Furthermore, the value of `numIslands` can instead be provided as a parameter to the `dcar_normal()` distribution in BUGS code, e.g. `x[1:N] ~ dcar_normal(..., numIslands = 2)`.  In this case, the user-provided value will always be used for density evaluations, and the nimble calculation of the number of islands never takes place.
 
 5. WinBUGS imposes a sum-to-zero constraint on all components of the CAR process (including those with 0-neighbors, since they're fixed to equal 0).  In WinBUGS, this constraint is *not* applied separately to each disjoint group of regions comprising its own island, but rather to all components of the CAR distribution, simultaneously.  This approach is consistent with having a single `dflat()` intercept term used for all regions, as WinBUGS requires.  We impose this same sum-to-zero constraint, by subtracting away the mean of all CAR process components, at the conclusion of the component-wise sampling on each MCMC iteration.  The calculation of this mean, and subtraction, now also *includes* all 0-neighbor components, even though these 0-neighbor regions are also undergoing sampling (which differs from WinBUGS).
 
