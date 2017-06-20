@@ -1,4 +1,4 @@
-**[Moved to Google Docs](https://docs.google.com/document/d/1zQTH-X6-ODRcSpbxmiwFJYXXsBUdWo8B-fxLy4z0CEU/edit?usp=sharing)
+**[Moved to Google Docs](https://docs.google.com/document/d/1zQTH-X6-ODRcSpbxmiwFJYXXsBUdWo8B-fxLy4z0CEU/edit?usp=sharing)**
 
 The task portion remains in the wiki.
 
