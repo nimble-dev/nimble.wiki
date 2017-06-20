@@ -1,3 +1,5 @@
+** For commenting and editing, please go instead to the [Google Doc version of this Design Doc](https://docs.google.com/document/d/1s7YToU4MyRjN0ud_RWq8zsU04MOvmN7IbftKT-1XFuo/edit?usp=sharing) **
+
 ## Saving and loading nimble objects and related redesigns to support that goal
 
 A major limitation of nimble so far has been the difficulty in saving and loading models, nimbleFunctions, and their compiled versions.  This has arisen for a variety of reasons related to reference classes, rather extensive data structures, and use of instantiated C++ objects.  The challenges of enabling saving and loading lead to reconsideration of some aspects of how these objects are built and managed.  This document outlines ideas and raises questions about these topics.  This will focus on `nimbleFunction`s and models, and it is implied that similar considerations may extend to `modelValues` and `nimbleList`s.  It is structured as a preliminary set of goals, intended for discussion.
