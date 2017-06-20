@@ -1,4 +1,4 @@
-** For commenting and editing, please go instead to the [Google Doc version of this Design Doc](https://docs.google.com/document/d/1s7YToU4MyRjN0ud_RWq8zsU04MOvmN7IbftKT-1XFuo/edit?usp=sharing) **
+**For commenting and editing, please go instead to the [Google Doc version of this Design Doc](https://docs.google.com/document/d/1s7YToU4MyRjN0ud_RWq8zsU04MOvmN7IbftKT-1XFuo/edit?usp=sharing)**
 
 ## Saving and loading nimble objects and related redesigns to support that goal
 
