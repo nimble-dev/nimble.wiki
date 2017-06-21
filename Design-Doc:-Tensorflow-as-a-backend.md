@@ -4,6 +4,14 @@ This task list remains in the wiki.
 
 # Tasks
 
+- [ ] Benchmark possible optimization strategies.
+
+  - [ ] Measure overhead of Tensorflow on small computations.
+
+  - [ ] Measure how well Tensorflow parallelizes over independent parts of a graph.
+
+  - [ ] Compare performance of Tensorflow vs Eigen for various-sized linear algebra.
+
 - [ ] Compile and link against the Tensorflow library.
 
   - [x] [PR](https://github.com/tensorflow/tensorflow/pull/10469) Add dual API support to Tensorflow (see [`v1.1.0-nimble branch](https://github.com/nimble-dev/tensorflow/tree/v1.1.0-nimble)).
