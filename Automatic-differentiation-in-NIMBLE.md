@@ -2,7 +2,7 @@ We have a rough first version of generating C++ to use CppAD to obtain automatic
 
 Here is how to try it:
 
-Install NIMBLE from the fixed_nickAD branch.
+Install NIMBLE from the R_derivs branch.
 
 You need to install CppAD on your own.  It's not in our repo yet.  To do so:
 
@@ -16,7 +16,7 @@ You do not need to do the "make install" step, although I guess you could.
 
 After these steps, copy the `cppad/` directory from the unpacked directory into `packages/nimble/inst/include/`.  The `cppad/` directory must contain the file `cppad.hpp`.  
 
-Before using any AD features in NIMBLE, be sure to set `nimbleOptions(enableDerivs = TRUE)`.
+Before using any AD features in NIMBLE, be sure to set `nimbleOptions(experimentalEnableDerivs = TRUE)`.
 
 Then try this example:
 
@@ -46,8 +46,26 @@ Then try this example:
     ## Second argument in above call to `testMethod_deriv` specifies which orders of derivs we are interested in.
     ## Currently available are 0th order (function value), 1st order (gradient), and 2nd order (Hessian).
 ```
+## Discussion of current implementation 
 
-## Discussion of eventual usage(s)
+On the `R_derivs` branch, derivatives of uncompiled nimbleFunctions can be obtained as follows:
+
+Suppose we have a function `foo`, which takes a single double scalar argument `x`.  We can obtain the derivatives of `foo` using the syntax
+```r
+derivOutput <- nimDerivs(foo(5.1), order = c(0, 1, 2), wrt = 'x')
+```
+This will take the derivatives of `foo` with respect to `x`, evaluated at `x = 5.1`.  The object returned by a call to `nimDerivs()` is a `nimbleList` with the following elements:
+
+* `value` (a vector):  The function evaluated at the given argument values.
+* `gradient` (a matrix, should be renamed Jacobian):  This is the M by N Jacobian matrix of first derivatives, where M is the length of the value returned by `foo()`, and N is the sum of the lengths of the input arguments.  Currently, the columns are ordered according to the order given by the `wrt` argument to `nimDerivs()`.  Thus, if `wrt = c('x', 'y')`, the first N_x columns of `gradient` will be derivatives w.r.t. elements of `x`, and the last N_y columns will be derivatives w.r.t elements of `y`.  Here, N_x and N_y are the lengths of the `x` and `y` arguments, respectively. 
+ * `hessian` (an array):  This is the N by N by M array of second derivatives, where again M is the length of the value returned by `foo()`, and N is the sum of the lengths of the input arguments.  To clarify, `derivOutput$hessian[ , ,1]` will be the Hessian matrix of second derivatives for the first dimension of the return value of `foo()`.  If `foo()` returns a vector, `derivOutput$hessian[ , ,2]` will be the Hessian matrix of second derivatives for the second dimension of the return value of `foo()`, and so on.
+
+### The `wrt` argument:
+The `wrt` argument to `nimDerivs` determines the ordering of the first and second derivatives that are returned.  In the future, it may be nice to have some method of labeling the columns of  `gradient` (and the rows and columns for each dimension of `hessian`) so that users will know which parameter a given gradient value is taken with respect to.  
+
+The `wrt` argument currently accepts indexed arguments (e.g. `wrt = c('x[1:2]', 'y[1]')` works), but does not yet accept duplicate arguments (e.g. `wrt = c('x[1]', 'x[2]')` will currently fail).
+
+## Previous discussion of eventual usage(s)
 
 ### How do we want derivatives to be called from R or nimbleFunctions?
 
