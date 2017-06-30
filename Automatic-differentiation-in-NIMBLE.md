@@ -65,6 +65,8 @@ The `wrt` argument to `nimDerivs` determines the ordering of the first and secon
 
 The `wrt` argument currently accepts indexed arguments (e.g. `wrt = c('x[1:2]', 'y[1]')` works), but does not yet accept duplicate arguments (e.g. `wrt = c('x[1]', 'x[2]')` will currently fail).
 
+If `wrt` is not manually specified, derivatives will be taken w.r.t. all arguments.
+
 ## Previous discussion of eventual usage(s)
 
 ### How do we want derivatives to be called from R or nimbleFunctions?
