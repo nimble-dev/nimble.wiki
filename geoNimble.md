@@ -22,7 +22,7 @@ GP models shouldn't take much work - just some additional wrapping of functional
 
 ### Questions for Andrew Thomas / MRC BUGS Team
 - Density evaluation for (improper) `car.normal` distribution?
-- Exactly how winBUGS imposes the "sum to zero" constraint for car.normal() distribution?
+- Exactly how winBUGS imposes the "zero mean" constraint for car.normal() distribution?
 - What features from geoBUGS were the most widely used?
 - More detail about sampler assignments:
   - Truly just RWMH for continuous nodes, slice for discrete nodes?
@@ -46,7 +46,7 @@ GP models shouldn't take much work - just some additional wrapping of functional
 3. We also handle initial `NA` values differently from WinBUGS.  WinBUGS mandates that all 0-neighbor components begin with initial value `NA`, then fixes these components at 0.  We have different behaviour.  We allow 0-neighbor components to have initial value `NA`, but do not require it.  If they have initial value `NA`, they are handled as:
     - (in the conjugate case, of only `dnorm` dependents) the conditional posterior is independent of the initial value of the component, so a sample from the conjugate posterior over-writes the `NA` initial value on the first MCMC iteration.
     - (in the case of non-conjugate dependents) the RW sampling behaviour *requires* a valid initial value, from which to begin the RW.  Even though the conditional posterior is independent of the current value, we still need an initial value just as a starting position for the RW sampling (e.g., first proposed jump needs to be centered around *some non-NA value*.  If an `NA` is detected, it is over-written with 0 on the first MCMC iteration, and the RW sampling begins with its first proposal in the vicinity of 0, and proceeds from there.
-    - (in the case of no dependents) the `NA` value is initially over-written with a 0, which is necessary for the sum-to-zero constraint to be calculated (since this calculation now *includes* 0-neighbor islands).  This value of 0 will never be changed by the sampling of this component, but will end up being changed when the sum-to-zero constraint is imposed (on each MCMC iteration).
+    - (in the case of no dependents) the `NA` value is initially over-written with a 0, which is necessary for the zero-mean constraint to be calculated (since this calculation now *includes* 0-neighbor islands).  This value of 0 will never be changed by the sampling of this component, but will end up being changed when the zero-mean constraint is imposed (on each MCMC iteration).
 
 4. Regarding calculation of the "number of islands" for an adjacency structure, which is the number of constraints that must be imposed on the improper density, we follow WinBUGS.  Imagine a undirected graph, with vertices being the components of the CAR distribution, and connecting edges representing the neighboring relationships between components.  Count the total number of disjoint groupings of vertices.  We call this `c`, the number of constraints.  Clearly, any components with 0-neighbors constitute their own, small, island.  But likewise, a group of 2 components whose only neighbors are one another, constitute another island.  `c` is used in the conditional density calculation of the CAR node, as:
 
