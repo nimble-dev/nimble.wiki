@@ -69,7 +69,7 @@ If `wrt` is not manually specified, derivatives will be taken w.r.t. all argumen
 
 ### Derivs of `model$calculate(nodes)`
 
-Derivatives of `model$calculate(nodes)` and `calculate(model, nodes)` are currently functional in uncompiled nimbleFunctions.  An example of the syntax for this is: 
+Derivatives of `model$calculate(nodes)` and `calculate(model, nodes)` are currently functional in uncompiled nimbleFunctions on the R_derivs branch.  An example of the syntax for these derivatives is: 
 
 ```
 calcDerivs <- derivs(model$calculate(nodes), wrt = subsetOfNodes)
