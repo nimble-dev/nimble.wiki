@@ -63,9 +63,18 @@ This will take the derivatives of `foo` with respect to `x`, evaluated at `x = 5
 ### The `wrt` argument:
 The `wrt` argument to `nimDerivs` determines the ordering of the first and second derivatives that are returned.  In the future, it may be nice to have some method of labeling the columns of  `gradient` (and the rows and columns for each dimension of `hessian`) so that users will know which parameter a given gradient value is taken with respect to.  
 
-The `wrt` argument currently accepts indexed arguments (e.g. `wrt = c('x[1:2]', 'y[1]')` works), but does not yet accept duplicate arguments (e.g. `wrt = c('x[1]', 'x[2]')` will currently fail).
+The `wrt` argument currently accepts indexed arguments (e.g. `wrt = c('x[1:2]', 'y[1]')` works), but does not yet accept multiple arguments for the same node (e.g. `wrt = c('x[1]', 'x[2]')` will currently fail).
 
 If `wrt` is not manually specified, derivatives will be taken w.r.t. all arguments.
+
+### Derivs of `model$calculate(nodes)`
+
+Derivatives of `model$calculate(nodes)` and `calculate(model, nodes)` are currently functional in uncompiled nimbleFunctions.  An example of the syntax for this is: 
+
+```
+calcDerivs <- derivs(model$calculate(nodes), wrt = subsetOfNodes)
+```
+As hinted at above, it makes the most sense for the `wrt` argument of a call to `derivs(model$calculate(nodes))` to be some subset of the nodes that are being `calculate`-ed.  However, it is technically possible to take derivs w.r.t. any node that exists in the model.  
 
 ## Previous discussion of eventual usage(s)
 
