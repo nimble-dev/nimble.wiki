@@ -2,19 +2,23 @@
 
 User-facing features:
 * WAIC
-* CAR (proper and improper) models using one-by-one MCMC
+* CAR (proper) models using one-by-one MCMC
 * nimOptim
-* allow external calls
-* basic AD (for RCfunctions only?, experimental?)?
-* stochastic indexing
+* allow external calls (possibly)
+* stochastic indexing (off by default)
+* miscellaneous issues/bugs (PdV putting in NEWS)
 
 Developer stuff:
 * clean up testing system
-* clean README in package tarball
-* updated Eigen (or use of RcppEigen LinkingTo)
+* clean README in package tarball (CP)
+* updated Eigen (or use of RcppEigen LinkingTo) (Fritz looking into)
 
 # 0.6-7
 User-facing features:
 * improved initialization for RW_block using AFSS
 * cross-validation
 * cppp (calibrated posterior predictive p-values)
+* CAR improper models
+* basic AD (for RCfunctions only?, experimental?)?
+* stoch indexing turned on by default
+* update licensing (C++ code under GPL)
