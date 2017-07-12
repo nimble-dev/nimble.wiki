@@ -22,3 +22,9 @@ User-facing features:
 * basic AD (for RCfunctions only?, experimental?)?
 * stoch indexing turned on by default
 * update licensing (C++ code under GPL)
+* $run and $new
+* type declaration system
+
+# some possible fall goals to discuss at planning meeting
+* updates to testing system
+* user experience for programmers, error trapping
