@@ -27,6 +27,8 @@ User-facing features:
 
 # some possible fall goals to discuss at planning meeting
 * saving/reloading
+* efficiency of multivariate conjugate sampling (see previous discussions/Chris notes)
+* sparse matrices and pivoted Cholesky
 * speed of building/compiling models and algorithms / scalability
 * updates to testing system
 * user experience for programmers, error trapping
