@@ -26,5 +26,7 @@ User-facing features:
 * type declaration system
 
 # some possible fall goals to discuss at planning meeting
+* saving/reloading
+* speed of building/compiling models and algorithms / scalability
 * updates to testing system
 * user experience for programmers, error trapping
