@@ -5,3 +5,5 @@
 * detect conjugacy with dunif(0,1) prior and dbinom/dbern dependents; will need to deal with knowing 0 and 1 are constants.
 
 * detect conjugacy for dcat/ddirch pair where dcat is a multinomial sample of size 1
+
+* BUGS biops example wants to have ddirch(c(1,0,0,0)) and ddirch(c(1,1,0,0)). Our rdirch currently returns NaN if there are zeroes in the param vector.
