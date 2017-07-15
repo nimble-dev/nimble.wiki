@@ -52,3 +52,23 @@ schoolsCode <- nimbleCode({
 
 schoolsModel <- nimbleModel(schoolsCode, constants = list(K=8))
 ```
+
+* misplaced use of an index:
+```
+code <- nimbleCode({
+  for(i in 1:n) {
+     y[i] ~ dnorm(mu[i], 1)
+  } 
+  for(j in 1:n) {
+     mu[i] ~ dnorm(0,1)
+  }
+})
+```
+gives error like this:
+```
+running calculate on model (any error reports that follow may simply reflect missing values in model variables) ... Error in envRefInferField(x, what, getClass(class(x)), selfEnv) : 
+  ‘i’ is not a valid field or method name for reference class “code_modelClass_UID_3_UID_4”
+
+checking model sizes and dimensions...Error in envRefInferField(x, what, getClass(class(x)), selfEnv) : 
+  ‘i’ is not a valid field or method name for reference class “code_modelClass_UID_3_UID_4”
+```
