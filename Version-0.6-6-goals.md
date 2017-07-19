@@ -16,6 +16,7 @@ Developer stuff:
 # 0.6-7
 User-facing features:
 * improved initialization for RW_block using AFSS
+   * turn on reflective sampler by default for positive-valued params?
 * cross-validation
 * cppp (calibrated posterior predictive p-values)
 * CAR improper models
