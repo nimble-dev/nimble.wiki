@@ -89,3 +89,5 @@ A new parameter option for round() in the DSL:
 
 #### more math functions
 - in particular, besselK from Rmath would be useful for spatial Matern covariance
+
+#### perhaps have a notion of 'generated quantities' like Stan - these are end nodes in the graph that can be sampled post hoc rather than as part of an MCMC or other algorithm; might be nice to automate this for user-friendliness
