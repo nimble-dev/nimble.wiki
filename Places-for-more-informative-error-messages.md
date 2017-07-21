@@ -72,3 +72,13 @@ running calculate on model (any error reports that follow may simply reflect mis
 checking model sizes and dimensions...Error in envRefInferField(x, what, getClass(class(x)), selfEnv) : 
   ‘i’ is not a valid field or method name for reference class “code_modelClass_UID_3_UID_4”
 ```
+
+* use of a user-defined distribution that doesn't start with 'd' gives this:
+
+```
+> m = nimbleModel(code1)
+defining model...
+Registering the following user-provided distributions: myexp .
+Error in FUN(X[[i]], ...) : 
+  checkDistributionFunctions: expecting 'n' as the first argument for the simulation function for myexp.
+```
