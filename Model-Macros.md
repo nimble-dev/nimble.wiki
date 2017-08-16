@@ -1,6 +1,8 @@
-## Here is a first draft of the idea of having BUGS modules
+## Here is a first draft of the idea of having model macros (formerly discussed as "BUGS modules")
 
-This idea is drafted on branch `BUGSmodules`.
+This idea was originally drafted on branch `BUGSmodules` and will be pull-requested on `BUGSmodules2`.
+
+#### What follows is now out of date (as of 8/16/17).  See instead `test-macros.R` and the roxygen entry for `make_model_macros`.
 
 A working demo is [here](https://perrydv.github.io/onTheSide/BUGSmodules.html)
 
