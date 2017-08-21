@@ -15,11 +15,12 @@ Developer stuff:
 
 # 0.6-7
 User-facing features:
+* macros
 * improved initialization for RW_block using AFSS
    * turn on reflective sampler by default for positive-valued params?
 * cross-validation
 * cppp (calibrated posterior predictive p-values)
-* CAR improper models
+* CAR proper models
 * basic AD (for RCfunctions only?, experimental?)?
 * stoch indexing turned on by default
 * update licensing (C++ code under GPL)
