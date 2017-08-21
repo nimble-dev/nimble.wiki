@@ -26,6 +26,7 @@ User-facing features:
 * update licensing (C++ code under GPL)
 * $run and $new
 * type declaration system
+* parallel chains
 
 # some possible fall goals to discuss at planning meeting
 * saving/reloading
