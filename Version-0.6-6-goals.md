@@ -27,6 +27,7 @@ User-facing features:
 * $run and $new
 * type declaration system
 * parallel chains
+* initial Dirichlet process models
 
 # some possible fall goals to discuss at planning meeting
 * saving/reloading
