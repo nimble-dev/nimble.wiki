@@ -13,6 +13,7 @@ User-facing features:
 * type declaration system
 * parallel chains
 * initial Dirichlet process models
+* fix to WAIC for mv nodes
 
 # 0.6-6
 
