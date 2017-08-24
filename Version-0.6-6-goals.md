@@ -1,18 +1,3 @@
-# 0.6-6
-
-User-facing features:
-* WAIC
-* CAR (proper) models using one-by-one MCMC
-* nimOptim
-* allow external calls (possibly)
-* stochastic indexing (off by default)
-* miscellaneous issues/bugs (PdV putting in NEWS)
-
-Developer stuff:
-* clean up testing system
-* clean README in package tarball (CP)
-* updated Eigen (or use of RcppEigen LinkingTo) (Fritz looking into)
-
 # 0.6-7
 User-facing features:
 * macros
@@ -29,7 +14,22 @@ User-facing features:
 * parallel chains
 * initial Dirichlet process models
 
-# some possible fall goals to discuss at planning meeting
+# 0.6-6
+
+User-facing features:
+* WAIC
+* CAR (proper) models using one-by-one MCMC
+* nimOptim
+* allow external calls (possibly)
+* stochastic indexing (off by default)
+* miscellaneous issues/bugs (PdV putting in NEWS)
+
+Developer stuff:
+* clean up testing system
+* clean README in package tarball (CP)
+* updated Eigen (or use of RcppEigen LinkingTo) (Fritz looking into)
+
+# some possible fall goals to discuss at August 2017 planning meeting
 * saving/reloading
 * efficiency of multivariate conjugate sampling (see previous discussions/Chris notes)
 * sparse matrices and pivoted Cholesky
