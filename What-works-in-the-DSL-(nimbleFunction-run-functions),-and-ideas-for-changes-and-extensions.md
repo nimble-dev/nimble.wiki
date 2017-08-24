@@ -49,7 +49,7 @@ See below for a list of ideas of what we'd like to have work in the future.
 
 * is.na() [I thought this was supported but CP says not], is.finite(), others?
 
-* model[[nodes[1:2]]] and model[[nodes[i]]]
+* `model[[nodes[1:2]]]` and `model[[nodes[i]]]`
 
 #### Options for round() / nimRound()
 A new parameter option for round() in the DSL:
