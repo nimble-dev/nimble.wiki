@@ -6,17 +6,19 @@ This task list remains in the wiki.
 
 - [ ] Benchmark possible optimization strategies.
 
-  - [ ] Measure overhead of Tensorflow on small computations.
+  - [x] Measure overhead of Tensorflow on small computations.
+
+  - [x] Compare performance of Tensorflow vs Eigen for various-sized linear algebra.
 
   - [ ] Measure how well Tensorflow parallelizes over independent parts of a graph.
 
-  - [ ] Compare performance of Tensorflow vs Eigen for various-sized linear algebra.
+    - [ ] Compile multiple expressions into a single graph.
 
-- [ ] Compile and link against the Tensorflow library.
+- [x] Compile and link against the Tensorflow library.
 
   - [x] [PR](https://github.com/tensorflow/tensorflow/pull/10469) Add dual API support to Tensorflow (see [`v1.1.0-nimble branch](https://github.com/nimble-dev/tensorflow/tree/v1.1.0-nimble)).
 
-  - [ ] [PR](https://github.com/nimble-dev/nimble/pull/430) Support compiling against `tensorflow/c/c_api.h` and linking against `_pywrap_tensorflow_internal.so` in Nimble.
+  - [x] [PR](https://github.com/nimble-dev/nimble/pull/430) Support compiling against `tensorflow/c/c_api.h` and linking against `_pywrap_tensorflow_internal.so` in Nimble.
 
     - [x] Add base64 decoding library to Nimble.
 
@@ -32,11 +34,11 @@ This task list remains in the wiki.
 
   - [x] [PR](https://github.com/nimble-dev/nimble/pull/425) Factor eigenization logic out of `sizeProcessing`.
 
-  - [ ] [branch](https://github.com/nimble-dev/nimble/tree/tensorflow-generate-sketch) Add an alternate Tensorflow compiler stage gated by `nimbleOptions(useTensorflow = TRUE)`.
+  - [x] [branch](https://github.com/nimble-dev/nimble/tree/tensorflow-generate-sketch) Add an alternate Tensorflow compiler stage gated by `nimbleOptions(useTensorflow = TRUE)`.
 
   - [ ] Decide what generated code should look like.
 
-    - [ ] [notebook](https://fritzo.github.io/nimble-notes/tf-prototype.html) For `RCfunction`s.
+    - [x] [notebook](https://fritzo.github.io/nimble-notes/tf-prototype.html) For `RCfunction`s.
 
     - [ ] [notebook](https://fritzo.github.io/nimble-notes/tf-models.html) For `nimbleModel`s.
 
