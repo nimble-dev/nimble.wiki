@@ -82,3 +82,27 @@ Registering the following user-provided distributions: myexp .
 Error in FUN(X[[i]], ...) : 
   checkDistributionFunctions: expecting 'n' as the first argument for the simulation function for myexp.
 ```
+
+* incorrect/unknown node names used:
+
+```
+code = nimbleCode({
+    for(i in 1:5)
+        y[i] ~ dnorm(0,1)
+})
+
+m = nimbleModel(code, inits=list(y=1:5))
+cm = compileNimble(m)
+fg = nimbleFunction(
+    setup = function(model, node){},
+    run = function(i = double(0)) {
+        returnType(double(0))
+        out = model[['y']][i]  # should be 'y[1:5]' so compilation fails
+        model[['y']][i] <<- 7
+        return(out)
+    })
+
+f= fg(m, 'y')
+
+cf=compileNimble(f, project = m)
+```
