@@ -50,7 +50,8 @@ See below for a list of ideas of what we'd like to have work in the future.
 * is.na() [I thought this was supported but CP says not], is.finite(), others?
 
 * `model[[nodes[1:2]]]` and `model[[nodes[i]]]`
-More generally use of model[[nodes]] and values(model,nodes) is still a likely point of confusion for DSL programmers. We should revisit what we want on this topic, including values(model,nodes)[i] <<- foo, inconsistency of scalars and vectors on LHS and RHS, model$values(nodes), etc.
+
+More generally use of `model[[nodes]]` and `values(model,nodes)` is still a likely point of confusion for DSL programmers. We should revisit what we want on this topic, including `values(model,nodes)[i] <<- foo`, inconsistency of scalars and vectors on LHS and RHS, `model$values(nodes)`, etc.
 
 #### Options for round() / nimRound()
 A new parameter option for round() in the DSL:
