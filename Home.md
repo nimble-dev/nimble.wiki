@@ -16,6 +16,7 @@
 * We've just started putting bits of content into a [[NIMBLE Developer Guide|NIMBLE Developer Guide]].
 * [[Random tips and tricks | Random tips and tricks]]
 * [[Various feature ideas/requests | Various feature ideas/requests]]
+* [[Automatic differentiation in NIMBLE | Automatic differentiation in NIMBLE]]
 * [[Using Tensorflow as a back end | Using Tensorflow as a back end]]
 
 ## Design Documents
