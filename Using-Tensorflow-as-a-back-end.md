@@ -23,7 +23,8 @@ $ pip install --ignore-installed tensorflow-gpu
 ```
 To run on GPUs, you'll also need to install various CUDA libraries on your system. See the [Installing Tensorflow docs](https://www.tensorflow.org/install/) for details.
 
-Linux has first-class support; OS X and Windows may have more difficulty.
+For best performance, you may want to compile Tensorflow from source.
+This arduous process is [well documemnted](https://www.tensorflow.org/install/install_sources); we recommend performing it only if you're waiting on a very slow computation.
 
 ## Using Tensorflow for Nimble Functions
 
@@ -39,3 +40,19 @@ It is generally safer to set this global variable temporarily using `withNimbleO
 tf_fun <- withNimbleOptions(list(experimentalUseTensorflow = TRUE),
                             compileNimble(fun))
 ```
+
+## Limitations
+
+- Only very simple functions can be compiled using tensorflow.
+- Tensorflow graphs are currently created for each statement (line of code).
+- Tensorflow is slower on small arrays due copy overhead.
+- Tensorflow is only faster on very large arrays (like 1000 x 1000).
+- To see benefit from CPUs, you'll probably need to compile tensorflow on your machine.
+- To get GPU support you'll need to install a version of tensorflow with gpu support.
+- Tensorflow does not support GPUs on OS X (but does parallelize over cores).
+- Nimble can currently only use tensorflow on Linux:
+  - OSX support is waiting on an upstream fix;
+  - Windows support has not been tested and certainly will need fixes.
+- Despite testing, some functions may give incorrect results.
+  For known failures, search [`tests/mathTestLists.R`](https://github.com/nimble-dev/nimble/blob/devel/packages/nimble/inst/tests/mathTestLists.R) for 'tensorflow'.
+- The current implementation supports only double precision floating point arithmetic.
