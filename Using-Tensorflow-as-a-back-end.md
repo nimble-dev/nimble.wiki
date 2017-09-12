@@ -56,3 +56,58 @@ tf_fun <- withNimbleOptions(list(experimentalUseTensorflow = TRUE),
 - Despite testing, some functions may give incorrect results.
   For known failures, search [`tests/mathTestLists.R`](https://github.com/nimble-dev/nimble/blob/devel/packages/nimble/inst/tests/mathTestLists.R) for 'tensorflow'.
 - The current implementation supports only double precision floating point arithmetic.
+
+## Benchmarking
+
+To run benchmarks, use the `make benchmark` command
+```sh
+$ cd nimble/packages
+$ make benchmarks
+mkdir -p profile
+NIMBLE_BENCHMARK_DIR=/home/fritz/nimble-dev/nimble/packages/profile \
+  TF_CPP_MIN_LOG_LEVEL=3 \
+  R --quiet --slave --vanilla --file=benchmark.R
+Benchmarking Nimble code: 
+--------------------------------------------
+Benchmarking Matrix Arithmetic
+   M    N DSL ops/sec C++ ops/sec TF ops/sec
+   1    1     1.1e+06     7.2e+07    1.2e+03
+  10   10     5.3e+05       6e+06    1.2e+03
+ 100  100     8.5e+03     6.5e+04    9.4e+02
+1000 1000          16     3.4e+02         74
+--------------------------------------------
+-------------------------------------------------
+Benchmarking Matrix Multiplication
+   K    M    N DSL ops/sec C++ ops/sec TF ops/sec
+   1    1    1     4.2e+06     1.6e+07      3e+03
+  10   10   10       8e+05     1.3e+06      3e+03
+ 100  100  100     1.5e+03     3.8e+03    1.9e+03
+1000 1000 1000         2.3         5.9         22
+-------------------------------------------------
+-----------------------------------------
+Benchmarking Special Functions
+     N DSL ops/sec C++ ops/sec TF ops/sec
+     1       1e+06       7e+06      2e+03
+    10       3e+05       5e+05      2e+03
+   100       4e+04       5e+04      2e+03
+  1000       4e+03       5e+03      2e+03
+ 10000       4e+02       4e+02      2e+03
+100000       3e+01       3e+01      5e+02
+-----------------------------------------
+```
+
+To compare cpu and gpu versions, I recommend simply installing different versions of the tensorflow library
+```
+$ workon r-tensorflow
+$ pip install -I tensorflow   # CPU version
+$ make benchmark
+$ pip install -I tensorflow-gpu
+$ make benchmark
+```
+This is fairly quick.
+
+To manually pin computations to CPU, you can try to using the `tf$device` context manager:
+```r
+nimbleOptions(experimentalUseTensorflow = TRUE)
+tf_fun <- with(tf$device('/cpu:0'), compileNimble(fun))
+```
