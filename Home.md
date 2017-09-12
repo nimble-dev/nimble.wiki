@@ -1,9 +1,5 @@
-Welcome to the nimble wiki!
+## Topics
 
-This wiki serves as a place to read and discuss ideas for future
-features in NIMBLE.
-
-Topics:
 * [[Goals for version 0.6-6 and future releases|Version 0.6-6 goals]]
 * [[Core feature ideas|Core feature ideas]]
 * [[Statistical algorithm ideas|Statistical algorithm ideas]]
@@ -14,13 +10,27 @@ Topics:
 * [[Examples/case studies | Examples/case studies]]
 * [[Cleanup work | Cleanup work]]
 * [[Minor improvements | Minor improvements in UI or efficiency]]
- 
 
-Developer manuals and tutorials
+## Developer manuals and tutorials
 
 * We've just started putting bits of content into a [[NIMBLE Developer Guide|NIMBLE Developer Guide]].
+* [[Random tips and tricks | Random tips and tricks]]
+* [[Various feature ideas/requests | Various feature ideas/requests]]
 
-[[Random tips and tricks | Random tips and tricks]]
+## Design Documents
 
-[[Various feature ideas/requests | Various feature ideas/requests]]
+Our design documents are spread across Google Docs (G) and Wikis (W).
 
+- G [Saving, loading, and related redesigns](https://docs.google.com/document/d/1s7YToU4MyRjN0ud_RWq8zsU04MOvmN7IbftKT-1XFuo/edit#)
+
+- G [Speeding up tests](https://docs.google.com/document/d/14aO8SL1HpKTWMN4HB-L8vAQc7aBmEUWbmJwEhGkXRDc/edit?usp=sharing)
+
+- G [Tensorflow as a backend](https://docs.google.com/document/d/1zQTH-X6-ODRcSpbxmiwFJYXXsBUdWo8B-fxLy4z0CEU/edit)
+
+  - W [Task list](https://github.com/nimble-dev/nimble/wiki/Design-Doc:-Tensorflow-as-a-backend)
+
+- W [Support optim() and optimize()](https://github.com/nimble-dev/nimble/wiki/Design-Doc:-support-optim()-and-optimize())
+
+- W [Dynamic Indexing BUGS processing](https://github.com/nimble-dev/nimble/wiki/dynamic-indexing-BUGS-processing)
+
+  - W [Planning dynamic indexing implementation](https://github.com/nimble-dev/nimble/wiki/Planning-dynamic-indexing-implementation)
