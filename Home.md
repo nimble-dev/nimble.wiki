@@ -33,4 +33,4 @@ Our design documents are spread across Google Docs (G) and Wikis (W).
 - W [Support optim() and optimize()](https://github.com/nimble-dev/nimble/wiki/Design-Doc:-support-optim()-and-optimize())
 - W [Dynamic Indexing BUGS processing](https://github.com/nimble-dev/nimble/wiki/dynamic-indexing-BUGS-processing)
   - W [Planning dynamic indexing implementation](https://github.com/nimble-dev/nimble/wiki/Planning-dynamic-indexing-implementation)
-- W [Enhanced testing functionality](https://github.com/nimble-dev/nimble/wiki/enhanced-testing)
+
