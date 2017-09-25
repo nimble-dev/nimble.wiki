@@ -78,3 +78,8 @@ Below is an example of the steps that could be taken to calculate the CPPP for t
                      discrepancyFunctionArgs = list(dataNames = 'x'),
                      mcmcControl = list(nMCMCIters = 20000))
 ```
+
+### DT Comments
+
+- Does using the R file name `CPPP.R` seem cleaner, than the current `algo_cppp.R`?
+- I think the parallelized version of `runCPPP()` could be implemented perhaps simpler, by having the user supply the MCMC *configuration* object as an argument (rather than an MCMC-generating-function), which might be more straightforward for usage.
