@@ -30,3 +30,22 @@ This HMM example is intended to show that sensible methods of leaving out data i
 
 It seems like the trick will be making the algorithm flexible enough to work for a variety of models, while making the input easy enough for a user to want to try it. 
 
+## DT Suggestion for what data to leave out
+
+Sorry I'm so behind on getting to these, Nick.  I just read over this, and had a quick idea bout what might be most flexible for the user, and also allowing the model to be set up in any manner.  This idea can probably be refined a lot, but here's the basic idea:
+
+Suppose the model and data can be anything.  As an input to the CV algorithm, a user provides two things:
+
+- An integer `k`, specifying the number for the *k-fold* CV, and also this will determine the integer arguments that will be supplied *(1, 2, 3, ..., k)* to the next thing, a function.
+- A function `f(i)`, which when supplied with an integer argument `i`, returns the data node names that should be left out in the *ith* iteration of the CV algorithm.
+
+For example, in your HMM example given above, these would be:
+- `k` = number of HMMs.
+- A function, that given argument `i`, returns `"y[i, 1:100]"`, so for example when the argument `i = 5`, the function would actually return `"y[5, 1:100]"`.  This is assuming the data in each nested HMM has length 100.
+
+This seems totally flexible, and the user can (hopefully, easily) write such a function that allows for *any* combination of the data / components of model variables to be "left out" on the different iterations of the CV.
+
+Thoughts, or improvements?  -DT
+
+
+
