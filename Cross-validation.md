@@ -47,5 +47,7 @@ This seems totally flexible, and the user can (hopefully, easily) write such a f
 
 Thoughts, or improvements?  -DT
 
+## PV comments
 
+A variant on DT's idea would be to provide a list of vectors of node names.  Each element in the list would represent the nodes to be left out in one fold.  For regular schemes such as described above where, say, each row of a matrix represents a grouped set of data, we could provide a utility function to create the list of vectors of node names from a matrix.  In other words, implement finer-grained control and provide users with utility functions to create the fine-grained input from high-level input when that is simple to do.
 
