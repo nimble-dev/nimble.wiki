@@ -87,3 +87,7 @@ Below is an example of the steps that could be taken to calculate the CPPP for t
 ### CJP comments
 
 - It seems to me that clean handling of parallelized MCMC should be considered in conjunction with a discussion of how we want to proceed in terms of parallelizing MCMC chains generally. I think this is waiting on questions of redesign/save/reload. That said, could we simply allow the user to provide either an MCMC configuration object or an MCMC algo object and the parallelized case would only work if the configuration is provided, I think.
+
+### PV comments
+
+- I agree with CJP about the parallelization questions.  What do you think of renaming `discrepancyFunctionArgs` to something like `control`?
