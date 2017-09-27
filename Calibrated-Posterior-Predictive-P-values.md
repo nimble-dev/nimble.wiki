@@ -83,3 +83,7 @@ Below is an example of the steps that could be taken to calculate the CPPP for t
 
 - Does using the R file name `CPPP.R` seem cleaner, than the current `algo_cppp.R`?
 - I think the parallelized version of `runCPPP()` could be implemented perhaps simpler, by having the user supply the MCMC *configuration* object as an argument (rather than an MCMC-generating-function), which might be more straightforward for usage.
+
+### CJP comments
+
+- It seems to me that clean handling of parallelized MCMC should be considered in conjunction with a discussion of how we want to proceed in terms of parallelizing MCMC chains generally. I think this is waiting on questions of redesign/save/reload. That said, could we simply allow the user to provide either an MCMC configuration object or an MCMC algo object and the parallelized case would only work if the configuration is provided, I think.
