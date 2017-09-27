@@ -2,7 +2,7 @@ This page describes how cross-validation could work in NIMBLE, and poses an open
 
 # Cross-validation Overview
 
-Cross-validation methods generally work by splitting a model's data into two parts: a training portion and a test portion.  The model is fit (in our case, likely via MCMC) to only the training data, and data values for the missing test data are simulated (in our case, from their posterior predictive distribution).  These simulated values are then compared to the actual observed, left-out values via some loss function.  The average of the loss function can be computed over all posterior draws, producing an estimate of model fit.  
+Cross-validation methods generally work by splitting a model's data into two parts: a training portion and a test portion.  The model is fit (in our case, likely via MCMC) to only the training data, and data values for the missing test data are simulated (in our case, from their posterior predictive distribution).  These simulated values are then compared to the actual observed, left-out values via some loss function.  The average of the loss function can be computed over all posterior draws, producing an estimate of out-of-sample prediction error.  
 
 A commonly used type of cross-validation is _k_-fold cross-validation, in which the data set is partitioned into _k_ roughly equal parts.  Each of the _k_ parts is held out as training data, in the manner described above, and a model fit estimate is obtained from that part.  The _k_ model fit estimates are then averaged to provide a overall measure of fit.  _k_-fold validation has the advantage of producing an estimate of fit that takes into account all data points.
 
