@@ -106,3 +106,26 @@ f= fg(m, 'y')
 
 cf=compileNimble(f, project = m)
 ```
+
+* Forgetting to compile model:
+```
+nf = nimbleFunction(
+    setup = function(model, node) {},
+    run = function() {
+        returnType(double(0))
+        return(model[[node]])
+    })
+
+c1 = nimbleCode({
+    x ~ dnorm(0,1)
+})
+
+m1 = nimbleModel(c1)
+
+rnf = nf(m1, 'x')
+cnf = compileNimble(rnf)
+
+# compiling... this may take a minute. Use 'showCompilerOutput = TRUE'
+to see C++ compiler details.
+# Error in Cmodel$.basePtr : $ operator not defined for this S4 class
+```
