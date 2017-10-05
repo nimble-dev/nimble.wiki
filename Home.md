@@ -10,6 +10,7 @@
 * [[Examples/case studies | Examples/case studies]]
 * [[Cleanup work | Cleanup work]]
 * [[Minor improvements | Minor improvements in UI or efficiency]]
+* [[Bayesian nonparametrics | Bayesian nonparametrics]]
 
 ## Developer manuals and tutorials
 
