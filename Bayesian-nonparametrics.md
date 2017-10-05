@@ -3,3 +3,16 @@ Todo items for DP-related work:
 * [ ] finish nonconjugate dCRP sampler 
   -  [ ] need MCMC configuration to recognize this case and assign sampler (Chris)
   -  [ ] finalize sampler (Claudia)
+  -  [ ] allow zero intermediate nodes
+  -  [ ] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
+* [ ] initial conjugate dCRP sampler (do or move immediately to fully marginalized?)
+  -  [ ] determine marginal distribution and use in conjugate sampler (Chris)
+  -  [ ] immediately sample new component parameters when create new component (Claudia)
+* [ ] better conjugate dCRP sampler that integrates out the component parameters (Claudia / Chris)
+* [ ] stickbreaking approach
+  -  [ ] determine syntax for stickbreaking and write stickbreaking function (Claudia)
+  -  [ ] detect conjugacy in this setting (Chris)
+* [ ] Generalized Dirichlet
+  -  [ ] write GenDirichlet distributions (Claudia)
+  -  [ ] add GenDirichlet conjugacy (Chris)
+* [ ] standardized output from various approaches
