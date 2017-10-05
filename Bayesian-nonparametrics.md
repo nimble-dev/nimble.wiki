@@ -17,4 +17,4 @@ Todo items for DP-related work:
 * [ ] Generalized Dirichlet
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris)
-* [ ] standardized output for G when using dCRP
+* [ ] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms)
