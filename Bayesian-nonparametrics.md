@@ -5,6 +5,8 @@ Todo items for DP-related work:
   -  [ ] finalize sampler (Claudia)
   -  [ ] allow zero intermediate nodes
   -  [ ] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
+  -  [ ] allow upper bound on number of components
+  -  [ ] only compute curLogProb for unique thetas
 * [ ] initial conjugate dCRP sampler (do or move immediately to fully marginalized?)
   -  [ ] determine marginal distribution and use in conjugate sampler (Chris)
   -  [ ] immediately sample new component parameters when create new component (Claudia)
