@@ -8,7 +8,8 @@ Todo items for DP-related work:
   -  [ ] allow upper bound on number of components
   -  [ ] only compute curLogProb for unique thetas
 * [ ] initial conjugate dCRP sampler (do or move immediately to fully marginalized?)
-  -  [ ] determine marginal distribution and use in conjugate sampler (Chris)
+  -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
+  -  [ ] use conjugacy determination to develop conjugate sampler run code (Claudia)
   -  [ ] immediately sample new component parameters when create new component (Claudia)
 * [ ] better conjugate dCRP sampler that integrates out the component parameters (Claudia / Chris)
 * [ ] stickbreaking approach
