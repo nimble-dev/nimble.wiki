@@ -14,7 +14,7 @@ Todo items for DP-related work:
 * [ ] better conjugate dCRP sampler that integrates out the component parameters (Claudia / Chris)
 * [ ] stickbreaking approach
   -  [ ] determine syntax for stickbreaking and write stickbreaking function (Claudia)
-  -  [ ] detect conjugacy in this setting (Chris)
+  -  [x] detect conjugacy in this setting (Chris)
 * [ ] Generalized Dirichlet
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris)
