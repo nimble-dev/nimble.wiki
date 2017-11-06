@@ -23,7 +23,7 @@
 * [[Automatic differentiation in NIMBLE | Automatic differentiation in NIMBLE]]
 * [[Using Tensorflow as a back end | Using Tensorflow as a back end]]
 
-## Design Documents
+## Design documents
 
 Our design documents are spread across Google Docs (G) and Wikis (W).
 
@@ -32,6 +32,8 @@ Our design documents are spread across Google Docs (G) and Wikis (W).
 - G [Tensorflow as a backend](https://docs.google.com/document/d/1zQTH-X6-ODRcSpbxmiwFJYXXsBUdWo8B-fxLy4z0CEU/edit)
   - W [Task list](https://github.com/nimble-dev/nimble/wiki/Design-Doc:-Tensorflow-as-a-backend)
 - W [Support optim() and optimize()](https://github.com/nimble-dev/nimble/wiki/Design-Doc:-support-optim()-and-optimize())
+
+## Old and out-of-date documents
+
 - W [Dynamic Indexing BUGS processing](https://github.com/nimble-dev/nimble/wiki/dynamic-indexing-BUGS-processing)
   - W [Planning dynamic indexing implementation](https://github.com/nimble-dev/nimble/wiki/Planning-dynamic-indexing-implementation)
-
