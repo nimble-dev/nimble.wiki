@@ -1,6 +1,6 @@
 ## Topics
 
-* [[Goals for version 0.6-6 and future releases|Version 0.6-6 goals]]
+* [[Goals for future releases|Version 0.6-6 goals]]
 * [[Core feature ideas|Core feature ideas]]
 * [[Statistical algorithm ideas|Statistical algorithm ideas]]
 * [[Features for nimbleFunction programming and compilation (DSL) | What works in the DSL (nimbleFunction run functions), and ideas for changes and extensions]]
