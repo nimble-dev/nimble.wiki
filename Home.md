@@ -35,5 +35,5 @@ Our design documents are spread across Google Docs (G) and Wikis (W).
 
 ## Old and out-of-date documents
 
-- W [Dynamic Indexing BUGS processing](https://github.com/nimble-dev/nimble/wiki/dynamic-indexing-BUGS-processing)
+- W [Dynamic Indexing BUGS processing design document](https://github.com/nimble-dev/nimble/wiki/dynamic-indexing-BUGS-processing)
   - W [Planning dynamic indexing implementation](https://github.com/nimble-dev/nimble/wiki/Planning-dynamic-indexing-implementation)
