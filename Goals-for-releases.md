@@ -1,11 +1,10 @@
-# December 2017 release
+# January 2018 release
 * initial AD
+* initial derivative-based samplers
 * initial Dirichlet process models
-* cppp (calibrated posterior predictive p-values)
+* cppp (calibrated posterior predictive p-values)?
 * turn on reflective sampler by default for positive-valued params?
-* $run and $new
-* type declaration system
-* parallel chains
+* parallel chains?
 
 # 0.6-7
 
