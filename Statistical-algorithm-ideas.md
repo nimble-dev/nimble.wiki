@@ -30,6 +30,7 @@ This page is a placeholder.  We have a lot of ideas to fill in here.  Please tel
 * Think about how to enable in NIMBLE
 * This allows reweighting in model-based analyses of sample survey data (e.g., Finucane et al. (2015) Journal of the American Statistical Association 110: 889-901)
 * This allows combination of partial posteriors from subsets of data (Li et al. (2017) Biometrika 104:665)
+* This allows analyses such as recent thread of work from Chris Holmes when not treating the likelihood as the truth (e.g., Biometrika either March or Sept. 2017)
 
 ### Sequential Monte Carlo (aka Particle Filtering)
 
