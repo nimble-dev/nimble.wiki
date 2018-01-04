@@ -26,10 +26,14 @@ This page is a placeholder.  We have a lot of ideas to fill in here.  Please tel
   -  two-stage imp sampling with mixture proposals - Li et al JASA 2014(4) 108:1350
 * [[Bridge sampling and extensions|http://amstat.tandfonline.com/doi/abs/10.1198/106186008X320258]]
 
+### Methods that raise the likelihood to a power
+* Think about how to enable in NIMBLE
+* This allows reweighting in model-based analyses of sample survey data (e.g., Finucane et al. (2015) Journal of the American Statistical Association 110: 889-901)
+* This allows combination of partial posteriors from subsets of data (Li et al. (2017) Biometrika 104:665)
+
 ### Sequential Monte Carlo (aka Particle Filtering)
 
-* Coming soon: Boostrap Particle Filter, Auxiliary Particle Filter, Ensemble Kalman Filter, Liu & West Filter.
-* Others to investigate:
+* Other methods to investigate:
   - Gilks & Berzuini 2001: JRSSB 63:127: use MCMC to get SMC proposals
   - SMC^2 - Chopin et al. 2013 JRSSB 75:397 - SMC on hyperparameters with embedded PF on latent states to get marginal likelihood
   - Alexandre Chorin's implicit sampler
