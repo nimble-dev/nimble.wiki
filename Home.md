@@ -17,6 +17,7 @@
 * We've just started putting bits of content into a [[NIMBLE Developer Guide|NIMBLE Developer Guide]].
 * [[Random tips and tricks | Random tips and tricks]]
 * [[Various feature ideas/requests | Various feature ideas/requests]]
+* [MCMC Vignettes](danielturek.github.io/public/nimble_vignettes.html)
 
 ## Experimental features
 
