@@ -2,7 +2,7 @@ Todo items for DP-related work:
 
 * [ ] finish nonconjugate dCRP sampler 
   -  [x] need MCMC configuration to recognize this case and assign sampler (Chris)
-  -  [ ] finalize sampler (Claudia)
+  -  [x] finalize sampler (Claudia)
   -  [ ] allow zero intermediate nodes
   -  [ ] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
   -  [ ] allow upper bound on number of components
@@ -13,14 +13,19 @@ Todo items for DP-related work:
   -  [ ] immediately sample new component parameters when create new component (Claudia)
 * [ ] better conjugate dCRP sampler that integrates out the component parameters (Claudia / Chris)
 * [ ] stickbreaking approach
-  -  [ ] determine syntax for stickbreaking and write stickbreaking function (Claudia)
+  -  [x] determine syntax for stickbreaking and write stickbreaking function (Claudia)
+     -  [ ] determine possible NaN situations
   -  [x] detect conjugacy in this setting (Chris)
 * [ ] Generalized Dirichlet
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris)
+* [ ] CRP distribution
+  -  [ ] determine possible NaN situations
+  -  [ ] write help
 * [ ] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms)
 * [ ] write help for BNP sampler with some examples.
-* [ ] write a quasi conjugate sampler for the "conc" parameter when a gamma distribution is assumed.
-
+* [ ] write a quasi conjugate sampler for the "conc" parameter when a gamma distribution is assumed
+  -  [x] write the sampler
+  -  [ ] write help with some examples
 
 
