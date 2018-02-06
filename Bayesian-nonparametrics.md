@@ -20,8 +20,8 @@ Todo items for DP-related work:
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris)
 * [ ] CRP distribution
-  -  [ ] determine possible NaN situations
-  -  [ ] write help
+  -  [x] determine possible NaN situations
+  -  [x] write help
 * [ ] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms)
 * [ ] write help for BNP sampler with some examples.
 * [ ] write a quasi conjugate sampler for the "conc" parameter when a gamma distribution is assumed
