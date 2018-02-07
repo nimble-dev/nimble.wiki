@@ -22,10 +22,9 @@ Todo items for DP-related work:
 * [ ] CRP distribution
   -  [x] determine possible NaN situations
   -  [x] write help
-* [ ] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms)
+* [x] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms). Not in total generality yet.
 * [ ] write help for BNP sampler with some examples.
 * [ ] write a quasi conjugate sampler for the "conc" parameter when a gamma distribution is assumed
   -  [x] write the sampler
   -  [ ] write help with some examples
-
 
