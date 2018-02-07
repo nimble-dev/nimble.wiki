@@ -7,6 +7,7 @@ Todo items for DP-related work:
   -  [ ] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
   -  [ ] allow upper bound on number of components
   -  [ ] only compute curLogProb for unique thetas
+  -  [ ] identify conjugacy for variance in a model with non-deterministic nodes
 * [ ] initial conjugate dCRP sampler (do or move immediately to fully marginalized?)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
   -  [ ] use conjugacy determination to develop conjugate sampler run code (Claudia)
@@ -27,4 +28,4 @@ Todo items for DP-related work:
 * [ ] write a quasi conjugate sampler for the "conc" parameter when a gamma distribution is assumed
   -  [x] write the sampler
   -  [ ] write help with some examples
-
+  -  [ ] automatically assign this sampler
