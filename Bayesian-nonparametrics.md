@@ -17,6 +17,7 @@ Todo items for DP-related work:
   -  [x] determine syntax for stickbreaking and write stickbreaking function (Claudia)
      -  [x] determine possible NaN situations
   -  [x] detect conjugacy in this setting (Chris)
+  -  [ ] clean up conjugacy for this setting (Chris / Daniel)
 * [ ] Generalized Dirichlet
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris)
