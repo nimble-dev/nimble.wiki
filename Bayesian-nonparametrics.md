@@ -3,7 +3,7 @@ Todo items for DP-related work:
 * [ ] finish nonconjugate dCRP sampler 
   -  [x] need MCMC configuration to recognize this case and assign sampler (Chris)
   -  [x] finalize sampler (Claudia)
-  -  [ ] allow zero intermediate nodes
+  -  [ ] allow zero intermediate nodes (Claudia / Chris)
   -  [ ] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
   -  [ ] allow upper bound on number of components
   -  [ ] only compute curLogProb for unique thetas
@@ -22,12 +22,12 @@ Todo items for DP-related work:
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris)
 * [ ] CRP distribution
-  -  [x] determine possible NaN situations
-  -  [x] write help
-* [x] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms). Not in total generality yet.
+  -  [x] determine possible NaN situations (Claudia)
+  -  [x] write help (Claudia)
+* [x] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms). Not in total generality yet. (Claudia / Nick / Chris)
   -  [ ] figure out how a user will call this (do they compile with the MCMC but then call it manually after MCMC is run?) (Chris / Claudia / Abel / other nimble-devs)
 * [ ] write help for BNP sampler with some examples.
 * [ ] write a quasi conjugate sampler for the "conc" parameter when a gamma distribution is assumed
-  -  [x] write the sampler
-  -  [ ] write help with some examples
-  -  [ ] automatically assign this sampler
+  -  [x] write the sampler (Claudia) 
+  -  [ ] write help with some examples (Claudia)
+  -  [ ] automatically assign this sampler (Claudia / Chris)
