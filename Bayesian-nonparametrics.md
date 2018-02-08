@@ -24,6 +24,7 @@ Todo items for DP-related work:
   -  [x] determine possible NaN situations
   -  [x] write help
 * [x] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms). Not in total generality yet.
+  -  [ ] figure out how a user will call this (do they compile with the MCMC but then call it manually after MCMC is run?) (Chris / Claudia / Abel / other nimble-devs)
 * [ ] write help for BNP sampler with some examples.
 * [ ] write a quasi conjugate sampler for the "conc" parameter when a gamma distribution is assumed
   -  [x] write the sampler
