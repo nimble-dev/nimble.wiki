@@ -1,3 +1,5 @@
+[Overview document](https://github.com/nimble-dev/nimble/notes/bnp_ModelsAndSamplers.pdf) describing various BNP models and samplers.
+
 Todo items for DP-related work:
 
 * [ ] finish nonconjugate dCRP sampler 
