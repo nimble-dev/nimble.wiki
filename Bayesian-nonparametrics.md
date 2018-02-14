@@ -5,7 +5,7 @@ Todo items for DP-related work:
 * [ ] finish nonconjugate dCRP sampler 
   -  [x] need MCMC configuration to recognize this case and assign sampler (Chris)
   -  [x] finalize sampler (Claudia)
-  -  [ ] allow zero intermediate nodes (Claudia / Chris)
+  -  [x] allow zero intermediate nodes (Claudia / Chris)
   -  [ ] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
   -  [ ] allow upper bound on number of components
   -  [ ] only compute curLogProb for unique thetas
