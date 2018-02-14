@@ -1,7 +1,7 @@
 [Overview document](https://github.com/nimble-dev/nimble/blob/BNP/notes/bnp_ModelsAndSamplers.pdf) describing various BNP models and samplers.
 
 
-[Overview document tex](https://github.com/nimble-dev/nimble/blob/BNP/notes/ModelsAndSamplers.tex) .tex file 
+[Overview document tex](https://github.com/nimble-dev/nimble/blob/BNP/notes/ModelsAndSamplers.tex) .tex file for document describing various BNP models and samplers.
 
 
 Todo items for DP-related work:
