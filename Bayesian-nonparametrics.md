@@ -10,7 +10,7 @@ Todo items for DP-related work:
   -  [x] need MCMC configuration to recognize this case and assign sampler (Chris)
   -  [x] finalize sampler (Claudia)
   -  [x] allow zero intermediate nodes (Claudia / Chris)
-  -  [ ] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
+  -  [x] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
   -  [ ] allow upper bound on number of components
   -  [ ] only compute curLogProb for unique thetas
   -  [ ] identify conjugacy for variance in a model with non-deterministic nodes
@@ -27,7 +27,7 @@ Todo items for DP-related work:
 * [ ] Generalized Dirichlet
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris)
-* [ ] CRP distribution
+* [x] CRP distribution
   -  [x] determine possible NaN situations (Claudia)
   -  [x] write help (Claudia)
 * [x] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms). Not in total generality yet. (Claudia / Nick / Chris)
@@ -36,4 +36,8 @@ Todo items for DP-related work:
 * [ ] write a quasi conjugate sampler for the "conc" parameter when a gamma distribution is assumed
   -  [x] write the sampler (Claudia) 
   -  [ ] write help with some examples (Claudia)
-  -  [ ] automatically assign this sampler (Claudia / Chris)
+  -  [x] automatically assign this sampler (Claudia / Chris)
+* [ ] fully marginalized dCRP sampler for conjugate models
+  -  [ ] write sampler
+  -  [ ] write help
+  -  [ ] add sampling only every 'thin' iterations
