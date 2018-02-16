@@ -16,9 +16,9 @@ Todo items for DP-related work:
   -  [ ] identify conjugacy for variance in a model with non-deterministic nodes
 * [ ] initial conjugate dCRP sampler (do or move immediately to fully marginalized?)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
+  -  [ ] determine conjugacy for normal-inversegamma prior in normal model
   -  [ ] use conjugacy determination to develop conjugate sampler run code (Claudia)
   -  [ ] immediately sample new component parameters when create new component (Claudia)
-* [ ] better conjugate dCRP sampler that integrates out the component parameters (Claudia / Chris)
 * [ ] stickbreaking approach
   -  [x] determine syntax for stickbreaking and write stickbreaking function (Claudia)
      -  [x] determine possible NaN situations
@@ -41,3 +41,4 @@ Todo items for DP-related work:
   -  [ ] write sampler
   -  [ ] write help
   -  [ ] add sampling only every 'thin' iterations
+  -  [ ] determine conjugacy for normal-inversegamma prior in normal model
