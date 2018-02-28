@@ -14,16 +14,18 @@ Todo items for DP-related work:
   -  [ ] allow upper bound on number of components
   -  [ ] only compute curLogProb for unique thetas
   -  [ ] identify conjugacy for variance in a model with non-deterministic nodes
-* [ ] initial conjugate dCRP sampler (do or move immediately to fully marginalized?)
+  -  [ ] move code from dCRP sampler setup code to MCMC configuration (Chris)
+* [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
-  -  [ ] determine conjugacy for normal-inversegamma prior in normal model
-  -  [ ] use conjugacy determination to develop conjugate sampler run code (Claudia)
+  -  [ ] determine conjugacy for normal-inverse gamma prior in normal model (wait for now)
+  -  [ ] use conjugacy determination to develop conjugate sampler run code for a few examples (Claudia)
   -  [ ] immediately sample new component parameters when create new component (Claudia)
+  -  [ ] add full set of 10 or so cases (Claudia); look at how to represent the information for each distribution (Chris); (wait for now)
 * [ ] stickbreaking approach
   -  [x] determine syntax for stickbreaking and write stickbreaking function (Claudia)
      -  [x] determine possible NaN situations
   -  [x] detect conjugacy in this setting (Chris)
-  -  [ ] clean up conjugacy for this setting (Chris / Daniel)
+  -  [ ] clean up conjugacy for this setting (Chris)
 * [ ] Generalized Dirichlet
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris)
@@ -40,5 +42,5 @@ Todo items for DP-related work:
 * [ ] fully marginalized dCRP sampler for conjugate models
   -  [ ] write sampler
   -  [ ] write help
-  -  [ ] add sampling only every 'thin' iterations
-  -  [ ] determine conjugacy for normal-inversegamma prior in normal model
+  -  [ ] add sampling for tilde variables only every 'thin' iterations if monitoring for them requested
+  -  [ ] determine conjugacy for normal-inverse gamma prior in normal model
