@@ -15,6 +15,7 @@ Todo items for DP-related work:
   -  [ ] only compute curLogProb for unique thetas
   -  [ ] identify conjugacy for variance in a model with non-deterministic nodes
   -  [ ] move code from dCRP sampler setup code to MCMC configuration (Chris)
+  -  [ ] discuss inefficiency of sampling all tilde variables even though most have no observations
 * [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
   -  [ ] determine conjugacy for normal-inverse gamma prior in normal model (wait for now)
