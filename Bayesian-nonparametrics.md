@@ -24,6 +24,8 @@ Todo items for DP-related work:
      - [x] Poisson sampling with unknown gamma rate: dCRP_conjugate_dgamma_dpois
      - [x] Bernoulli sampling with unknown Beta probability: dCRP_conjugate_dbeta_dbern
      - [x] Multinomial sampling with unknown Dirichlet probability: dCRP_conjugate_ddirch_dmulti
+     - [x] exponential sampling with unknown gamma rate, known shape: dCRP_conjugate_dgamma_dexp     
+     - [x] gamma sampling with unknown gamma rate, both shapes known: dCRP_conjugate_dgamma_dgamma     
   -  [ ] immediately sample new component parameters when create new component (Claudia)
   -  [ ] add full set of 10 or so cases (Claudia); look at how to represent the information for each distribution (Chris); (wait for now)
 * [ ] stickbreaking approach
