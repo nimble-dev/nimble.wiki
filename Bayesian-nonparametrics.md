@@ -19,7 +19,9 @@ Todo items for DP-related work:
 * [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
   -  [ ] determine conjugacy for normal-inverse gamma prior in normal model (wait for now)
-  -  [ ] use conjugacy determination to develop conjugate sampler run code for a few examples (Claudia)
+  -  [ ] use conjugacy determination to develop conjugate sampler run code for a few examples (Claudia). List of examples:
+     - [ ] normal sampling with unknown normal mean and known variance: dCRP_conjugate_dnorm_dnorm
+     - [ ] poisson sampling with unknown gamma rate: dCRP_conjugate_dpois_dgamma
   -  [ ] immediately sample new component parameters when create new component (Claudia)
   -  [ ] add full set of 10 or so cases (Claudia); look at how to represent the information for each distribution (Chris); (wait for now)
 * [ ] stickbreaking approach
