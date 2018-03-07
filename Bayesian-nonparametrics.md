@@ -13,8 +13,8 @@ Todo items for DP-related work:
   -  [x] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
   -  [ ] allow upper bound on number of components
   -  [ ] only compute curLogProb for unique thetas
-  -  [ ] identify conjugacy for variance in a model with non-deterministic nodes
-  -  [ ] move code from dCRP sampler setup code to MCMC configuration (Chris)
+  -  [ ] identify conjugacy for variance in a model with non-deterministic nodes (Claudia, could you check if this is working now?)
+  -  [x] move code from dCRP sampler setup code to MCMC configuration (Chris)
   -  [ ] discuss inefficiency of sampling all tilde variables even though most have no observations
 * [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
@@ -27,12 +27,12 @@ Todo items for DP-related work:
      - [x] exponential sampling with unknown gamma rate, known shape: dCRP_conjugate_dgamma_dexp     
      - [x] gamma sampling with unknown gamma rate, both shapes known: dCRP_conjugate_dgamma_dgamma     
   -  [ ] immediately sample new component parameters when create new component (Claudia)
-  -  [ ] add full set of 10 or so cases (Claudia); look at how to represent the information for each distribution (Chris); (wait for now)
+  -  [ ] try to reuse setup code and run code so we don't duplicate code (Chris)
 * [ ] stickbreaking approach
   -  [x] determine syntax for stickbreaking and write stickbreaking function (Claudia)
      -  [x] determine possible NaN situations
   -  [x] detect conjugacy in this setting (Chris)
-  -  [ ] clean up conjugacy for this setting (Chris)
+  -  [x] clean up conjugacy for this setting (Chris)
 * [ ] Generalized Dirichlet
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris)
@@ -40,7 +40,7 @@ Todo items for DP-related work:
   -  [x] determine possible NaN situations (Claudia)
   -  [x] write help (Claudia)
 * [x] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms). Not in total generality yet. (Claudia / Nick / Chris)
-  -  [ ] figure out how a user will call this (do they compile with the MCMC but then call it manually after MCMC is run?) (Chris / Claudia / Abel / other nimble-devs)
+  -  [ ] figure out how a user will call this (current rough plan is to have an R function that user calls with that R function using a stand-alone nimbleFunction that sets number of columns in a matrix (not a modelValues)) (Chris / Claudia / Abel / other nimble-devs)
 * [ ] write help for BNP sampler with some examples.
 * [ ] write a quasi conjugate sampler for the "conc" parameter when a gamma distribution is assumed
   -  [x] write the sampler (Claudia) 
