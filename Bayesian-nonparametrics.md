@@ -28,7 +28,7 @@ Todo items for DP-related work:
      - [x] gamma sampling with unknown gamma rate, both shapes known: dCRP_conjugate_dgamma_dgamma     
   -  [ ] immediately sample new component parameters when create new component (Claudia)
   -  [ ] try to reuse setup code and run code so we don't duplicate code (Chris)
-  -  [ ] ask Perry if using model[[something]][i]  or model$values(something) makes a difference in efficiency
+  -  [ ] ask Perry if using model[[ something ]][i]  or model$values(something) makes a difference in efficiency
 * [ ] stickbreaking approach
   -  [x] determine syntax for stickbreaking and write stickbreaking function (Claudia)
      -  [x] determine possible NaN situations
