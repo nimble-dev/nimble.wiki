@@ -12,10 +12,11 @@ Todo items for DP-related work:
   -  [x] allow zero intermediate nodes (Claudia / Chris)
   -  [x] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
   -  [ ] allow upper bound on number of components
+  -  [ ] discuss inefficiency of sampling all tilde variables even though most have no observations
   -  [ ] only compute curLogProb for unique thetas
+  -  [ ] add new (more efficient?) sampler for CRP that iterates over unique labels instead of n labels.
   -  [ ] identify conjugacy for variance in a model with non-deterministic nodes (Claudia, could you check if this is working now?)
   -  [x] move code from dCRP sampler setup code to MCMC configuration (Chris)
-  -  [ ] discuss inefficiency of sampling all tilde variables even though most have no observations
 * [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
   -  [ ] determine conjugacy for normal-inverse gamma prior in normal model (wait for now)
