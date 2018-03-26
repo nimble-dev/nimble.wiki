@@ -15,6 +15,7 @@ Todo items for DP-related work:
   -  [ ] discuss inefficiency of sampling all tilde variables even though most have no observations
   -  [ ] only compute curLogProb for unique thetas
   -  [ ] add new (more efficient?) sampler for CRP that iterates over unique labels instead of n labels.
+  -  [ ] discuss 'links' version of CRP - see Johnson and Sinclair - Environmetrics. 2017;28:e2440 "Modeling joint abundance of multiple species using Dirichlet process mixtures"
   -  [ ] identify conjugacy for variance in a model with non-deterministic nodes (Claudia, could you check if this is working now?)
   -  [x] move code from dCRP sampler setup code to MCMC configuration (Chris)
 * [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
