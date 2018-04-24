@@ -37,6 +37,8 @@ Todo items for DP-related work:
      -  [x] determine possible NaN situations
   -  [x] detect conjugacy in this setting (Chris)
   -  [x] clean up conjugacy for this setting (Chris)
+  -  [ ] compare speed and mixing of Nimble BNP to one or two other popular BNP.
+packages
 * [ ] Generalized Dirichlet
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris)
