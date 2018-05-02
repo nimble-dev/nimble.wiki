@@ -39,4 +39,5 @@ parentIDs <- md$maps$edgesFrom[ md$maps$edgesTo == md$nodeName2GraphIDs(node) ]
 parentNodes <- md$maps$graphID_2_nodeName[ parentIDs ]
 ```
 
+- [NIMBLE MCMC Vignettes](https://danielturek.github.io/public/nimble_vignettes.html)
 
