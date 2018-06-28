@@ -32,14 +32,14 @@ Todo items for DP-related work:
   -  [x] detect conjugacy in this setting (Chris)
   -  [x] clean up conjugacy for this setting (Chris)
 * [ ] (HIGH) compare speed and mixing of Nimble BNP to one or two other popular BNP (e.g., DPpackage)
-packages
+packages; do this after we change CRP sampler to not iterate through all observations (Claudia)
 * [ ] (HIGH) blog post on BNP functionality - Chris/Abel decided the Avanda GLMM example would be good (Chris/Claudia)
 * [ ] (HIGH) testing
-  -  [ ] compare results from stick-breaking and CRP on same model (or ideally a couple models) (Claudia, is this already basically done in the testing
+  -  [ ] compare results from stick-breaking and CRP on same model (or ideally a couple models) (Claudia, is this already basically done in the testing (Claudia)
   -  [ ] we might also think of good test cases where we know the right answer (perhaps models Abel has fit previously using his own code)
 * [ ] Generalized Dirichlet (Claudia is Pitman-Yor an example of this? Abel and I discussed that Pitman-Yor would be a good extension to add soon)
   -  [ ] write GenDirichlet distributions (Claudia)
-  -  [ ] add GenDirichlet conjugacy (Chris)
+  -  [ ] add GenDirichlet conjugacy (Chris, but he needs reminder of the details of the model)
 * [x] CRP distribution
   -  [x] determine possible NaN situations (Claudia)
   -  [x] write help (Claudia)
