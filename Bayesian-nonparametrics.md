@@ -60,3 +60,5 @@ packages
   -  [ ] HDP
   -  [ ] (possibly) NRMs with slice sampler (Italian school); Abel is checking with researchers about whether they have C/C++ code we might use or at least learn from
   -  [ ] ... Chris is not sure where DDP and other structures fit in this list ...
+* [ ] work on rich examples in NIMBLE, perhaps by Masters students (Abel suggested the spatial cluster model and there is the Kevin Quinn case we could also revisit)
+* [ ] revisit our overall framework for basic DP models only after we get user feedback
