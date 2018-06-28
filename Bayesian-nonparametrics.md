@@ -21,13 +21,7 @@ Todo items for DP-related work:
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
   -  [ ] determine conjugacy for normal-inverse gamma prior in normal model (Claudia, with Chris possibly writing the bivariate distribution as a nimble distribution)
   -  [ ] any other bivariate priors that are commonly used that we should determine conjugacy for?
-  -  [ ] use conjugacy determination to develop conjugate sampler run code for a few examples (Claudia). List of examples:
-     - [x] normal sampling with unknown normal mean and known variance: dCRP_conjugate_dnorm_dnorm
-     - [x] Poisson sampling with unknown gamma rate: dCRP_conjugate_dgamma_dpois
-     - [x] Bernoulli sampling with unknown Beta probability: dCRP_conjugate_dbeta_dbern
-     - [x] Multinomial sampling with unknown Dirichlet probability: dCRP_conjugate_ddirch_dmulti
-     - [x] exponential sampling with unknown gamma rate, known shape: dCRP_conjugate_dgamma_dexp     
-     - [x] gamma sampling with unknown gamma rate, both shapes known: dCRP_conjugate_dgamma_dgamma     
+  -  [x] use conjugacy determination to develop conjugate sampler run code - all common univariate cases are now handled (Claudia). List of examples:
   -  [x] immediately sample new component parameters when create new component (Claudia)
   -  [x] try to reuse setup code and run code so we don't duplicate code (Chris)
   -  [ ] ask Perry if using model[ something ][i]  or model$values(something) makes a difference in efficiency
