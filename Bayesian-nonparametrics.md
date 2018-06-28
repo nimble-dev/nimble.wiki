@@ -33,6 +33,7 @@ Todo items for DP-related work:
   -  [x] clean up conjugacy for this setting (Chris)
 * [ ] (HIGH) compare speed and mixing of Nimble BNP to one or two other popular BNP (e.g., DPpackage)
 packages
+* [ ] (HIGH) blog post on BNP functionality - Chris/Abel decided the Avanda GLMM example would be good (Chris/Claudia)
 * [ ] (HIGH) testing
   -  [ ] compare results from stick-breaking and CRP on same model (or ideally a couple models) (Claudia, is this already basically done in the testing
   -  [ ] we might also think of good test cases where we know the right answer (perhaps models Abel has fit previously using his own code)
