@@ -11,16 +11,16 @@ Todo items for DP-related work:
   -  [x] finalize sampler (Claudia)
   -  [x] allow zero intermediate nodes (Claudia / Chris)
   -  [x] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
-  -  [ ] allow upper bound on number of components
-  -  [ ] discuss inefficiency of sampling all tilde variables even though most have no observations
-  -  [ ] only compute curLogProb for unique thetas
-  -  [ ] add new (more efficient?) sampler for CRP that iterates over unique labels instead of n labels.
+  -  [x] allow upper bound on number of components
+  -  [x] discuss inefficiency of sampling all tilde variables even though most have no observations
+  -  [ ] only compute curLogProb for unique thetas (Claudia, I think this is the same as next bullet, right?)
+  -  [ ] (HIGH) add new (more efficient?) sampler for CRP that iterates over unique labels instead of n labels.
   -  [ ] discuss 'links' version of CRP - see Johnson and Sinclair - Environmetrics. 2017;28:e2440 "Modeling joint abundance of multiple species using Dirichlet process mixtures"
-  -  [ ] identify conjugacy for variance in a model with non-deterministic nodes (Claudia, could you check if this is working now?)
-  -  [x] move code from dCRP sampler setup code to MCMC configuration (Chris)
+  -  [ ] (HIGH) identify conjugacy for variance in a model with non-deterministic nodes (Claudia, could you check if this is working now and if so, just remove this bullet? I forget exactly what this refers to)
 * [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
-  -  [ ] determine conjugacy for normal-inverse gamma prior in normal model (wait for now)
+  -  [ ] determine conjugacy for normal-inverse gamma prior in normal model (Claudia, with Chris possibly writing the bivariate distribution as a nimble distribution)
+  -  [ ] any other bivariate priors that are commonly used that we should determine conjugacy for?
   -  [ ] use conjugacy determination to develop conjugate sampler run code for a few examples (Claudia). List of examples:
      - [x] normal sampling with unknown normal mean and known variance: dCRP_conjugate_dnorm_dnorm
      - [x] Poisson sampling with unknown gamma rate: dCRP_conjugate_dgamma_dpois
@@ -31,29 +31,37 @@ Todo items for DP-related work:
   -  [x] immediately sample new component parameters when create new component (Claudia)
   -  [x] try to reuse setup code and run code so we don't duplicate code (Chris)
   -  [ ] ask Perry if using model[ something ][i]  or model$values(something) makes a difference in efficiency
-  -  [ ] add non-identity-link conjugacy - will likely need variations on 'offset' and 'coeff' from our conjugate sampler setup to allow us to handle things like `y~dnorm(c*thetatilde[xi[i]] + x[i]*beta, 1)` and correctly account for 'c' and `x[i]*beta`.
-* [ ] stickbreaking approach
+  -  [ ] (HIGH) add non-identity-link conjugacy - will likely need variations on 'offset' and 'coeff' from our conjugate sampler setup to allow us to handle things like `y~dnorm(c*thetatilde[xi[i]] + x[i]*beta, 1)` and correctly account for 'c' and `x[i]*beta` (Chris to help get this started)
+* [x] stickbreaking approach
   -  [x] determine syntax for stickbreaking and write stickbreaking function (Claudia)
      -  [x] determine possible NaN situations
   -  [x] detect conjugacy in this setting (Chris)
   -  [x] clean up conjugacy for this setting (Chris)
-  -  [ ] compare speed and mixing of Nimble BNP to one or two other popular BNP.
+* [ ] (HIGH) compare speed and mixing of Nimble BNP to one or two other popular BNP (e.g., DPpackage)
 packages
-* [ ] Generalized Dirichlet
+* [ ] (HIGH) testing
+  -  [ ] compare results from stick-breaking and CRP on same model (or ideally a couple models) (Claudia, is this already basically done in the testing
+  -  [ ] we might also think of good test cases where we know the right answer (perhaps models Abel has fit previously using his own code)
+* [ ] Generalized Dirichlet (Claudia is Pitman-Yor an example of this? Abel and I discussed that Pitman-Yor would be a good extension to add soon)
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris)
 * [x] CRP distribution
   -  [x] determine possible NaN situations (Claudia)
   -  [x] write help (Claudia)
-* [x] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms). Not in total generality yet. (Claudia / Nick / Chris)
-  -  [ ] figure out how a user will call this (current rough plan is to have an R function that user calls with that R function using a stand-alone nimbleFunction that sets number of columns in a matrix (not a modelValues)) (Chris / Claudia / Abel / other nimble-devs)
-* [ ] write help for BNP sampler with some examples.
-* [ ] write a quasi conjugate sampler for the "conc" parameter when a gamma distribution is assumed
+* [x] standardized output for G when using dCRP (input posterior modelValues and augment with columns for weights and atoms). (Claudia / Nick / Chris)
+  -  [x] figure out how a user will call this (current rough plan is to have an R function that user calls with that R function using a stand-alone nimbleFunction that sets number of columns in a matrix (not a modelValues)) (Chris / Claudia / Abel / other nimble-devs)
+  -  [x] handle multivariate clusters - e.g. mixtures of dmnorm components
+* [x] write help for BNP sampler with some examples.
+* [x] write a quasi conjugate sampler for the "conc" parameter when a gamma distribution is assumed
   -  [x] write the sampler (Claudia) 
-  -  [ ] write help with some examples (Claudia)
+  -  [x] write help with some examples (Claudia)
   -  [x] automatically assign this sampler (Claudia / Chris)
 * [ ] fully marginalized dCRP sampler for conjugate models
   -  [ ] write sampler
   -  [ ] write help
   -  [ ] add sampling for tilde variables only every 'thin' iterations if monitoring for them requested
   -  [ ] determine conjugacy for normal-inverse gamma prior in normal model
+* [ ] more complicated cases (partial list of possibly high priority - Claudia/Abel, please add to as you think about this)
+  -  [ ] HDP
+  -  [ ] (possibly) NRMs with slice sampler (Italian school); Abel is checking with researchers about whether they have C/C++ code we might use or at least learn from
+  -  [ ] ... Chris is not sure where DDP and other structures fit in this list ...
