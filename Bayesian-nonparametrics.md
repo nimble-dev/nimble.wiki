@@ -37,9 +37,11 @@ packages; do this after we change CRP sampler to not iterate through all observa
 * [ ] (HIGH) testing
   -  [ ] compare results from stick-breaking and CRP on same model (or ideally a couple models) (Claudia, is this already basically done in the testing (Claudia)
   -  [ ] we might also think of good test cases where we know the right answer (perhaps models Abel has fit previously using his own code)
-* [ ] Generalized Dirichlet (Claudia is Pitman-Yor an example of this? Abel and I discussed that Pitman-Yor would be a good extension to add soon)
+* [ ] Generalized Dirichlet
   -  [ ] write GenDirichlet distributions (Claudia)
   -  [ ] add GenDirichlet conjugacy (Chris, but he needs reminder of the details of the model)
+  -  [ ] add Pitman-Yor (i.e., Beta(1-alpha, beta+k*alpha)) with modified sampler (do I have terminology right that Pitman-Yor is within generalized Dirichlet?)
+  -  [ ] other NRMs that allow Poly urn scheme?
 * [x] CRP distribution
   -  [x] determine possible NaN situations (Claudia)
   -  [x] write help (Claudia)
