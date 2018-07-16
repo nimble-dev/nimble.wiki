@@ -16,7 +16,6 @@ Todo items for DP-related work:
   -  [ ] only compute curLogProb for unique thetas (Claudia, I think this is the same as next bullet, right?)
   -  [ ] (HIGH) add new (more efficient?) sampler for CRP that iterates over unique labels instead of n labels.
   -  [ ] discuss 'links' version of CRP - see Johnson and Sinclair - Environmetrics. 2017;28:e2440 "Modeling joint abundance of multiple species using Dirichlet process mixtures"
-  -  [ ] (HIGH) identify conjugacy for variance in a model with non-deterministic nodes (Claudia, could you check if this is working now and if so, just remove this bullet? I forget exactly what this refers to)
 * [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
   -  [ ] determine conjugacy for normal-inverse gamma prior in normal model (Claudia, with Chris possibly writing the bivariate distribution as a nimble distribution)
