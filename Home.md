@@ -18,6 +18,7 @@
 * [[Random tips and tricks | Random tips and tricks]]
 * [[Various feature ideas/requests | Various feature ideas/requests]]
 * [MCMC Vignettes](https://danielturek.github.io/public/nimble_vignettes.html)
+* [BYU Workshop Tutorials](https://github.com/paciorek/nimble-byu-2018)
 
 ## Experimental features
 
