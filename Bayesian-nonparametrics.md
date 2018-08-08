@@ -13,7 +13,6 @@ Todo items for DP-related work:
   -  [x] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
   -  [x] allow upper bound on number of components
   -  [x] discuss inefficiency of sampling all tilde variables even though most have no observations
-  -  [ ] only compute curLogProb for unique thetas (Claudia, I think this is the same as next bullet, right?)
   -  [ ] (HIGH) add new (more efficient?) sampler for CRP that iterates over unique labels instead of n labels.
   -  [ ] discuss 'links' version of CRP - see Johnson and Sinclair - Environmetrics. 2017;28:e2440 "Modeling joint abundance of multiple species using Dirichlet process mixtures"
 * [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
