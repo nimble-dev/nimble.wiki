@@ -4,6 +4,12 @@
 - Use `camelCase` for variable names
 - Avoid periods (`.`) in variable names at all costs
 - Assignments exclusively take place using the left arrow (`<-`), and never an equal sign
+- Code blocks being with a space preceding the open-curly-brace, that is:
+```
+if(...) {
+    ....
+}
+```
 
 #### Comments
 - Full line comments begin with double-hash (`##`)
@@ -12,4 +18,4 @@
 - Brief historical comments are ok, and should include initials and date
 
 #### Other
-- The MCMC Team favours imperial spellings
+- The MCMC Team favours the imperial spelling
