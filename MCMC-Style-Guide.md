@@ -22,4 +22,4 @@ if(...) {
 
 #### Other
 - The MCMC Team favours the imperial spelling
-- Defer remaining questions to [DT](dbt1@williams.edu)
+- Defer remaining questions to `dbt1@williams.edu`
