@@ -7,5 +7,9 @@
 
 #### Comments
 - Full line comments begin with double-hash (`##`)
+- Comments use same indentation as code
 - Avoid lengthy block comments, when possible
 - Brief historical comments are ok, and should include initials and date
+
+#### Other
+- The MCMC Team favours imperial spellings
