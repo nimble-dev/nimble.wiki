@@ -8,3 +8,4 @@
 #### Comments
 - Full line comments begin with double-hash (`##`)
 - Avoid lengthy block comments, when possible
+- Brief historical comments are ok, and should include initials and date
