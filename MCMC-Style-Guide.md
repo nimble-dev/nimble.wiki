@@ -1,8 +1,9 @@
 #### Code
 - Four spaces indentation
-- **All** code gets properly indented
+- **All code** gets properly indented
 - Use `camelCase` for variable names
 - Avoid periods (`.`) in variable names at all costs
+- Assignments exclusively take place using the left arrow (`<-`), and never an equal sign
 
 #### Comments
 - Full line comments begin with double-hash (`##`)
