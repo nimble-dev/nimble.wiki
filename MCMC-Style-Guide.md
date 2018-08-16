@@ -1,4 +1,4 @@
-The following stylistic guidelines apply to all files relating to the MCMC engine of the [NIMBLE software package](https://r-nimble.org/)
+The following stylistic guidelines apply to all files relating to the MCMC engine (those with matching `MCMC_*.R`) of the [NIMBLE software package](https://r-nimble.org/)
 
 #### Code
 - Four spaces indentation
