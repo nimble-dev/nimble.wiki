@@ -1,6 +1,6 @@
 #### Code
 - Four spaces indentation
-- **All code** gets properly indented
+- **All code** is properly indented
 - Assignments exclusively take place using the left arrow (`<-`), and never an equal sign
 - Generally use `camelCase` for variable names
 - Avoid periods (`.`) in variable names at all costs
