@@ -13,7 +13,8 @@ if(...) {
 
 #### Comments
 - Full line comments begin with double-hash (`##`)
-- Comments use same indentation as code
+- Comments at the end a code line may begin with either single- or double-hash
+- Comments follow same indentation as code
 - Avoid lengthy block comments, when possible
 - Brief historical comments are ok, and should include initials and date
 
