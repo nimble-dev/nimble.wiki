@@ -1,3 +1,5 @@
+The following stylistic guidelines apply to all files relating to the MCMC engine of the <a href="https://r-nimble.org/" target="_blank">NIMBLE software package</a>.
+
 #### Code
 - Four spaces indentation
 - **All code** is properly indented
@@ -20,3 +22,4 @@ if(...) {
 
 #### Other
 - The MCMC Team favours the imperial spelling
+- Defer remaining questions to `dbt1@williams.edu`
