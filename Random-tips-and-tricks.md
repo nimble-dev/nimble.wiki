@@ -16,6 +16,12 @@ library(devtools)
 install_github('nimble-dev/nimble', ref = 'devel', subdir = 'packages/nimble')
 library(nimble)
 ```
+- Get `samplesPlot()` and `chainsPlot()` functions:
+```
+library(devtools)
+install_github('danielturek/basicMCMCplots', subdir = 'basicMCMCplots')
+library(basicMCMCplots)
+```
 
 - When package build fails around release, possibly with error `library not found for -lgfortran`, in `src/Makevars.in`, comment out FLIBS to read: `#$(FLIBS)`
 
