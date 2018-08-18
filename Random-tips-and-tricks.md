@@ -16,7 +16,7 @@ library(devtools)
 install_github('nimble-dev/nimble', ref = 'devel', subdir = 'packages/nimble')
 library(nimble)
 ```
-- Get `samplesPlot()` and `chainsPlot()` functions:
+- Get `samplesPlot()` and `chainsPlot()` MCMC plotting functions:
 ```
 library(devtools)
 install_github('danielturek/basicMCMCplots', subdir = 'basicMCMCplots')
