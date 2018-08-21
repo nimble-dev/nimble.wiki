@@ -1,8 +1,6 @@
 [Overview document](https://github.com/nimble-dev/nimble/blob/BNP/notes/bnp_ModelsAndSamplers.pdf) describing various BNP models and samplers.
 
-
 [Overview document tex](https://github.com/nimble-dev/nimble/blob/BNP/notes/ModelsAndSamplers.tex) .tex file for document describing various BNP models and samplers.
-
 
 Todo items for DP-related work:
 
@@ -59,5 +57,9 @@ packages; do this after we change CRP sampler to not iterate through all observa
   -  [ ] generalized Dirichlet (Beta(a_k, b_k) or Beta(a, b)) with dCRP (no easy Polya urn)
   -  [ ] (possibly) NRMs with slice sampler (Italian school); Abel is checking with researchers about whether they have C/C++ code we might use or at least learn from
   -  [ ] dependent DP
-* [ ] work on rich examples in NIMBLE, perhaps by Masters students (Abel suggested the spatial cluster model and there is the Kevin Quinn case we could also revisit)
+* [ ] work on rich examples in NIMBLE, possibly for blog post or papers, perhaps by Masters students; some possibilities are:
+  -  [ ] basic analysis of Kevin Quinn model
+  -  [ ] comparison of biclustering with Kevin Quinn model
+  -  [ ] blog post or paper focused on simple use of DPM for random effects to reach out to poli sci or education (or possibly ecology, though we have connections there already)
+ (Abel suggested the spatial cluster model and there is the Kevin Quinn case we could also revisit)
 * [ ] revisit our overall framework for basic DP models only after we get user feedback
