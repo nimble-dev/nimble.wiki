@@ -12,6 +12,7 @@ Todo items for DP-related work:
   -  [x] allow upper bound on number of components
   -  [x] discuss inefficiency of sampling all tilde variables even though most have no observations
   -  [ ] (HIGH) add new sampler for CRP that iterates over unique labels instead of n labels. Claudia has draft; Chris to look over.
+  -  [ ] (HIGH) add test that has basic usage of a dmnorm mixture. (Claudia, I just added this August 2018)
   -  [ ] discuss 'links' version of CRP - see Johnson and Sinclair - Environmetrics. 2017;28:e2440 "Modeling joint abundance of multiple species using Dirichlet process mixtures"
 * [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
