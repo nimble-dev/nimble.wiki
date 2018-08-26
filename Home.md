@@ -1,6 +1,5 @@
 ## Topics
 
-* [[Statistical algorithm ideas|Statistical algorithm ideas]]
 * [[Features for nimbleFunction programming and compilation (DSL) | What works in the DSL (nimbleFunction run functions), and ideas for changes and extensions]]
 * [[Linear algebra, multivariate, spatial modeling enhancements | Linear algebra, multivariate, spatial modeling enhancements]]
 * [[Bayesian nonparametrics | Bayesian nonparametrics]]
