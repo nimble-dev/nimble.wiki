@@ -1,3 +1,5 @@
+This page is very out-of-date, but we would like to clean it up (Chris Paciorek - 2018-08-26).
+
 Here is a list of what works in the NIMBLE language, also known as NIMBLE's domain-specific language, also known as nimbleFunction run code:
 
 See below for a list of ideas of what we'd like to have work in the future.
@@ -53,22 +55,6 @@ See below for a list of ideas of what we'd like to have work in the future.
 
 More generally use of `model[[nodes]]` and `values(model,nodes)` is still a likely point of confusion for DSL programmers. We should revisit what we want on this topic, including `values(model,nodes)[i] <<- foo`, inconsistency of scalars and vectors on LHS and RHS, `model$values(nodes)`, etc.
 
-#### Options for round() / nimRound()
-A new parameter option for round() in the DSL:
-- "IEC standard 60559" (rounds n.5 to the nearest *even* integer, consistent with R),
-- "round 0.5 up", or
-- "round 0.5 down"
-
-#### provide standard constants in DSL
-- pi
-- others?
-
-#### more math functions
-- in particular, besselK from Rmath would be useful for spatial Matern covariance
-
-- think about Kronecker product covariance/precision matrices
-
-### More consistent type declaration and object creation system.  See [[separate page|Design-of-type-declarations-and-object-creation]] on this topic.
 
 
  
