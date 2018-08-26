@@ -18,7 +18,6 @@
 
 ## Experimental features
 
-* [[Automatic differentiation in NIMBLE | Automatic differentiation in NIMBLE]]
 * [[Using Tensorflow as a back end | Using Tensorflow as a back end]]
 
 
