@@ -7,7 +7,6 @@
 
 * We've just started putting bits of content into a [[NIMBLE Developer Guide|NIMBLE Developer Guide]].
 * [[Random tips and tricks | Random tips and tricks]]
-* [[Various feature ideas/requests | Various feature ideas/requests]]
 * [[MCMC Style Guide | MCMC Style Guide]]
 * [MCMC Vignettes](https://danielturek.github.io/public/nimble_vignettes.html)
 * [BYU Workshop Tutorials](https://github.com/paciorek/nimble-byu-2018)
