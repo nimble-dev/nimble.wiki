@@ -1,6 +1,6 @@
 ## Topics
 
-* [[Features for nimbleFunction programming and compilation (DSL) | What works in the DSL (nimbleFunction run functions), and ideas for changes and extensions]]
+* [[Tips for avoiding errors in nimbleFunction programming and compilation (DSL) | What works in the DSL (nimbleFunction run functions), and ideas for changes and extensions]]
 * [[Bayesian nonparametrics | Bayesian nonparametrics]]
 
 ## Developer manuals and tutorials
