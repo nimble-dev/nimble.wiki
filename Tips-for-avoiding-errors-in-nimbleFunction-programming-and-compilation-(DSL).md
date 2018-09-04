@@ -4,3 +4,8 @@ Writing nimbleFunction run code is similar to programming in R, but because nimb
 
 Here we document some of the syntax that does NOT work in nimbleFunction run code and work-arounds in each case. 
 
+|Syntax that doesn't work|Alternative syntax to accomplish this|
+|---|---|
+|Use of distribution parameterizations other than those in Section 11.2.4 of the manual   | Manually reparameterize to one of the parameterizations in Section 11.2.4 |  
+|Reverse indexing such as `2:1`   | Manually write a loop such as `for(i in 1:L) { index[i] <- L+1-i }`|  
+|   |   | 
