@@ -8,4 +8,7 @@ Here we document some of the syntax that does NOT work in nimbleFunction run cod
 |---|---|
 |Use of distribution parameterizations other than those in Section 11.2.4 of the manual   | Manually reparameterize to one of the parameterizations in Section 11.2.4 |  
 |Reverse indexing such as `2:1`   | Manually write a loop such as `for(i in 1:L) { index[i] <- L+1-i }`|  
-|   |   | 
+|`is.na()` and `is.nan()` are not vectorized   |Write a for loop|
+|`is.na()` does not work with logical or integer type NA values passed pasfrom R|use `as.numeric` in R to convert to numeric type|
+|`model[[nodes]]` and `model[[nodes[i]]]` do not work when 'nodes' indicates one or more nodes or variables|use `values(model, nodes)` or `values(model, nodes[i])`|
+ 
