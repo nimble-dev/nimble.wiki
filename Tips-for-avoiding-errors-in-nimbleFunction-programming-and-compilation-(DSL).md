@@ -10,5 +10,9 @@ Here we document some of the syntax that does NOT work in nimbleFunction run cod
 |Reverse indexing such as `2:1`   | Manually write a loop such as `for(i in 1:L) { index[i] <- L+1-i }`|  
 |`is.na()` and `is.nan()` are not vectorized   |Write a for loop|
 |`is.na()` does not work with logical or integer type NA values passed pasfrom R|use `as.numeric` in R to convert to numeric type|
-|`model[[nodes]]` and `model[[nodes[i]]]` do not work when 'nodes' indicates one or more nodes or variables|use `values(model, nodes)` or `values(model, nodes[i])`|
+|`model[[nodes]]` and `model[[nodes[i]]]` do not work when `nodes` indicates one or more nodes or variables|use `values(model, nodes)` or `values(model, nodes[i])`|
+|`node <- nodes[i]; model[[node]]` does not work|use `values(model, nodes)` or `values(model, nodes[i])`|
+|`node <- nodes[i]; values(model, node)` does not work|avoid working with temporary variables involving node names; instead establish the node variables in setup code|
+|`model$values(nodes)` does not work| Use `values(model, nodes)`|
+|`values(model, nodes)[i] <<- foo` does not work|Use a temporary variable, e.g., `tmp <- values(model, nodes); tmp[i] <- foo; values(model, nodes) <<- tmp`|
  
