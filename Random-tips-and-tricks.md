@@ -18,8 +18,6 @@ library(nimble)
 ```
 - Get `samplesPlot()` and `chainsPlot()` MCMC plotting functions:
 ```
-library(devtools)
-install_github('danielturek/basicMCMCplots', subdir = 'basicMCMCplots')
 library(basicMCMCplots)
 ```
 
