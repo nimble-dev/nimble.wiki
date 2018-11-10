@@ -23,6 +23,7 @@ Todo items for DP-related work:
   -  [x] try to reuse setup code and run code so we don't duplicate code (Chris)
   -  [ ] ask Perry if using model[ something ][i]  or model$values(something) makes a difference in efficiency
   -  [ ] (HIGH) add non-identity-link conjugacy - will likely need variations on 'offset' and 'coeff' from our conjugate sampler setup to allow us to handle things like `y~dnorm(c*thetatilde[xi[i]] + x[i]*beta, 1)` and correctly account for 'c' and `x[i]*beta` (Chris to help get this started)
+* [ ] avoid updating cluster parameters for unfilled clusters (except the 'next' cluster)
 * [x] stickbreaking approach
   -  [x] determine syntax for stickbreaking and write stickbreaking function (Claudia)
      -  [x] determine possible NaN situations
