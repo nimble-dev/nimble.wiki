@@ -16,7 +16,7 @@ Here we document some of the syntax that does NOT work in nimbleFunction run cod
 |`model$values(nodes)` does not work| Use `values(model, nodes)`|
 |`values(model, nodes)[i] <<- foo` does not work|Use a temporary variable, e.g., `tmp <- values(model, nodes); tmp[i] <- foo; values(model, nodes) <<- tmp`|
 |Changing the type of a variable within a run function, e.g., `a <- 3; a <- numeric(5)`|Use distinct variable names|
-|Indexing (e.g., `x[1]`) into a length-one vector defined using `numeric(1)`, `integer(1)`, or `logical(1)`|Define a length-two vector and only use the first element: `x <- numeric(2)`; x[1]`|
+|Indexing (e.g., `x[1]`) into a length-one vector defined using `numeric(1)`, `integer(1)`, or `logical(1)`|Define a length-two vector and only use the first element: `x <- numeric(2); x[1]`|
 
 Some additional details to be aware of:
   - `values(model, node)` and `values(model, nodes[i])` returns a vector, not a scalar, even when `node` is a scalar node
