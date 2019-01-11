@@ -11,19 +11,18 @@ Todo items for DP-related work:
   -  [x] what BUGS code could a user write that would make the sampler illegitimate (Claudia)
   -  [x] allow upper bound on number of components
   -  [x] discuss inefficiency of sampling all tilde variables even though most have no observations
-  -  [ ] (HIGH) add new sampler for CRP that iterates over unique labels instead of n labels. Claudia has draft; Chris to look over.
-  -  [ ] (HIGH) add test that has basic usage of a dmnorm mixture. (Claudia, I just added this August 2018)
+  -  [x] add new sampler for CRP that iterates over unique labels instead of n labels. 
+  -  [x] add test that has basic usage of a dmnorm mixture. 
   -  [ ] discuss 'links' version of CRP - see Johnson and Sinclair - Environmetrics. 2017;28:e2440 "Modeling joint abundance of multiple species using Dirichlet process mixtures"
 * [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
-  -  [ ] determine conjugacy for normal-inverse gamma and normal-inverse Wishart priors in normal model (Claudia; Chris to first write the bivariate N-IG and N-IW distributions as nimble distributions)
-  -  [ ] check what happens with MVN cases
+  -  [ ] determine conjugacy for normal-inverse gamma and normal-inverse Wishart priors in normal model (done for normal-IG, need to do for normal-IW)
   -  [x] use conjugacy determination to develop conjugate sampler run code - all common univariate cases are now handled (Claudia). List of examples:
   -  [x] immediately sample new component parameters when create new component (Claudia)
   -  [x] try to reuse setup code and run code so we don't duplicate code (Chris)
   -  [ ] ask Perry if using model[ something ][i]  or model$values(something) makes a difference in efficiency
   -  [ ] (HIGH) add non-identity-link conjugacy - will likely need variations on 'offset' and 'coeff' from our conjugate sampler setup to allow us to handle things like `y~dnorm(c*thetatilde[xi[i]] + x[i]*beta, 1)` and correctly account for 'c' and `x[i]*beta` (Chris to help get this started)
-* [ ] avoid updating cluster parameters for unfilled clusters (except the 'next' cluster)
+* [ ] avoid updating cluster parameters for unfilled clusters (draft coded in `nosample_empty_clusters` branch - need to test and merge for 0.6.14)
 * [x] stickbreaking approach
   -  [x] determine syntax for stickbreaking and write stickbreaking function (Claudia)
      -  [x] determine possible NaN situations
@@ -31,7 +30,7 @@ Todo items for DP-related work:
   -  [x] clean up conjugacy for this setting (Chris)
 * [ ] (HIGH) compare speed and mixing of Nimble BNP to one or two other popular BNP (e.g., DPpackage)
 packages; do this after we change CRP sampler to not iterate through all observations (Claudia; let's check in on this once the unique labels sampler is fully done)
-* [ ] (HIGH) blog post on BNP functionality - Chris/Abel decided the Avanda GLMM example would be good; also possibly add simpl density estimation example and show NIMBLE supports different kernels (Chris/Claudia)
+* [x] blog post on BNP functionality - Chris/Abel decided the Avanda GLMM example would be good; also possibly add simpl density estimation example and show NIMBLE supports different kernels (Chris/Claudia)
 * [ ] (HIGH) testing
   -  [ ] formal comparison (e.g., K-L calculation) of density estimates with truth and between CRP and stick-breaking
   -  [ ] we might also think of other good test cases where we know the right answer (perhaps models Abel has fit previously using his own code)
@@ -52,6 +51,8 @@ packages; do this after we change CRP sampler to not iterate through all observa
   -  [ ] add sampling for tilde variables only every 'thin' iterations if monitoring for them requested
   -  [ ] determine conjugacy for normal-inverse gamma prior in normal model
 * [ ] more complicated cases, in approximate order of decreasing priority (Claudia, except where indicated)
+  -  [ ] allow multiple observations per cluster, e.g., Quinn-style model (Claudia has some code drafted)
+  -  [ ] allow 'cross-clustering' such as `mu[xi[i],xi[j]]` (flesh out example models and figure out design for how to handle this)
   -  [ ] HDP (allows a Polya urn so straightforward) 
   -  [ ] check conjugacy detection in stick-breaking case for Pitman-Yor and generalized Dirichlet cases (Chris)
   -  [ ] Pitman-Yor (i.e., Beta(1-alpha, beta+k*alpha)) (allows Polya urn so straightforward)
