@@ -22,3 +22,4 @@ Here we document some of the syntax that does NOT work in nimbleFunction run cod
 Some additional details to be aware of:
   - `values(model, node)` and `values(model, nodes[i])` returns a vector, not a scalar, even when `node` is a scalar node
   - matrix operations such as `A %*% b` returns a one-column matrix when `b` is a vector 
+  - `nimNumeric(1)` ends up be treated as a scalar in the generated C++ so if you need it as a vector, use `nimNumeric(2)`. You can just not use the 2nd element.
