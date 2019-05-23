@@ -21,7 +21,11 @@ Todo items for DP-related work:
   -  [x] immediately sample new component parameters when create new component (Claudia)
   -  [x] try to reuse setup code and run code so we don't duplicate code (Chris)
   -  [ ] ask Perry if using model[ something ][i]  or model$values(something) makes a difference in efficiency
-  -  [ ] (HIGH) add non-identity-link conjugacy - will likely need variations on 'offset' and 'coeff' from our conjugate sampler setup to allow us to handle things like `y~dnorm(c*thetatilde[xi[i]] + x[i]*beta, 1)` and correctly account for 'c' and `x[i]*beta` (Chris to help get this started)
+  -  [ ] (HIGH) add non-identity-link conjugacy - will likely need variations on 'offset' and 'coeff' from our conjugate sampler setup to allow us to handle things like `y[i]~dnorm(c*thetatilde[xi[i]] + x[i]*beta, 1)` and correctly account for 'c' and `x[i]*beta` 
+     -  [x] basic case of `y[i]~dnorm(beta0 + beta1tilde[xi[i]]*x[i], 1)`
+     -  [ ] `y[i] ~ dpois(c*muTilde[xi[i]])`
+     -  [ ] `y[i] ~ dnorm(mu[xi[i],1:p] %*% x[i,1:p], 1)`
+     -  [ ] `y[i] ~ dnorm(beta0[xi[i]] + beta1[xi[i]]*x[i], 1)`
 * [ ] avoid updating cluster parameters for unfilled clusters (draft coded in `nosample_empty_clusters` branch - need to test and merge for 0.6.14)
 * [x] stickbreaking approach
   -  [x] determine syntax for stickbreaking and write stickbreaking function (Claudia)
