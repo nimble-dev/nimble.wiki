@@ -17,7 +17,8 @@ Todo items for DP-related work:
 * [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
   -  [ ] determine conjugacy for normal-inverse gamma and normal-inverse Wishart priors in normal model (done for normal-IG, need to do for normal-IW)
-  -  [x] use conjugacy determination to develop conjugate sampler run code - all common univariate cases are now handled (Claudia). List of examples:
+  -  [ ] determine conjugacy for dmnorm case - Chris thought we had done this but doesn't see it in codebase.
+  -  [x] use conjugacy determination to develop conjugate sampler run code - all common univariate cases are now handled (Claudia). 
   -  [x] immediately sample new component parameters when create new component (Claudia)
   -  [x] try to reuse setup code and run code so we don't duplicate code (Chris)
   -  [ ] ask Perry if using model[ something ][i]  or model$values(something) makes a difference in efficiency
