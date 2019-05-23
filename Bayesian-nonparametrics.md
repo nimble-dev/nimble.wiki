@@ -24,7 +24,7 @@ Todo items for DP-related work:
   -  [ ] (HIGH) add non-identity-link conjugacy - will likely need variations on 'offset' and 'coeff' from our conjugate sampler setup to allow us to handle things like `y[i]~dnorm(c*thetatilde[xi[i]] + x[i]*beta, 1)` and correctly account for 'c' and `x[i]*beta` 
      -  [x] basic case of `y[i]~dnorm(beta0 + beta1tilde[xi[i]]*x[i], 1)`
      -  [ ] `y[i] ~ dpois(c*muTilde[xi[i]])`
-     -  [ ] `y[i] ~ dnorm(mu[xi[i],1:p] %*% x[i,1:p], 1)`
+     -  [ ] `y[i] ~ dnorm(mu[xi[i],1:p] %*% x[i,1:p], 1)` (or inprod() version of this)
      -  [ ] `y[i] ~ dnorm(beta0[xi[i]] + beta1[xi[i]]*x[i], 1)`
 * [ ] avoid updating cluster parameters for unfilled clusters (draft coded in `nosample_empty_clusters` branch - need to test and merge for 0.6.14)
 * [x] stickbreaking approach
