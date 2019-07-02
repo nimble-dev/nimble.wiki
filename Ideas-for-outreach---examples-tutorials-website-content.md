@@ -14,3 +14,10 @@ Maybe a first Markdown version, to later move to something like the [ones from R
 # Website-content
 
 * Link Twitter account
+
+# Document case studies
+
+Something like [Stan case studies](https://mc-stan.org/users/documentation/case-studies.html)
+- Markdown example
+- Github repo
+- reference paper (if any)
