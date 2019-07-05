@@ -27,6 +27,7 @@ Todo items for DP-related work:
      -  [ ] `y[i] ~ dpois(c*muTilde[xi[i]])`
      -  [ ] `y[i] ~ dnorm(mu[xi[i],1:p] %*% x[i,1:p], 1)` (or inprod() version of this)
      -  [ ] `y[i] ~ dnorm(beta0[xi[i]] + beta1[xi[i]]*x[i], 1)`
+     -  [ ] from Claudia (similar cases to just above) `y_i \sim N(X * beta + Z * theta_{xi_i})`, where X and Z are matrices or not, and beta and theta are vectors or not. Conjugacy should also be identify when the same model is written as linear combinations, this is, y_i \sim N(x_{i,1} * beta_1 + x_{i,2} * beta_2 + z_{i,1} * theta_{xi_i, 1} + z_{i,2} * theta_{xi_i, 2}  ), for instance.
 * [ ] avoid updating cluster parameters for unfilled clusters (draft coded in `nosample_empty_clusters` branch - need to test and merge for 0.6.14)
 * [x] stickbreaking approach
   -  [x] determine syntax for stickbreaking and write stickbreaking function (Claudia)
