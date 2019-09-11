@@ -13,7 +13,7 @@ Maybe a first Markdown version, to later move to something like the [ones from R
 
 # Website-content
 
-* Link Twitter account
+* Redesign???
 
 # Document case studies
 
@@ -27,3 +27,11 @@ Something like [Stan case studies](https://mc-stan.org/users/documentation/case-
 - reversible jump
 - more general BNP that Claudia is working on
 - nimbleEcology
+
+# Tweets
+
+- releases
+- blog posts
+- features
+- papers that use nimble
+- examples
