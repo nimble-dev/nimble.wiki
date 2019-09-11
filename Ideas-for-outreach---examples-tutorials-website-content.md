@@ -21,3 +21,9 @@ Something like [Stan case studies](https://mc-stan.org/users/documentation/case-
 - Markdown example
 - Github repo
 - reference paper (if any)
+
+# Blog posts
+
+- reversible jump
+- more general BNP that Claudia is working on
+- nimbleEcology
