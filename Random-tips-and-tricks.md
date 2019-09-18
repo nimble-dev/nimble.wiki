@@ -36,6 +36,12 @@ valueInCompiledNimbleFunction(Cmcmc$samplerFunctions[[i]], 'x')
 valueInCompiledNimbleFunction(Cmcmc$samplerFunctions[[i]], 'x', newValue)
 ```
 
+- Dig one level deeper into compiled objects, e.g., access an internal state variable, from within a **nested** compiled nimbleFunction:
+```
+valueInCompiledNimbleFunction(Rmcmc$samplerFunctions$contentsList[[1]]$my_calcAdaptationFactor$.CobjectInterface, 'gamma1')
+valueInCompiledNimbleFunction(Cmcmc$Robject$samplerFunctions$contentsList[[1]]$my_calcAdaptationFactor$.CobjectInterface, 'gamma1')
+```
+
 - Get ancestors (parents) of a model node:
 ```
 md <- model$getModelDef()
