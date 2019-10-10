@@ -17,8 +17,7 @@ Maybe a first Markdown version, to later move to something like the [ones from R
 * User contributed code
 * papers on/using NIMBLE
 
-# Document case studies
-
+### Document case studies
 Something like [Stan case studies](https://mc-stan.org/users/documentation/case-studies.html)
 - Markdown example
 - Github repo
