@@ -14,6 +14,8 @@ Maybe a first Markdown version, to later move to something like the [ones from R
 # Website-content
 
 * Redesign???
+* User contributed code
+* papers on/using NIMBLE
 
 # Document case studies
 
