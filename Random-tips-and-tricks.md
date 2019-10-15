@@ -49,5 +49,12 @@ parentIDs <- md$maps$edgesFrom[ md$maps$edgesTo == md$nodeName2GraphIDs(node) ]
 parentNodes <- md$maps$graphID_2_nodeName[ parentIDs ]
 ```
 
+- Fixing Windows compilation error: `In system(cmd) : 'make' not found`
+```
+currentPath <- Sys.getenv('PATH')
+newPath <- paste0('C:\\Rtools\\bin;C:\\Rtools\\mingw_64\\bin;', currentPath)
+Sys.setenv(PATH = newPath)
+```
+
 - [NIMBLE MCMC Vignettes](https://danielturek.github.io/public/nimble_vignettes.html)
 
