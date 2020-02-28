@@ -34,10 +34,10 @@ Todo items for DP-related work:
      -  [x] determine possible NaN situations
   -  [x] detect conjugacy in this setting (Chris)
   -  [x] clean up conjugacy for this setting (Chris)
-* [x] (HIGH) compare speed and mixing of Nimble BNP to one or two other popular BNP (e.g., DPpackage)
-packages; we now compare favorably to DPpackage
+* [x] compare speed and mixing of Nimble BNP to one or two other popular BNP (e.g., DPpackage)
+packages; we now compare favorably to DPpackage (which as of 2020 is no longer on CRAN)
 * [x] blog post on BNP functionality - Chris/Abel decided the Avanda GLMM example would be good; also possibly add simpl density estimation example and show NIMBLE supports different kernels (Chris/Claudia)
-* [ ] (HIGH) testing
+* [ ] testing
   -  [ ] formal comparison (e.g., K-L calculation) of density estimates with truth and between CRP and stick-breaking
   -  [ ] we might also think of other good test cases where we know the right answer (perhaps models Abel has fit previously using his own code)
 * [x] CRP distribution
