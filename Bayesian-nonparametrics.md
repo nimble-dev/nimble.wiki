@@ -14,19 +14,19 @@ Todo items for DP-related work:
   -  [x] add new sampler for CRP that iterates over unique labels instead of n labels. 
   -  [x] add test that has basic usage of a dmnorm mixture. 
   -  [ ] discuss 'links' version of CRP - see Johnson and Sinclair - Environmetrics. 2017;28:e2440 "Modeling joint abundance of multiple species using Dirichlet process mixtures"
-* [ ] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
+* [] initial conjugate dCRP sampler (i.e., marginalized with respect to new component)
   -  [x] determine conjugacy in setup code, including for zero intermediate nodes (Chris)
-  -  [ ] determine conjugacy for normal-inverse gamma and normal-inverse Wishart priors in normal model (done for normal-IG, need to do for normal-IW)
-  -  [ ] determine conjugacy for dmnorm case - Chris thought we had done this but doesn't see it in codebase.
+  -  [x] determine conjugacy for normal-inverse gamma and normal-inverse Wishart priors in normal model (done for normal-IG, need to do for normal-IW)
+  -  [x] determine conjugacy for dmnorm case - Chris thought we had done this but doesn't see it in codebase.
   -  [x] use conjugacy determination to develop conjugate sampler run code - all common univariate cases are now handled (Claudia). 
   -  [x] immediately sample new component parameters when create new component (Claudia)
   -  [x] try to reuse setup code and run code so we don't duplicate code (Chris)
   -  [ ] ask Perry if using model[ something ][i]  or model$values(something) makes a difference in efficiency
   -  [ ] (HIGH) add non-identity-link conjugacy - will likely need variations on 'offset' and 'coeff' from our conjugate sampler setup to allow us to handle things like `y[i]~dnorm(c*thetatilde[xi[i]] + x[i]*beta, 1)` and correctly account for 'c' and `x[i]*beta` 
      -  [x] basic case of `y[i]~dnorm(beta0 + beta1tilde[xi[i]]*x[i], 1)`
-     -  [ ] `y[i] ~ dpois(c*muTilde[xi[i]])`
+     -  [ ] `y[i] ~ dpois(c*muTilde[xi[i]])` 
      -  [ ] `y[i] ~ dnorm(mu[xi[i],1:p] %*% x[i,1:p], 1)` (or inprod() version of this)
-     -  [ ] `y[i] ~ dnorm(beta0[xi[i]] + beta1[xi[i]]*x[i], 1)`
+     -  [ ] `y[i] ~ dnorm(beta0[xi[i]] + beta1[xi[i]]*x[i], 1)` (this will probably be hard to set up)
      -  [ ] from Claudia (similar cases to just above) `y_i \sim N(X * beta + Z * theta_{xi_i})`, where X and Z are matrices or not, and beta and theta are vectors or not. Conjugacy should also be identify when the same model is written as linear combinations, this is, y_i \sim N(x_{i,1} * beta_1 + x_{i,2} * beta_2 + z_{i,1} * theta_{xi_i, 1} + z_{i,2} * theta_{xi_i, 2}  ), for instance.
 * [x] avoid updating cluster parameters for unfilled clusters
 * [x] stickbreaking approach
@@ -57,15 +57,17 @@ packages; we now compare favorably to DPpackage
   -  [ ] add sampling for tilde variables only every 'thin' iterations if monitoring for them requested
   -  [ ] determine conjugacy for normal-inverse gamma prior in normal model
 * [ ] more complicated cases, in approximate order of decreasing priority (Claudia, except where indicated)
-  -  [ ] allow multiple observations per cluster, e.g., Quinn-style model (Claudia has some code drafted)
+  -  [x] allow multiple observations per cluster, e.g., Quinn-style model (essentially done in bnp_moreGeneral2)
   -  [ ] allow 'cross-clustering' such as `mu[xi[i],xi[j]]` (flesh out example models and figure out design for how to handle this)
   -  [ ] HDP (allows a Polya urn so straightforward) 
   -  [ ] check conjugacy detection in stick-breaking case for Pitman-Yor and generalized Dirichlet cases (Chris)
   -  [ ] Pitman-Yor (i.e., Beta(1-alpha, beta+k*alpha)) (allows Polya urn so straightforward)
+  -  [ ] Other species sampling models (Chris not clear on whether we are handling SSM generally or focusing on Pitman-Yor)
   -  [ ] nested DP - possibly use Polya urn, but Abel to check with Peter Mueller about sampling (Abel + Claudia)
   -  [ ] generalized Dirichlet (Beta(a_k, b_k) or Beta(a, b)) with dCRP (no easy Polya urn)
   -  [ ] (possibly) NRMs with slice sampler (Italian school); Abel is checking with researchers about whether they have C/C++ code we might use or at least learn from
   -  [ ] dependent DP
+* [ ] submit short piece to ISBA Bulletin, based on blog post (discuss whether to include "more general" example)
 * [ ] work on rich examples in NIMBLE, possibly for blog post or papers, perhaps by Masters students; some possibilities are:
   -  [ ] basic analysis of Kevin Quinn model
   -  [ ] comparison of biclustering with Kevin Quinn model
