@@ -9,8 +9,8 @@
 Maybe a first Markdown version, to later move to something like the [ones from RStudio](https://www.rstudio.com/resources/cheatsheets/#ggplot2)? they actually provide a ppt template, but I like more a LaTeX poster
 
 1. NIMBLE language for writing models (assuming that one does not know BUGS at all)
- -  maybe a scheme of chapter 5 from the user manual
-  -distributions
+    - maybe a scheme of chapter 5 from the user manual
+    - distributions
 2. Model building in NIMBLE: commands to create, compile, configure and run a model
     - difference between fast&default and customized
     - recompile MCMC after you change configuration
