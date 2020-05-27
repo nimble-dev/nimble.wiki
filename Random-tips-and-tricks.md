@@ -58,3 +58,8 @@ Sys.setenv(PATH = newPath)
 
 - [NIMBLE MCMC Vignettes](https://danielturek.github.io/public/nimble_vignettes.html)
 
+- View a package vignette:
+```
+vignette('Introduction_to_nimbleEcology', package = 'nimbleEcology')
+```
+
