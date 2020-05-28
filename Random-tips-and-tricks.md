@@ -63,3 +63,7 @@ Sys.setenv(PATH = newPath)
 vignette('Introduction_to_nimbleEcology', package = 'nimbleEcology')
 ```
 
+- Debugging generated C++ code:
+```
+nimbleOptions(debugCppLineByLine = TRUE)
+```
