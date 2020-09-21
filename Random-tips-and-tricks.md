@@ -67,3 +67,13 @@ vignette('Introduction_to_nimbleEcology', package = 'nimbleEcology')
 ```
 nimbleOptions(debugCppLineByLine = TRUE)
 ```
+
+- Issues using `install_github`, in particular:
+```
+install_github("nimble-dev/nimble", ref = "devel", subdir = "packages/nimble")
+## The R package directory has not been created yet
+## ** libs
+## Error: (converted from warning) this package has a non-empty 'configure.win' file, so building only the main architecture
+- Get `samplesPlot()` and `chainsPlot()` MCMC plotting functions:
+```
+In this case, try (1) in R execute the line `Sys.setenv(R_REMOTES_NO_ERRORS_FROM_WARNINGS = "true")`, and then run the install_github, and (2) add `INSTALL_opts="--no-multiarch"` as an argument to `install_github`.
