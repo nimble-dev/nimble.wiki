@@ -12,8 +12,8 @@ Cmcmc$samplerFunctions$contentsList[[i]]$propCov
 - To build & install developmental version from github:
 ```
 remove.packages('nimble')
-library(devtools)
-install_github('nimble-dev/nimble', ref = 'devel', subdir = 'packages/nimble')
+library(remotes)
+remotes::install_github('nimble-dev/nimble', ref = 'devel', subdir = 'packages/nimble')
 library(nimble)
 ```
 - Get `samplesPlot()` and `chainsPlot()` MCMC plotting functions:
