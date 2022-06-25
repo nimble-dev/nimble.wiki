@@ -77,3 +77,18 @@ install_github("nimble-dev/nimble", ref = "devel", subdir = "packages/nimble")
 - Get `samplesPlot()` and `chainsPlot()` MCMC plotting functions:
 ```
 In this case, try (1) in R execute the line `Sys.setenv(R_REMOTES_NO_ERRORS_FROM_WARNINGS = "true")`, and then run the install_github, and (2) add `INSTALL_opts="--no-multiarch"` as an argument to `install_github`.
+
+- Rcpp does not compile on Mac OS Monterey, R 4.1.2., clang error that looks like:
+```
+Error in sourceCpp(code = code, env = env, rebuild = rebuild, cacheDir = cacheDir,  : 
+  Error 1 occurred building shared library.
+clang: error: no such file or directory: '/Library/Frameworks/R.framework/Resources/lib/libc++abi.1.dylib'
+make: *** [sourceCpp_2.so] Error 1
+```
+In R type:
+```
+unlink("~/.R/Makevars")
+unlink("~/.Renviron")
+```
+Then restart R, and in R try `Rcpp::evalCpp("1+1")`
+
