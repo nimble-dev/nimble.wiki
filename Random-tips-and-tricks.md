@@ -16,6 +16,7 @@ library(remotes)
 remotes::install_github('nimble-dev/nimble', ref = 'devel', subdir = 'packages/nimble')
 library(nimble)
 ```
+
 - Get `samplesPlot()` and `chainsPlot()` MCMC plotting functions:
 ```
 library(basicMCMCplots)
@@ -91,4 +92,6 @@ unlink("~/.R/Makevars")
 unlink("~/.Renviron")
 ```
 Then restart R, and in R try `Rcpp::evalCpp("1+1")`
+
+- If failing to compile objects on Mac OSC, from a terminal type `xcode-select -p`.  If the output is something like `/Library/Developer/CommandLineTools`, that's ok.  If it's like `/Library/Developer`, then you need to run the command `sudo xcode-select -s /Library/Developer/CommandLineTools`.
 
