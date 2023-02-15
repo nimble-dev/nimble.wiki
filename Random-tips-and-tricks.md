@@ -95,3 +95,9 @@ Then restart R, and in R try `Rcpp::evalCpp("1+1")`
 
 - If failing to compile objects on Mac OSC, from a terminal type `xcode-select -p`.  If the output is something like `/Library/Developer/CommandLineTools`, that's ok.  If it's like `/Library/Developer`, then you need to run the command `sudo xcode-select -s /Library/Developer/CommandLineTools`.
 
+- To debug compiled execution (crashes), use the little-used trick:
+```
+nimbleOptions(debugCppLineByLine = TRUE)
+```
+which will emit a message before **every** line of compiled C++ to see where a crash occurs.
+
