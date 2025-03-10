@@ -101,3 +101,8 @@ nimbleOptions(debugCppLineByLine = TRUE)
 ```
 which will emit a message before **every** line of compiled C++ to see where a crash occurs.
 
+- To "debug" the steps of `configureMCMC`:
+```
+nimble:::MCMCconf$trace('initialize', browser)
+```
+
