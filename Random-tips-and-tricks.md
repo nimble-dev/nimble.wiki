@@ -103,6 +103,9 @@ which will emit a message before **every** line of compiled C++ to see where a c
 
 - To "debug" the steps of `configureMCMC`:
 ```
+## turn on the "trace" for steps of configureMCMC:
 nimble:::MCMCconf$trace('initialize', browser)
+## remove the "trace" on configureMCMC:
+nimble:::MCMCconf$untrace('initialize')
 ```
 
